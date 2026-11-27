@@ -127,10 +127,10 @@ The 37th Hangzhou International Textile and Apparel Chain Expo (励业·第37届
 It is a trade event for brand and sourcing buyers, not a consumer market. Confirm registration and visitor entry requirements with the organiser before travelling.
 
 <figure class="guide-figure">
-  <a href="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp" target="_blank" rel="noopener" aria-label="View the full-size poster for the 38th Hangzhou textile and apparel expo">
-    <img src="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp" alt="Poster for the 38th Hangzhou International Textile and Apparel Chain Expo, 23–25 June 2027" width="1765" height="593" loading="lazy" decoding="async" />
+  <a href="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp?check=589856d" target="_blank" rel="noopener" aria-label="View the full-size poster for the 38th Hangzhou textile and apparel expo">
+    <img src="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp?check=589856d" alt="Poster for the 38th Hangzhou International Textile and Apparel Chain Expo, 23–25 June 2027" width="1765" height="593" loading="lazy" decoding="async" />
   </a>
-  <figcaption>The poster announces the 38th edition for 23–25 June 2027 at Hangzhou International Expo Center. The December 2026 event above is the 37th edition. <a href="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+  <figcaption>The poster announces the 38th edition for 23–25 June 2027 at Hangzhou International Expo Center. The December 2026 event above is the 37th edition. <a href="/images/guides/hangzhou-silk-market/38th-hangzhou-textile-apparel-expo.webp?check=589856d" target="_blank" rel="noopener">View full size ↗</a></figcaption>
 </figure>
 
 ## Other Silk Stops in Hangzhou

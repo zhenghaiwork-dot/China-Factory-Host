@@ -15,6 +15,8 @@ This guide is written for buyers, exhibitors and other business travellers, and 
 
 
 
+For charging your phone and laptop, see our [guide to China plug types and travel adapters](/guides/china-plug-type-travel-adapter/).
+
 ## Quick Setup Order
 
 | Step | Task | App or action |

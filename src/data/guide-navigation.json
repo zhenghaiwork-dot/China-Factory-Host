@@ -1,0 +1,154 @@
+{
+  "travel": [
+    "china-travel-apps",
+    "alipay-for-foreigners",
+    "china-plug-type-travel-adapter",
+    "hangzhou-silk-market",
+    "shanghai-to-yiwu",
+    "what-to-buy-in-china",
+    "travel-essentials",
+    "chinese-calendar"
+  ],
+  "related": {
+    "guangzhou-bag-market": [
+      {
+        "label": "Yiwu Market Map and District Guide",
+        "href": "/guides/yiwu-market-map/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "Guangzhou and Dongguan supplier visits",
+        "href": "/destinations/guangzhou-dongguan/"
+      }
+    ],
+    "hangzhou-silk-market": [
+      {
+        "label": "What to buy in China",
+        "href": "/guides/what-to-buy-in-china/"
+      },
+      {
+        "label": "Wholesale market guide: Keqiao",
+        "href": "/guides/china-wholesale-markets/#keqiao-shaoxing"
+      },
+      {
+        "label": "Keqiao fabric market and supplier visits",
+        "href": "/destinations/shaoxing-keqiao/"
+      }
+    ],
+    "1688-vs-alibaba": [
+      {
+        "label": "Factory or trading company?",
+        "href": "/guides/factory-vs-trading-company-china/"
+      },
+      {
+        "label": "Products to import from China",
+        "href": "/guides/products-to-import-from-china/"
+      },
+      {
+        "label": "How we verify factories",
+        "href": "/about/how-we-vet-factories/"
+      }
+    ],
+    "china-travel-apps": [
+      {
+        "label": "Alipay setup for foreign visitors",
+        "href": "/guides/alipay-for-foreigners/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
+    ],
+    "alipay-for-foreigners": [
+      {
+        "label": "Essential apps for traveling in China",
+        "href": "/guides/china-travel-apps/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Factory visit costs and quote inclusions",
+        "href": "/guides/china-factory-visit-cost/"
+      }
+    ],
+    "china-plug-type-travel-adapter": [
+      {
+        "label": "Essential apps for traveling in China",
+        "href": "/guides/china-travel-apps/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
+    ],
+    "shanghai-to-yiwu": [
+      {
+        "label": "Yiwu Market Map and District Guide",
+        "href": "/guides/yiwu-market-map/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Alipay setup for foreign visitors",
+        "href": "/guides/alipay-for-foreigners/"
+      }
+    ],
+    "what-to-buy-in-china": [
+      {
+        "label": "Hangzhou Silk Market visitor guide",
+        "href": "/guides/hangzhou-silk-market/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Product selection for importers",
+        "href": "/guides/products-to-import-from-china/"
+      }
+    ],
+    "yiwu-market-map": [
+      {
+        "label": "Yiwu jewelry market buyer guide",
+        "href": "/guides/yiwu-jewelry-market/"
+      },
+      {
+        "label": "Wholesale market guide: Yiwu",
+        "href": "/guides/china-wholesale-markets/#yiwu"
+      },
+      {
+        "label": "Shanghai to Yiwu trains and transfers",
+        "href": "/guides/shanghai-to-yiwu/"
+      }
+    ],
+    "yiwu-jewelry-market": [
+      {
+        "label": "Yiwu Market Map and District Guide",
+        "href": "/guides/yiwu-market-map/"
+      },
+      {
+        "label": "Wholesale market guide: Yiwu",
+        "href": "/guides/china-wholesale-markets/#yiwu"
+      },
+      {
+        "label": "Factory visit checklist",
+        "href": "/guides/china-factory-visit-checklist/"
+      }
+    ]
+  }
+}

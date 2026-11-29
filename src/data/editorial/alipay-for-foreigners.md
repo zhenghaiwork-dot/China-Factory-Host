@@ -13,6 +13,8 @@ Foreign visitors can use Alipay in mainland China by downloading the app, choosi
 
 ## Quick Facts
 
+For the complete predeparture checklist, see [China travel essentials](/guides/travel-essentials/).
+
 | Question | Answer |
 |---|---|
 | Who can use it? | Visitors with an eligible card issued outside the Chinese mainland |
@@ -95,9 +97,13 @@ Visitor guides give these as the most frequent causes of failed payments:
 
 ### A sensible backup
 
+Before using your wallet on the road, check [China plug types and charging](/guides/china-plug-type-travel-adapter/) so you can keep your phone powered.
+
 Link a second card from a different bank if you can, set up WeChat Pay as a second wallet, and carry some RMB cash. For the wider setup, see [Essential Apps for Traveling in China](/guides/china-travel-apps/).
 
 ## Part 2: Paying a Supplier
+
+Keep everyday wallet payments, supplier purchase terms and visit support costs separate. ChinaFactoryHost does not make payments for buyers or hold their funds. See [factory visit costs and quote inclusions](/guides/china-factory-visit-cost/) for the visit budget.
 
 Everyday spending and supplier payments are different tasks. An app that is excellent for lunch is not automatically the right tool for a deposit.
 
@@ -173,7 +179,3 @@ For small sums, if the supplier has a merchant code that accepts overseas cards.
 ### Does Trade Assurance cover Alipay payments?
 
 No. It covers eligible orders paid through Alibaba.com.
-
-## Plan Your Trip
-
-We provide supplier visit planning and interpreting. We do not make payments for you or hold your funds. Send us your dates, cities and supplier list, and see [first-time buyer support](/who-we-help/first-time-buyers/) or [factory visit planning](/factory-visits/).

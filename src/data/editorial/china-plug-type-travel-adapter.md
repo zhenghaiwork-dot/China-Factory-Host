@@ -15,6 +15,8 @@ Mainland China uses 220 V at 50 Hz. Wall sockets take Type A plugs (two flat par
 
 ## Quick Answer
 
+For the complete predeparture checklist, see [China travel essentials](/guides/travel-essentials/).
+
 | Question | Answer |
 |---|---|
 | Voltage and frequency | 220 V, 50 Hz |
@@ -234,6 +236,6 @@ Many newer trains have sockets under the seat; older and some short intercity tr
 
 Yes, with limits. On domestic flights it must have a clear CCC mark and be in hand luggage. International flights check the energy rating, but a domestic connection in China applies the CCC rule.
 
-## Plan Your Trip
+## Before Your Trip
 
-For the rest of your phone setup, see [Essential Apps for Traveling in China](/guides/china-travel-apps/) and [Alipay for Foreigners](/guides/alipay-for-foreigners/). If you are travelling to meet suppliers, we provide supplier visit planning and interpreting. See [factory visit planning](/factory-visits/) or [first-time buyer support](/who-we-help/first-time-buyers/).
+For phone setup, see the [China travel apps checklist](/guides/china-travel-apps/). For onward travel, use the [Shanghai to Yiwu train guide](/guides/shanghai-to-yiwu/).

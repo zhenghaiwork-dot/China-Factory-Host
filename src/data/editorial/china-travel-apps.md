@@ -19,6 +19,8 @@ For charging your phone and laptop, see our [guide to China plug types and trave
 
 ## Quick Setup Order
 
+For the complete predeparture checklist, see [China travel essentials](/guides/travel-essentials/).
+
 | Step | Task | App or action |
 |---|---|---|
 | 1 | Entry | Fill in the official arrival card |
@@ -169,6 +171,6 @@ Make sure you have data first. After that, set up Alipay, because payment verifi
 
 They cover the basics: finding the address, getting there, paying small costs and messaging contacts. They do not replace interpreting, verifying the supplier or agreeing contract terms.
 
-## Plan a Supplier Trip
+## Before Your Trip
 
-If you are travelling to meet suppliers or exhibit, send us your cities, dates and the factories or markets you want to see. We provide supplier visit planning and interpreting. We do not supply SIM cards. See [first-time buyer support](/who-we-help/first-time-buyers/) or [factory visit planning](/factory-visits/).
+If Yiwu is on your itinerary, see the [Shanghai to Yiwu travel guide](/guides/shanghai-to-yiwu/) for trains and arrival planning.

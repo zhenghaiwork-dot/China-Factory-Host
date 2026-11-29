@@ -16,6 +16,8 @@ You do not need to turn every first conversation into a technical audit. You do 
 
 ## Quick Facts
 
+For market context, see the [Yiwu chapter of the wholesale markets guide](/guides/china-wholesale-markets/#yiwu).
+
 | Question | Short answer |
 |---|---|
 | Where should I start? | District 1 main building, second floor, for finished jewelry and hair accessories; District 1 East for jewelry and components |
@@ -363,5 +365,5 @@ A productive visit starts with a defined product list and realistic trial quanti
 
 For help planning supplier visits and discussing your requirements, see our [Yiwu sourcing support](/destinations/yiwu/). Send your product references, target MOQ per style and color, destination market and travel dates. Tell us whether you need stock selection, modifications or new development, and which support tasks you want to discuss, such as supplier pre-screening, on-site interpretation or sample coordination. The agreed plan should state what is included.
 
-Use the [Yiwu Market Map and District Guide](/guides/yiwu-market-map/) for location planning, or [existing-supplier visits](/services/existing-supplier-visits/) if you already have a supplier shortlist.
+Use the Yiwu Market Map and District Guide for location planning, or [existing-supplier visits](/services/existing-supplier-visits/) if you already have a supplier shortlist.
 

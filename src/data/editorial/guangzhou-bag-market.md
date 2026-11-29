@@ -133,6 +133,8 @@ Alamby describes Baiyun World as positioned for mid-to-high-end genuine-leather 
 
 ## Prepare Before You Go
 
+Use the [supplier questions](/guides/questions-to-ask-china-factory-visit/) and [factory visit checklist](/guides/china-factory-visit-checklist/) to record evidence. Check [whether a vendor is a factory or a trader](/guides/factory-vs-trading-company-china/) before arranging a visit. For the wider itinerary, see [how to plan a China factory visit](/guides/how-to-plan-a-china-factory-visit/).
+
 - Photos, physical samples or a technical drawing
 - Target size, material level and price
 - A trial quantity and a possible repeat quantity
@@ -262,4 +264,4 @@ Not for every visit, but interpreting helps with technical specifications, barga
 
 ## Plan the Next Step
 
-Tell us your product type, target quantity, destination market and whether you need finished stock or development. We provide factory visit planning and interpreting in Guangzhou and can help you prepare the specification and supplier shortlist for your visit. See [factory visit planning](/factory-visits/) or [first-time buyer support](/who-we-help/first-time-buyers/).
+Tell us your product type, target quantity, destination market and whether you need finished stock or development. We provide factory visit planning and interpreting in Guangzhou and can help you prepare the specification and supplier shortlist for your visit.

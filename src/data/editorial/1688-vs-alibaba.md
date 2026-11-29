@@ -92,6 +92,8 @@ On either platform, write the specification into the order, and approve the samp
 
 ## Verify the Supplier, Not the Platform
 
+Use the [factory or trading company checklist](/guides/factory-vs-trading-company-china/) and apply the evidence checks in [verify a supplier after the fair](/guides/verify-canton-fair-suppliers/).
+
 A platform listing does not tell you who makes the product. The same company can appear on both platforms, and a storefront can belong to a trading company that sources from several factories.
 
 Before paying a deposit:
@@ -140,6 +142,8 @@ Small parcels are commonly sent through an agent's warehouse and an express or a
 Export tax refunds are not available to every buyer. Under Chinese rules, a refund is claimed by the exporting company, and generally requires that the goods were sold to an overseas buyer, declared to customs and left China, recorded as a sale, and that payment was received as required. It also depends on valid purchase documents, such as a special VAT invoice. [Ministry of Finance notice](https://www.mof.gov.cn/jrttts/202602/t20260203_3983176.htm) An individual importer or a small seller without an export-refund-qualified exporter usually cannot claim it. Many small 1688 sellers may not issue the invoice that a refund needs, so ask before you order.
 
 ## Which Products Suit Which Platform
+
+Use the [import product selection guide](/guides/products-to-import-from-china/) to define what you need before comparing platforms.
 
 This is editorial guidance, not a legal rule.
 
@@ -207,4 +211,4 @@ Choose the route that lets you verify the supplier, approve a sample and keep th
 
 ## Plan the Next Step
 
-ChinaFactoryHost provides factory visits, supplier checks and interpreting in China. It does not buy, pay or ship goods on these platforms. If you have a shortlist from Alibaba.com or 1688 and want to verify a supplier before ordering, see [first-time buyer support](/who-we-help/first-time-buyers/) or [factory visit planning](/factory-visits/), and send us the supplier names, product references and target quantities.
+ChinaFactoryHost provides factory visits, supplier checks and interpreting in China. It does not buy, pay or ship goods on these platforms. If you have a shortlist from Alibaba.com or 1688 and want to verify a supplier before ordering, send us the supplier names, product references and target quantities.

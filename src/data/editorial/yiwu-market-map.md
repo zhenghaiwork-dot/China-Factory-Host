@@ -58,7 +58,7 @@ The floor lists below follow the online market directory. Photographed signs can
 
 **Floor Breakdown**:
 - **1F**: Artificial flowers, flower accessories, plush/electric/inflatable/general toys
-- **2F**: Hair accessories, [fashion jewelry](/guides/yiwu-jewelry-market/)
+- **2F**: Hair accessories, fashion jewelry
 - **3F**: Festive crafts, decorative crafts, tourist souvenirs, porcelain & crystal, photo frames, jewelry findings
 - **4F**: Factory direct sales center
 - **East Extension**: 1F = jewelry findings; 2–3F = jewelry; 4F = flower accessories
@@ -175,6 +175,8 @@ For a taxi or ride-hailing pickup, send a precise entrance pin together with a p
 Agree on a named gate or information desk when meeting a supplier or colleague. Share a live location if available, and clarify whether you are inside the building or at the roadside pickup area.
 
 ## Facilities and practical preparation
+
+Before paying at the market, check [Alipay setup for foreign visitors](/guides/alipay-for-foreigners/). Compare nearby sourcing options in the [Yiwu section of the wholesale markets guide](/guides/china-wholesale-markets/#yiwu).
 
 - **Food and breaks:** locate the nearest dining area when you arrive; do not assume every district has the same food-court floor.
 - **Information and maps:** use entrance directories or ask a staffed information point for help locating a booth and the nearest accessible route.

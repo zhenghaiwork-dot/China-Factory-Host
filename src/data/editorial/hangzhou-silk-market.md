@@ -15,6 +15,8 @@ Search for **杭州中国丝绸城** in your map app, and add the English name H
 
 ## Quick Facts
 
+For the complete predeparture checklist, see [China travel essentials](/guides/travel-essentials/).
+
 | Question | Short answer |
 |---|---|
 | What is it? | A long-established district of silk shops mixing retail and small-quantity wholesale |
@@ -54,6 +56,8 @@ China Silk City is a pedestrian silk district bounded by Fengqi Road to the sout
 Go in the morning or early afternoon. Walk the street from the south gate along West Jiankang Road and browse shop by shop. Allow longer if you plan to compare fabric, clothing and bedding. If you are on a tight schedule, do not plan the visit directly before a train.
 
 ## What You Can Buy
+
+For more gift ideas and label checks, see [what to buy in China](/guides/what-to-buy-in-china/).
 
 - Printed silk scarves, square and long
 - Silk pyjamas, shirts and dresses
@@ -118,7 +122,7 @@ These are local team references, with no universal MOQ:
 
 Keqiao is in Shaoxing. Trains from Hangzhou East to Shaoxing North take about 18–20 minutes, and Keqiao is about nine kilometres from the station. [Mujia Textile guide](https://mujiatextile.com/articles/keqiao-fabric-market-guide.html) If you need fabric specifications, minimum metres per colour or mill relationships, see our [Keqiao fabric market and textile supplier visits](/destinations/shaoxing-keqiao/) page. A shopping trip to China Silk City does not replace that work.
 
-For production checks, see [Ningbo and Hangzhou factory visit planning](/destinations/ningbo-hangzhou/) and [Zhejiang manufacturing regions](/destinations/zhejiang/). For market comparison across China, see [China wholesale markets by product](/guides/china-wholesale-markets/).
+For production checks, see [Ningbo and Hangzhou factory visit planning](/destinations/ningbo-hangzhou/) and [Zhejiang manufacturing regions](/destinations/zhejiang/). For market comparison across China, see [China wholesale markets by product](/guides/china-wholesale-markets/#keqiao-shaoxing).
 
 ### A B2B trade fair in Hangzhou
 

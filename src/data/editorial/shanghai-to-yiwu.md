@@ -200,6 +200,8 @@ Our [Yiwu Market Map and District Guide](/guides/yiwu-market-map/) explains how 
 
 ### Taxis, ride-hailing and late arrivals
 
+Before arrival, use the [China travel apps checklist](/guides/china-travel-apps/) and [Alipay setup guide](/guides/alipay-for-foreigners/) to prepare ride-hailing and payment.
+
 Use the signed official taxi rank or the pickup area specified in your ride-hailing app. For taxis, use the meter; for app-based rides, confirm the quoted estimate and that a driver has accepted the booking.
 
 Do not confuse a submitted request with a confirmed car. Match the registration and pickup point before boarding. Avoid unsolicited transport offers from people approaching you inside the station.
@@ -324,7 +326,7 @@ Booking requirements depend on the service. Have working mobile data, an accessi
 
 For personal purchases and gifts, see [what to buy in China](/guides/what-to-buy-in-china/), including payment and packing checks. For products you intend to resell, use the [import product selection guide](/guides/products-to-import-from-china/).
 
-Use the [Yiwu Market Map and District Guide](/guides/yiwu-market-map/) to choose where to go before buying your train ticket. For local service arrangements, see [Yiwu sourcing and supplier visits](/destinations/yiwu/) or [factory visit planning](/services/factory-visit-planning/).
+Use the Yiwu Market Map and District Guide to choose where to go before buying your train ticket. For local service arrangements, see [Yiwu sourcing and supplier visits](/destinations/yiwu/) or [factory visit planning](/services/factory-visit-planning/).
 
 If you are still deciding between destinations, our [China wholesale markets guide](/guides/china-wholesale-markets/) compares the main market areas by product category.
 

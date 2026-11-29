@@ -89,6 +89,8 @@ Planning to compare samples in person? Start with the [Yiwu district and product
 
 ### Where to find each category
 
+For online sourcing, compare seller terms and landed costs with the [1688 vs Alibaba guide](/guides/1688-vs-alibaba/).
+
 Sourcing is usually split between two kinds of place, and many importers confuse them:
 
 - **Trading markets** (wholesale malls and showrooms) are good for looking at samples, comparing prices, and placing small trial orders. A stall may be a trader, wholesaler or factory sales office; its location does not establish who manufactures the goods.

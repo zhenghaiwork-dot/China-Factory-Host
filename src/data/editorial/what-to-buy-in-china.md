@@ -46,6 +46,8 @@ These are ideas, not a ranking. Check each against your luggage space, budget an
 
 ### 2. Silk and silk goods
 
+In Hangzhou, use the [Hangzhou Silk Market visitor guide](/guides/hangzhou-silk-market/) for entrances, prices and label checks.
+
 **Why.** Scarves, pillowcases and small accessories are light and look good as gifts.
 
 **Where to start.** Silk shops and department-store counters in silk-producing areas, and in Shanghai and Hangzhou.
@@ -93,7 +95,7 @@ These are ideas, not a ranking. Check each against your luggage space, budget an
 
 **Why.** China is a major electronics manufacturer, and Shenzhen's Huaqiangbei is one of the best-known electronics districts. Brand stores for domestic phone and camera brands are common in big cities.
 
-**Where to start.** Brand stores and large electronics retailers for warranty-backed items. Huaqiangbei for accessories and small components. See [China wholesale markets by product](/guides/china-wholesale-markets/) for how to use it.
+**Where to start.** Brand stores and large electronics retailers for warranty-backed items. Huaqiangbei for accessories and small components. See China wholesale markets by product for how to use it.
 
 **What to check.** Test the item in the shop. Ask about the warranty and whether it works in your country. For use after you return home, check the input-voltage and frequency label against your destination’s electricity supply. A plug adapter changes the connection, not the voltage. Also check software region, app availability and network compatibility. Small accessories are often cheaper in Huaqiangbei than in brand stores, but quality varies, so test every item before you leave the stall. For phones and branded electronics with a warranty, use official retail stores, not street sellers. Be wary of "name brand" goods at unrealistic prices, which are often counterfeit or refurbished.
 
@@ -214,7 +216,7 @@ These are ideas, not a ranking. Check each against your luggage space, budget an
 | Museum and gallery shops | Museum-related designs and gift items | Narrower range |
 | Specialist shops | Tea, silk, porcelain, tailoring | Compare several before you buy |
 | Local markets | Browsing and bargaining | Prices can vary by buyer; verify quality |
-| Wholesale markets | Larger quantities at lower unit prices | Many stalls sell by the dozen or carton and decline single items. See [China wholesale markets by product](/guides/china-wholesale-markets/) |
+| Wholesale markets | Larger quantities at lower unit prices | Many stalls sell by the dozen or carton and decline single items. See China wholesale markets by product |
 
 ### City-by-city shopping highlights
 
@@ -244,6 +246,8 @@ Overseas visitors can claim a refund of value-added tax on eligible goods bought
 Ask the store whether it is a designated tax-refund shop before you pay. Rules are updated from time to time, so check the current guidance.
 
 ## Payment and bargaining
+
+Set up [Alipay with a foreign card](/guides/alipay-for-foreigners/) before shopping. For electronics you will take home, compare voltage, frequency and plug fit using the [plug and voltage checklist](/guides/china-plug-type-travel-adapter/). Prepare maps and translation with the [China travel apps guide](/guides/china-travel-apps/). For resale purchases, see the [product selection guide for importers](/guides/products-to-import-from-china/).
 
 Foreign visitors can link eligible overseas bank cards to Alipay or Weixin Pay. Shanghai government guidance says a linked overseas card is generally exempt from the platform fee at 200 yuan or less, while a payment above 200 yuan may carry a 3% fee on the full amount. [Shanghai government payment guide](https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260921/c2c94d06a0454c8fa05386b80d0ae865.html) Check the fee on the app's confirmation screen.
 
@@ -283,13 +287,13 @@ For setup, see the [official guide to mobile payments in Shanghai](https://engli
 
 If you want a wider range at lower unit prices, or to see where many small goods are sold in volume, Yiwu's International Trade City is a natural next step. It is a wholesale complex with separate districts for toys, jewellery, stationery, hardware, daily goods and more.
 
-It works differently from a shopping street. Whether a stall sells single items is decided stall by stall, many decline retail, and some sell only by the dozen or carton. Our [Yiwu Market Map and District Guide](/guides/yiwu-market-map/) explains the districts, how to find your way, and what to confirm before visiting.
+It works differently from a shopping street. Whether a stall sells single items is decided stall by stall, many decline retail, and some sell only by the dozen or carton. Our Yiwu Market Map and District Guide explains the districts, how to find your way, and what to confirm before visiting.
 
 Travelling from Shanghai to browse or collect purchases? The [Shanghai-to-Yiwu travel guide](/guides/shanghai-to-yiwu/) covers train booking, station transfers and luggage planning.
 
 ## If your trip is for business
 
-Souvenirs and sourcing samples are different things. For samples and products you plan to resell, use our guides on [China wholesale markets by product](/guides/china-wholesale-markets/) and [products to import from China](/guides/products-to-import-from-china/). If you want help with supplier visits, see [visit existing suppliers](/services/existing-supplier-visits/). We do not run shopping tours.
+Souvenirs and sourcing samples are different things. For samples and products you plan to resell, use our guides on China wholesale markets by product and products to import from China. If you want help with supplier visits, see [visit existing suppliers](/services/existing-supplier-visits/). We do not run shopping tours.
 
 ## FAQ
 

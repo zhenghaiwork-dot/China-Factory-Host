@@ -28,7 +28,7 @@ For personal gifts and single-item shopping, start with [what to buy in China](/
 | Fast-fashion womenswear | Guangzhou, Shisanhang area | Wholesale-led, morning-based market |
 | Budget volume womenswear | Guangzhou, Shahe area | Lower price tier, earliest trading hours |
 | Finished shoes | Guangzhou, Zhanxi Road footwear district | Cluster of footwear malls |
-| Leather bags | Guangzhou, Sanyuanli and Ziyuangang area | Cluster of bag and leather malls |
+| Leather bags | [Guangzhou, Sanyuanli and Ziyuangang area](/guides/guangzhou-bag-market/#choosing-where-to-start) | Cluster of bag and leather malls |
 | Fabric by the metre | Keqiao (Shaoxing), then Guangzhou's Zhongda area | Largest concentration of dedicated fabric markets |
 | Electronic components and phone accessories | Shenzhen, Huaqiangbei | Dense cluster of specialist electronics malls |
 | Finished furniture | Foshan and Shunde, Lecong | Showroom and dealer district |
@@ -153,6 +153,8 @@ For jewelry-specific materials, sample checks and order preparation, read the [Y
 
 
 ### Guangzhou
+
+For the bag trade, use the [Guangzhou bag markets guide](/guides/guangzhou-bag-market/) to choose between Baiyun showrooms and Shiling suppliers.
 
 Guangzhou is not one market. Apparel, shoes, bags, fabric, toys, stationery and cosmetics sit in different districts. Treat each as its own trip.
 
@@ -288,6 +290,8 @@ Huaqiangbei is not one building. It is a district of many specialist malls, arou
 
 
 ### Keqiao (Shaoxing)
+
+For scarves and silk goods in small quantities, see the [Hangzhou Silk Market visitor guide](/guides/hangzhou-silk-market/).
 
 Keqiao hosts China Textile City, the largest concentration of dedicated fabric markets in China.
 
@@ -425,6 +429,8 @@ Useful next pages: [verify the manufacturer](/guides/factory-vs-trading-company-
 
 ## Online platforms vs wholesale markets
 
+For online quotes, compare payment, landed cost and order protection in the [1688 vs Alibaba buying guide](/guides/1688-vs-alibaba/).
+
 | Point | Physical market | Online platform |
 |---|---|---|
 | Seeing the product | You can touch, test and compare side by side | Depends on photos, video and samples |
@@ -436,6 +442,8 @@ Useful next pages: [verify the manufacturer](/guides/factory-vs-trading-company-
 Check the platform's current rules and fees yourself. They change.
 
 ## Planning your trip
+
+Use the [China travel essentials checklist](/guides/travel-essentials/) to prepare charging, apps and everyday payments before departure.
 
 ### Scale
 

@@ -1,6 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const { document, current, quickLinks = [], quickLabel = 'Explore topics', category = 'Sourcing guide' } = Astro.props;
+import navigation from '../data/guide-navigation.json';
+
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1) ?? '';
+const travel = navigation.travel.includes(slug);
+const isTravelHub = slug === 'travel-essentials';
+const categoryCrumb = travel
+  ? { href: '/guides/travel-essentials/', label: 'Travel essentials' }
+  : { href: '/guides/#markets-and-products', label: 'Markets and product selection' };
+const crumbs = [{ href: '/guides/', label: 'Guides' }];
+if (!isTravelHub) crumbs.push(categoryCrumb);
+const related = navigation.related[slug as keyof typeof navigation.related] ?? [];
+const { document, quickLinks = [], quickLabel = 'Explore topics', category = 'Sourcing guide' } = Astro.props;
 const { compiledContent, frontmatter, getHeadings } = document;
 import '../styles/wholesale-guide.css';
 const headings = await getHeadings();
@@ -25,7 +36,7 @@ const chapters = headings.filter(h => h.depth === 2);
 const cities = quickLinks;
 const updated = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(frontmatter.updated));
 ---
-<BaseLayout title={frontmatter.title} description={frontmatter.description} current={current} crumbs={[{href:'/guides/',label:'Guides'}]} cta={false}>
+<BaseLayout title={frontmatter.title} description={frontmatter.description} current={frontmatter.title} crumbs={crumbs} cta={false}>
   <div class="market-guide">
     <header class="market-hero" id="article-top">
       <div class="market-meta"><span>{category}</span><span>Updated {updated}</span></div>
@@ -47,6 +58,14 @@ const updated = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',yea
       <article class="market-prose">
         <div class="market-editor-note" set:html={note} />
         {sections.map(section => <section class="market-chapter" set:html={section} />)}
+        {related.length > 0 && (
+          <section class="market-chapter" aria-labelledby="related-guides-heading">
+            <h2 id="related-guides-heading">Related guides</h2>
+            <ul>
+              {related.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+            </ul>
+          </section>
+        )}
       </article>
     </div>
   </div>

@@ -46,6 +46,8 @@ We do not recommend or sell a VPN or eSIM product, and we have no commercial arr
 
 ## 3. Payment
 
+For card setup, fees and common payment problems, see our [Alipay guide for foreign visitors](/guides/alipay-for-foreigners/).
+
 ### Alipay and WeChat Pay
 
 China's everyday payments run on Alipay and WeChat Pay. Foreign visitors can link an overseas card directly in either app, and Alipay is usually described as the smoother of the two for tourists. [Trip.com guide](https://in.trip.com/guide/info/china-apps.html)

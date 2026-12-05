@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import OnsitePhoto from '../../../components/OnsitePhoto.astro';
 import { FILMING_LEAD_TIME } from '../../../data/site.ts';
 
 const visitGuide = '/guides/how-to-plan-a-china-factory-visit/';
@@ -37,10 +36,12 @@ const steps = [
           <a class="sz-link" href="/contact/">Discuss your Shenzhen visit <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="sz-photo">
-        <OnsitePhoto id="04" eager sizes="(max-width: 800px) 100vw, 42vw" />
-        <figcaption>On-site visit reference · Reviewing workshop equipment</figcaption>
-      </figure>
+      <aside class="sz-route-panel" aria-labelledby="sz-route-title">
+        <h2 id="sz-route-title">Start with your task</h2>
+        <a href="#huaqiangbei"><span><strong>Compare samples</strong><small>Huaqiangbei · Futian</small></span><span aria-hidden="true">↘</span></a>
+        <a href="#production"><span><strong>Check a production line</strong><small>Bao’an and Longhua · Shenzhen</small></span><span aria-hidden="true">↘</span></a>
+        <a href="#tooling"><span><strong>Review tooling and enclosures</strong><small>Dongguan · Pearl River Delta</small></span><span aria-hidden="true">↘</span></a>
+      </aside>
     </header>
 
     <nav class="sz-shell sz-jump" aria-label="On this page">
@@ -56,12 +57,10 @@ const steps = [
         <h2>Choose a stop by what you need to learn</h2>
       </div>
       <div class="sz-places">
-        {locations.map(({ name, area, purpose, detail, href, label }) => (
-          <article>
-            <p class="sz-kicker">{area}</p>
-            <h3>{name}</h3>
-            <p class="sz-purpose">{purpose}</p>
-            <p>{detail}</p>
+        {locations.map(({ name, area, purpose, detail, href, label }, index) => (
+          <article id={['huaqiangbei', 'production', 'tooling'][index]}>
+            <header><p class="sz-kicker">{area}</p><h3>{name}</h3></header>
+            <div><p class="sz-purpose">{purpose}</p><p>{detail}</p></div>
             <a class="sz-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
           </article>
         ))}
@@ -102,7 +101,7 @@ const steps = [
       </div>
     </section>
 
-    <section class="sz-band" id="related-guides">
+    <section id="related-guides">
       <div class="sz-shell sz-section sz-split">
         <div class="sz-heading"><p class="sz-kicker">Keep planning</p><h2>Related guides</h2></div>
         <div class="sz-reading">
@@ -120,7 +119,7 @@ const steps = [
 <style>
   .sz-guide { --sz-line: #dededb; --sz-muted: #53565d; --sz-band: #f7f7f5; }
   .sz-shell { width: min(100% - 3rem, 74rem); margin-inline: auto; }
-  .sz-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .sz-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
   .sz-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-700); margin: 0 0 1rem; }
   h1, h2, h3 { text-wrap: balance; }
   h1 { font-size: clamp(2.15rem, 1.25rem + 3.7vw, 4rem); line-height: 1.08; letter-spacing: -.045em; margin: 0; }
@@ -130,9 +129,13 @@ const steps = [
   .sz-lead { font-size: clamp(1rem, .9rem + .35vw, 1.2rem); margin: 1.5rem 0; }
   .sz-actions { display: flex; gap: .75rem 1.5rem; align-items: center; flex-wrap: wrap; }
   .sz-actions .btn { white-space: normal; }
-  .sz-photo { margin: 0; min-width: 0; }
-  .sz-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .55rem; }
-  figcaption { color: var(--sz-muted); font-size: .82rem; margin-top: .6rem; }
+  .sz-route-panel { background: #232321; color: #f9f8f5; border-radius: .75rem; padding: clamp(1.15rem, 3vw, 2rem); min-width: 0; }
+  .sz-route-panel h2 { color: inherit; font-size: 1rem; letter-spacing: 0; margin: 0 0 .75rem; }
+  .sz-route-panel a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 1px solid #575652; color: inherit; text-decoration: none; }
+  .sz-route-panel a:hover { color: #ffd5cf; }
+  .sz-route-panel a:focus-visible { outline-color: #ffd5cf; }
+  .sz-route-panel strong { display: block; line-height: 1.35; }
+  .sz-route-panel small { display: block; margin-top: .35rem; color: #d5d2cc; line-height: 1.45; }
   .sz-link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-weight: 600; text-underline-offset: .23em; }
   .sz-jump { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-block: .4rem; border-block: 1px solid var(--sz-line); }
   .sz-jump a, .sz-reading a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
@@ -141,12 +144,17 @@ const steps = [
   .sz-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
   .sz-guide section[id] { scroll-margin-top: 8rem; }
   .sz-heading > p:not(.sz-kicker) { margin: 1rem 0 0; max-width: 40ch; }
-  .sz-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2rem; margin-top: 2rem; }
-  .sz-places article { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-top: 1.25rem; border-top: 1px solid var(--sz-line); }
+  .sz-places { margin-top: 2rem; container-type: inline-size; }
+  .sz-places article { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--sz-line); scroll-margin-top: 9rem; }
+  .sz-places article:last-child { border-bottom: 1px solid var(--sz-line); }
   .sz-places h3 { font-size: 1.5rem; }
-  .sz-places p { margin: 0 0 .65rem; }
+  .sz-places p { margin: 0 0 .45rem; }
   .sz-places .sz-purpose { color: var(--ink-900); font-weight: 600; }
-  .sz-places a { margin-top: auto; }
+  .sz-places a { align-self: center; }
+  @container (max-width: 45rem) {
+    .sz-places article { grid-template-columns: 1fr; gap: .5rem; padding-block: 1.15rem; }
+    .sz-places h3 { margin-bottom: 0; }
+  }
   .sz-band { background: var(--sz-band); }
   .sz-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(1.5rem, 5vw, 4.5rem); }
   .sz-steps { padding: 0; margin: 0; list-style: none; }
@@ -159,7 +167,6 @@ const steps = [
   @media (max-width: 800px) {
     .sz-shell { width: min(100% - 2.5rem, 74rem); }
     .sz-hero, .sz-split { grid-template-columns: minmax(0, 1fr); }
-    .sz-photo :global(img) { aspect-ratio: 16 / 9; }
     .sz-jump { gap: 0 1.25rem; }
   }
 </style>

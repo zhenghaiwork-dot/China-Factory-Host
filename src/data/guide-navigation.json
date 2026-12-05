@@ -7,7 +7,8 @@
     "shanghai-to-yiwu",
     "what-to-buy-in-china",
     "travel-essentials",
-    "chinese-calendar"
+    "chinese-calendar",
+    "china-visa-for-buyers"
   ],
   "related": {
     "guangzhou-bag-market": [
@@ -148,6 +149,20 @@
       {
         "label": "Factory visit checklist",
         "href": "/guides/china-factory-visit-checklist/"
+      }
+    ],
+    "china-visa-for-buyers": [
+      {
+        "label": "Essential apps for traveling in China",
+        "href": "/guides/china-travel-apps/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "Plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
       }
     ]
   }

@@ -11,6 +11,8 @@ Use this checklist to choose the guides that fit your itinerary.
 
 ## Before departure
 
+- [Choose a month for your China sourcing trip](/guides/best-time-to-visit-china-sourcing/) based on supplier schedules, holidays and trade fairs.
+
 - [Check visa and entry options for buyers](/guides/china-visa-for-buyers/) before booking flights or supplier appointments.
 
 - [Compare eSIMs, roaming and local SIM cards](/guides/esim-sim-card-china/) before choosing a data plan.

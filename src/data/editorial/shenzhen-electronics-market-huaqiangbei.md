@@ -203,6 +203,8 @@ Take a high-speed train from Guangzhou South to Shenzhen North or Futian (29–3
 
 ## Plan Your Shenzhen Electronics Visit
 
+Compare [using a sourcing agent with visiting suppliers directly](/guides/china-sourcing-agent-vs-factory-visit/) before booking. Check the [sourcing trip timing guide](/guides/best-time-to-visit-china-sourcing/#best-time-by-manufacturing-region) when choosing dates.
+
 Use the [Shenzhen manufacturing and supplier visit guide](/destinations/shenzhen/) to plan the factory leg of your trip.
 
 If you are combining a Huaqiangbei market scan with factory audits in Bao'an, Longhua or Dongguan, tell us your product category, target quantity and compliance market. We help with supplier shortlisting, factory appointments, visit routes and on-site interpreting. See [China Sourcing Trips](/china-sourcing-trips/) or [Factory Visit Planning](/services/factory-visit-planning/).

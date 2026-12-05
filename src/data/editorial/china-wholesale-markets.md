@@ -403,6 +403,8 @@ No market-wide photography rule was found for Yiwu, and rules differ by vendor a
 
 ## From market sample to verified supplier
 
+If you are deciding who should manage follow-up, compare [agent-led sourcing and direct supplier visits](/guides/china-sourcing-agent-vs-factory-visit/).
+
 ### When the market is enough
 
 - You are buying standard ready stock with no changes.

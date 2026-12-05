@@ -122,6 +122,8 @@ These are patterns buyers commonly report, not a measure of how often they occur
 
 ## Using an Agent on 1688
 
+For a broader decision, see [when to hire a China sourcing agent and when to visit suppliers](/guides/china-sourcing-agent-vs-factory-visit/).
+
 An agent in China can pay the seller, receive the parcel at a warehouse, check visible contents, consolidate parcels and arrange export shipping. Agent-published guides mention service fees of roughly 3–10% of order value, or flat fees per order, plus freight. These figures come from agents and vary by service level, so ask each agent for a written fee schedule. [Refundy agent guide](https://en.blog.refundy.co/1688-agents-compared)
 
 The percentage fee is only one of several layers. Ask the agent to itemise:

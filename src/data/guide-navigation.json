@@ -1,5 +1,6 @@
 {
   "travel": [
+    "best-time-to-visit-china-sourcing",
     "china-travel-apps",
     "alipay-for-foreigners",
     "china-plug-type-travel-adapter",
@@ -178,6 +179,48 @@
       {
         "label": "China visa and entry options for buyers",
         "href": "/guides/china-visa-for-buyers/"
+      }
+    ],
+    "china-sourcing-agent-vs-factory-visit": [
+      {
+        "label": "1688 vs Alibaba buying guide",
+        "href": "/guides/1688-vs-alibaba/"
+      },
+      {
+        "label": "Plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      },
+      {
+        "label": "Factory visit planning service",
+        "href": "/services/factory-visit-planning/"
+      }
+    ],
+    "shenzhen-electronics-market-huaqiangbei": [
+      {
+        "label": "Guangzhou bag markets sourcing guide",
+        "href": "/guides/guangzhou-bag-market/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "Shenzhen electronics sourcing and factory visits",
+        "href": "/destinations/shenzhen/"
+      }
+    ],
+    "best-time-to-visit-china-sourcing": [
+      {
+        "label": "China visa and entry options for buyers",
+        "href": "/guides/china-visa-for-buyers/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "China sourcing agent or visit suppliers yourself?",
+        "href": "/guides/china-sourcing-agent-vs-factory-visit/"
       }
     ]
   }

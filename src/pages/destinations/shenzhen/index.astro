@@ -1,169 +1,165 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import DestinationPage from '../../../components/DestinationPage.astro';
-/* Single source of truth for the filming lead time — the same figure appears on
-   the creator tour and filming coordination pages, so it is imported, not retyped. */
+import OnsitePhoto from '../../../components/OnsitePhoto.astro';
 import { FILMING_LEAD_TIME } from '../../../data/site.ts';
 
-const title = "Shenzhen Electronics Sourcing and Factory Visits";
-const description =
-  'Hosted electronics factory visits in Shenzhen and the surrounding Pearl River Delta, with filming coordination for creators.';
+const visitGuide = '/guides/how-to-plan-a-china-factory-visit/';
+const marketGuide = '/guides/shenzhen-electronics-market-huaqiangbei/';
+const timingGuide = '/guides/best-time-to-visit-china-sourcing/#best-time-by-manufacturing-region';
+const agentGuide = '/guides/china-sourcing-agent-vs-factory-visit/';
+const locations = [
+  { name: 'Huaqiangbei', area: 'Futian', purpose: 'Compare samples', detail: 'Compare ready-stock parts, accessories and alternatives. Record the booth, part number and sample condition before following up.', href: marketGuide, label: 'Explore the Huaqiangbei market guide' },
+  { name: 'Bao’an and Longhua', area: 'Shenzhen', purpose: 'Check production', detail: 'Shortlist board assembly, device assembly and testing suppliers. Ask which operations are done at the address you will visit.', href: '/industries/electronics-smart-hardware/', label: 'Prepare an electronics sourcing brief' },
+  { name: 'Dongguan', area: 'Pearl River Delta', purpose: 'Check tooling and enclosures', detail: 'If the brief calls for machining, moulds or enclosures, confirm where that work happens and schedule it separately.', href: '/destinations/guangzhou-dongguan/', label: 'Explore the Guangzhou and Dongguan cluster' },
+];
+const steps = [
+  { title: 'Define the process you need to see', text: 'Bring a reference product, target quantities and destination market. Specify whether the appointment is for PCB fabrication, SMT assembly, tooling or final testing.' },
+  { title: 'Match the showroom to the production address', text: 'Record sample labels and the legal seller. Ask who runs each production stage and which address appears on the paperwork.' },
+  { title: 'Confirm access and leave time for follow-up', text: 'Ask which line will be running, who will attend and what you can photograph. Group confirmed appointments by area and allow time to write up what you learned.' },
+];
 ---
-
 <BaseLayout
-  title={title}
-  description={description}
-  track="creator"
+  title="Shenzhen Electronics Sourcing and Factory Visits"
+  description="Plan an electronics sourcing trip to Shenzhen. Compare samples in Huaqiangbei, choose the right production sites, and prepare supplier appointments and filming permissions."
   active="destinations"
   crumbs={[{ href: '/destinations/', label: 'Destinations' }]}
   current="Shenzhen"
-  cta={{
-    eyebrow: 'Next step',
-    title: 'Plan a Shenzhen trip that gets past the markets.',
-    lead: 'Tell us what you want to film or build. We will tell you which floors can realistically host you.',
-    /* No secondary: the primary already points at /contact/, and a second
-       button to the same page is a false choice (director's round-2 ruling). */
-    primary: { label: 'Plan my trip to Shenzhen', href: '/contact/' },
-    form: { destination: 'Shenzhen' },
-  }}
+  cta={false}
 >
-  <DestinationPage
-    region="Guangdong"
-    cityShort="Shenzhen"
-    track="creator"
-    slotName="SZX ELECTRONICS LINE"
-    h1="Shenzhen Electronics Sourcing and Factory Visits"
-    lead="Explore electronics suppliers and arrange visits to the relevant production sites. Market sellers, design teams and manufacturers can have different roles."
-    audience="Best for: creators filming electronics and hardware supply chains, and buyers sourcing components or tooling."
-    micro={[
-      'Consumer electronics and drones',
-      'Prototype-to-production speed',
-      'Creator favourite — with conditions',
-    ]}
-    facts={[
-      {
-        k: 'Iteration speed',
-        v: 'Very high',
-        note: 'Component availability and local engineering make short development cycles realistic.',
-      },
-      {
-        k: 'Typical MOQ',
-        v: 'Mid',
-        note: 'Higher than Yiwu, lower than heavy manufacturing — driven by line setup rather than tooling.',
-      },
-      {
-        k: 'Filming notice',
-        v: '3–4 weeks',
-        note: 'Usually agrees; restrictions tend to be specific rather than blanket.',
-      },
-    ]}
-    why={[
-      'Shenzhen compresses the <a href="/industries/electronics-smart-hardware/">electronics supply chain</a> into one metro area: component sourcing, PCB fabrication, SMT assembly, enclosures, tooling and firmware contractors, all reachable in a day of driving.',
-      'For <a href="/who-we-help/creators/">creators</a> it is visually the most interesting cluster in China and arguably the most watched. A factory floor here reads immediately to an audience that has seen a hundred Yiwu market videos.',
-      'For buyers it is where iteration speed is a genuine advantage — not just for prototypes, but for revisions after the first production run has already shipped.',
-      'The catch is the same every year: plenty of “factories” here are assembly rooms subcontracting the interesting parts. Whether anything is actually being made on site is <a href="/about/how-we-vet-factories/">verified on the floor</a>, not in a meeting room.',
-    ]}
-    markets={[
-      {
-        k: 'Consumer electronics',
-        v: 'Audio, chargers, power banks, wearables — mature <a href="/industries/electronics-smart-hardware/">electronics</a> component ecosystems with short lead times.',
-      },
-      {
-        k: 'Drones & RC',
-        v: 'Airframes, flight controllers, camera gimbals — a genuinely specialised local supply chain.',
-      },
-      {
-        k: 'PCB & PCBA',
-        v: 'Fabrication and assembly often within the same industrial district, sometimes under one roof.',
-      },
-      {
-        k: 'Enclosures & tooling',
-        v: 'Injection tooling and CNC machining in <a href="/destinations/guangzhou-dongguan/">Dongguan</a>, roughly an hour away.',
-      },
-      {
-        k: 'Displays & optics',
-        v: 'Panels, lenses, camera modules — with adjacent supply in Dongguan and Huizhou.',
-      },
-      {
-        k: 'Component markets',
-        v: 'Where prototypes are actually built. Useful context for creators, and honest about being trade rather than manufacture.',
-      },
-    ]}
-    itinTitle="Four days: one layer at a time."
-    itinLead="Component markets and real factories serve different purposes. Doing them in the right order changes what you learn from both."
-    itinerary={[
-      {
-        day: 'DAY 1',
-        time: 'MARKET',
-        title: 'Component floor context',
-        desc: 'Understanding what is commodity and what is proprietary before discussing your product with anyone.',
-        slot: 'SZX · COMPONENT FLOOR',
-      },
-      {
-        day: 'DAY 2',
-        time: 'PCBA',
-        title: 'Board fabrication and assembly',
-        desc: 'A real SMT line: paste printing, pick-and-place, reflow, AOI. Filming usually permitted once you ask properly.',
-        slot: 'SZX · SMT LINE',
-      },
-      {
-        day: 'DAY 3',
-        time: 'FINAL ASSEMBLY',
-        title: 'Enclosure, assembly and test',
-        desc: 'Where the board becomes a product — including the parts most visitors never see being made.',
-        slot: 'SZX · FINAL ASSEMBLY',
-      },
-      {
-        day: 'DAY 4',
-        time: 'TOOLING',
-        title: 'Tooling visit in Dongguan',
-        desc: 'An hour out, worth the trip. Tooling rooms tell you whether a supplier makes things or only assembles them.',
-        slot: 'SZX · DG TOOLING',
-      },
-      {
-        day: 'DAY 4',
-        time: 'WRAP',
-        title: 'Pick-ups and debrief',
-        desc: 'B-roll around the industrial zone, then a structured recap of everything seen.',
-        slot: 'SZX · INDUSTRIAL ZONE',
-      },
-    ]}
-    filmLead="Popular with creators for good reasons — and the restrictions are more specific here than visitors expect."
-    film={{
-      answer: 'Usually yes for assembly and test; board-level lines often agree too, with conditions.',
-      lead: 'Three to four weeks, longer for anything involving branded or NDA-covered work.',
-      refused: 'Screens bearing customer names, unshipped designs on monitors, and any line under a brand NDA.',
-      note: 'EMI-sensitive and testing areas are common restrictions — worth asking for explicitly rather than assuming.',
-    }}
-    seasons={[
-      'Best months: March–May and September–November.',
-      'Chinese New Year is the hard closure; Shenzhen empties noticeably and recovery is slow.',
-      'Product launch cycles drive secrecy — if a client sees a competitor filming during a launch period, expect refusals.',
-      'Peak production before Western holidays runs roughly August–October, when floors are least available for visitors.',
-    ]}
-    timingWarnings={[
-      `<b>Booking an electronics visit inside ${FILMING_LEAD_TIME}.</b> Permission odds fall sharply.`,
-      '<b>Assuming the brand on the box is the manufacturer.</b> Often it is not, which is check number two.',
-      '<b>Filming screens and monitors without asking.</b> The fastest way to lose access mid-day.',
-    ]}
-    vetDesc="Electronics suppliers frequently assemble rather than manufacture. Two of the five checks exist specifically to catch that difference on site."
-    related={[
-      { k: "Market guide", t: "Shenzhen electronics markets and Huaqiangbei", href: "/guides/shenzhen-electronics-market-huaqiangbei/" },
-      { k: 'Markets', t: 'Compare Huaqiangbei with other wholesale markets', href: '/guides/china-wholesale-markets/#shenzhen-huaqiangbei' },
-      { k: 'Shopping', t: 'Buying gadgets for personal use', href: '/guides/what-to-buy-in-china/#5-gadgets-and-consumer-electronics' },
-      { k: 'Trade fairs', t: 'Shenzhen gifts and home products fair', href: '/china-trade-fairs/#filters=city%3DShenzhen' },
-      {
-        k: 'Destination',
-        t: 'Guangzhou / Dongguan',
-        href: '/destinations/guangzhou-dongguan/',
-      },
-      { k: 'Destination', t: 'Yiwu', href: '/destinations/yiwu/' },
-      {
-        k: 'Service',
-        t: 'Filming coordination',
-        href: '/services/on-site-support/filming-coordination/',
-      },
-      { k: 'Service', t: 'Creator factory tour', href: '/services/creator-factory-tour/' },
-    ]}
-  />
+  <div class="sz-guide">
+    <header class="sz-shell sz-hero">
+      <div>
+        <p class="sz-kicker">Guangdong · Electronics sourcing</p>
+        <h1>Shenzhen electronics sourcing and factory visits</h1>
+        <p class="sz-lead">Compare components and samples in Huaqiangbei. Then visit the site that handles the production stage you need to verify.</p>
+        <div class="sz-actions">
+          <a class="btn btn--primary" href="#where-to-start">Choose where to start</a>
+          <a class="sz-link" href="/contact/">Discuss your Shenzhen visit <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="sz-photo">
+        <OnsitePhoto id="04" eager sizes="(max-width: 800px) 100vw, 42vw" />
+        <figcaption>On-site visit reference · Reviewing workshop equipment</figcaption>
+      </figure>
+    </header>
+
+    <nav class="sz-shell sz-jump" aria-label="On this page">
+      <a href="#where-to-start">Markets and production</a>
+      <a href="#visit-plan">Visit checklist</a>
+      <a href="#filming">Filming and timing</a>
+      <a href="#related-guides">Related guides</a>
+    </nav>
+
+    <section class="sz-shell sz-section" id="where-to-start">
+      <div class="sz-heading">
+        <p class="sz-kicker">Where to start</p>
+        <h2>Choose a stop by what you need to learn</h2>
+      </div>
+      <div class="sz-places">
+        {locations.map(({ name, area, purpose, detail, href, label }) => (
+          <article>
+            <p class="sz-kicker">{area}</p>
+            <h3>{name}</h3>
+            <p class="sz-purpose">{purpose}</p>
+            <p>{detail}</p>
+            <a class="sz-link" href={href}>{label} <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="sz-band" id="visit-plan">
+      <div class="sz-shell sz-section sz-split">
+        <div class="sz-heading">
+          <p class="sz-kicker">Visit checklist</p>
+          <h2>Turn a market shortlist into factory appointments</h2>
+          <p>Use the same product brief at each stop so you can compare answers and evidence.</p>
+        </div>
+        <ol class="sz-steps">
+          {steps.map(({ title, text }, i) => (
+            <li><span aria-hidden="true">0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="sz-shell sz-section sz-split" id="filming">
+      <div class="sz-heading">
+        <p class="sz-kicker">Access and timing</p>
+        <h2>Confirm the schedule with each supplier</h2>
+      </div>
+      <div class="sz-notes">
+        <div>
+          <h3>Filming permissions</h3>
+          <p>Share the shot list and allow at least {FILMING_LEAD_TIME} for coordination. Ask about customer names, screens, unreleased designs and test areas. Permission depends on the host and production schedule.</p>
+          <a class="sz-link" href="/services/on-site-support/filming-coordination/">Factory filming coordination ↗</a>
+        </div>
+        <div>
+          <h3>When to go</h3>
+          <p>Spring and autumn are useful starting points. Check Lunar New Year ramp-up, trade fair demand and whether your line will be running before booking travel.</p>
+          <a class="sz-link" href={timingGuide}>Best time to visit by manufacturing region ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sz-band" id="related-guides">
+      <div class="sz-shell sz-section sz-split">
+        <div class="sz-heading"><p class="sz-kicker">Keep planning</p><h2>Related guides</h2></div>
+        <div class="sz-reading">
+          <a href="/guides/china-wholesale-markets/#shenzhen-huaqiangbei">Compare Shenzhen with other wholesale markets <span aria-hidden="true">↗</span></a>
+          <a href={agentGuide}>Choose between a sourcing agent and visiting suppliers <span aria-hidden="true">↗</span></a>
+          <a href={visitGuide}>Plan a China factory visit <span aria-hidden="true">↗</span></a>
+          <a href="/about/how-we-vet-factories/">See how supplier checks work <span aria-hidden="true">↗</span></a>
+          <a href="/china-trade-fairs/#filters=city%3DShenzhen">Find trade fairs in Shenzhen <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .sz-guide { --sz-line: #dededb; --sz-muted: #53565d; --sz-band: #f7f7f5; }
+  .sz-shell { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+  .sz-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+  .sz-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-700); margin: 0 0 1rem; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 { font-size: clamp(2.15rem, 1.25rem + 3.7vw, 4rem); line-height: 1.08; letter-spacing: -.045em; margin: 0; }
+  h2 { font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1.16; letter-spacing: -.033em; margin: 0; }
+  h3 { font-size: 1.22rem; line-height: 1.35; margin: 0 0 .5rem; }
+  p:not(.sz-kicker) { color: var(--sz-muted); line-height: 1.75; }
+  .sz-lead { font-size: clamp(1rem, .9rem + .35vw, 1.2rem); margin: 1.5rem 0; }
+  .sz-actions { display: flex; gap: .75rem 1.5rem; align-items: center; flex-wrap: wrap; }
+  .sz-actions .btn { white-space: normal; }
+  .sz-photo { margin: 0; min-width: 0; }
+  .sz-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .55rem; }
+  figcaption { color: var(--sz-muted); font-size: .82rem; margin-top: .6rem; }
+  .sz-link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-weight: 600; text-underline-offset: .23em; }
+  .sz-jump { display: flex; flex-wrap: wrap; gap: 0 2rem; padding-block: .4rem; border-block: 1px solid var(--sz-line); }
+  .sz-jump a, .sz-reading a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
+  a:hover { color: var(--accent-700); }
+  a:focus-visible { outline: 2px solid var(--accent-700); outline-offset: 4px; }
+  .sz-section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .sz-guide section[id] { scroll-margin-top: 8rem; }
+  .sz-heading > p:not(.sz-kicker) { margin: 1rem 0 0; max-width: 40ch; }
+  .sz-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem 2rem; margin-top: 2rem; }
+  .sz-places article { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-top: 1.25rem; border-top: 1px solid var(--sz-line); }
+  .sz-places h3 { font-size: 1.5rem; }
+  .sz-places p { margin: 0 0 .65rem; }
+  .sz-places .sz-purpose { color: var(--ink-900); font-weight: 600; }
+  .sz-places a { margin-top: auto; }
+  .sz-band { background: var(--sz-band); }
+  .sz-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(1.5rem, 5vw, 4.5rem); }
+  .sz-steps { padding: 0; margin: 0; list-style: none; }
+  .sz-steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1.25rem 0; border-top: 1px solid var(--sz-line); }
+  .sz-steps li > span { font-size: .8rem; font-weight: 700; color: var(--accent-700); }
+  .sz-steps p, .sz-notes p { margin: 0; }
+  .sz-notes > div { border-top: 1px solid var(--sz-line); padding: 1.25rem 0 .75rem; }
+  .sz-notes a { margin-top: .35rem; }
+  .sz-reading a { justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--sz-line); }
+  @media (max-width: 800px) {
+    .sz-shell { width: min(100% - 2.5rem, 74rem); }
+    .sz-hero, .sz-split { grid-template-columns: minmax(0, 1fr); }
+    .sz-photo :global(img) { aspect-ratio: 16 / 9; }
+    .sz-jump { gap: 0 1.25rem; }
+  }
+</style>

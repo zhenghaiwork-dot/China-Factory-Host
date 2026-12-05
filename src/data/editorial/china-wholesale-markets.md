@@ -274,6 +274,8 @@ This is an example, not a fixed itinerary. It assumes you travel by metro. Parki
 
 ### Shenzhen: Huaqiangbei
 
+For building specialties and sample checks, see the [Huaqiangbei electronics market buyer guide](/guides/shenzhen-electronics-market-huaqiangbei/).
+
 Huaqiangbei is not one building. It is a district of many specialist malls, around 1.45 square kilometres by one guide's count.
 
 - **SEG Electronics Market** (SEG Plaza, 1002 Huaqiang North Road) and **Huaqiang Electronics World** focus on components, modules and boards.

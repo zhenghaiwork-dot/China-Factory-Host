@@ -34,6 +34,8 @@ For the complete predeparture checklist, see [China travel essentials](/guides/t
 
 ## 1. Entry: Arrival Card
 
+Check [China visa and entry options](/guides/china-visa-for-buyers/) before departure.
+
 Foreign nationals can fill in their entry information online before travelling, starting from 20 November 2025. The official channels are the National Immigration Administration (NIA) website, the NIA 12367 app, and its WeChat or Alipay mini-program. If you cannot do it in advance, you can complete it at the port by scanning a QR code, using on-site devices or filling in a paper card. [Chinese Embassy notice](https://us.china-embassy.gov.cn/eng/lsfw/zj/notice/202512/t20251203_11765346.htm)
 
 Use the official [NIA arrival card page](https://s.nia.gov.cn/ArrivalCardFillingPC/). The form is free, so do not pay a third-party site that imitates it.

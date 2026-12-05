@@ -117,6 +117,8 @@ Third-party visa agents charge their own service fees on top of the government f
 
 ## The Online Arrival Card
 
+For access to the online form after landing, prepare [mobile data or a local SIM](/guides/esim-sim-card-china/) in advance.
+
 Since 20 November 2025, foreign travellers can fill in their entry information online before arrival, through the National Immigration Administration website, the "移民局 12367" app or its WeChat mini-program. The service is free. Travellers who cannot fill it in beforehand can complete it on arrival with a QR code, a self-service terminal or a paper card. [National Immigration Administration notice](https://www.szlhq.gov.cn/english/services/visa/content/post_12619653.html) On-the-ground reports say a pre-filled card is quicker at the desk, because the officer scans a QR code, while filling it in on arrival means a longer queue.
 
 The arrival card is not a visa. Use only the official channels, and do not pay a third party to submit it. [National Immigration Administration](https://s.nia.gov.cn/ArrivalCardFillingPhone/service-instruction)

@@ -11,11 +11,11 @@ import { waLink, SITE_URL } from '../../data/site.ts';
 
 const title = "Canton Fair Buyer Guide and Factory Visit Planning";
 const description =
-  'The 140th Canton Fair runs 15 October to 4 November 2026 in three phases at Pazhou, Guangzhou. Where the fair is today, what it can and cannot tell you, and the seven guides for before, during and after it.';
+  'The 141st Canton Fair runs 15 April to 5 May 2027 in three phases at Pazhou, Guangzhou. Where the fair is today, what it can and cannot tell you, and the seven guides for before, during and after it.';
 
 const wa = waLink('Hi, I am going to Canton Fair and want to add factory visits after it.');
 
-/* The 140th session, autumn 2026. Dates and phase themes are the organiser's
+/* The 141st session, spring 2027. Dates and phase themes are the organiser's
    (Ministry of Commerce notice + cantonfair.org.cn); if an organiser moves
    them, the honest move is to say so and send the reader to the source.
 
@@ -25,25 +25,25 @@ const phases = [
   {
     no: 1,
     days: 5,
-    from: '2026-10-15',
-    to: '2026-10-19',
-    dates: 'Phase 1 · 15–19 October 2026',
+    from: '2027-04-15',
+    to: '2027-04-19',
+    dates: 'Phase 1 · 15–19 April 2027',
     theme: 'Advanced manufacturing — appliances and consumer electronics, industrial automation and machinery, vehicles and parts, lighting, hardware and tools.',
   },
   {
     no: 2,
     days: 5,
-    from: '2026-10-23',
-    to: '2026-10-27',
-    dates: 'Phase 2 · 23–27 October 2026',
+    from: '2027-04-23',
+    to: '2027-04-27',
+    dates: 'Phase 2 · 23–27 April 2027',
     theme: 'Quality home life — ceramics and kitchenware, household goods, glass and handicrafts, gifts and festival items, building and decorative materials, furniture.',
   },
   {
     no: 3,
     days: 5,
-    from: '2026-10-31',
-    to: '2026-11-04',
-    dates: 'Phase 3 · 31 October – 4 November 2026',
+    from: '2027-05-01',
+    to: '2027-05-05',
+    dates: 'Phase 3 · 1–5 May 2027',
     theme: 'Better living — toys, apparel, textiles and fabrics, shoes and bags, home textiles, stationery, food, sports and leisure.',
   },
 ];
@@ -72,7 +72,7 @@ const faqs = [
   {
     q: 'Do I need to attend all three phases?',
     a: [
-      'No. Each phase covers different categories, so attend the phase that holds your product. The halls close for switch-over between phases (20–22 October and 28–30 October 2026), which is often the best window for factory visits because suppliers are free of their booths. What three days can hold is worked through in the guide on visiting factories between phases.',
+      'No. Each phase covers different categories, so attend the phase that holds your product. The halls close for switch-over between phases (20–22 and 28–30 April 2027), which is often the best window for factory visits because suppliers are free of their booths. What three days can hold is worked through in the guide on visiting factories between phases.',
     ],
   },
   {
@@ -105,7 +105,7 @@ const collectionSchema = {
   name: 'Canton Fair buyer guide',
   description,
   url: canonical,
-  dateModified: '2026-10-14',
+  dateModified: '2026-12-05',
   inLanguage: 'en',
   mainEntity: {
     '@type': 'ItemList',
@@ -145,11 +145,12 @@ const collectionSchema = {
           <p class="eyebrow">Canton Fair</p>
           <h1>Canton Fair Buyer Guide and Factory Visit Planning</h1>
           <p class="lead hero__lead">
-            The 140th session runs 15 October to 4 November 2026 in three phases at the Canton Fair
+            The 141st session runs 15 April to 5 May 2027 in three phases at the Canton Fair
             Complex in Pazhou, Guangzhou. This page is the part nobody at the fair sells you: where
             the fair is today, what it cannot tell you, and the seven guides for before, during and
             after it.
           </p>
+          <p><a href="https://cief.cantonfair.org.cn/cn/newcollection/detail.aspx?oid=62012">Official 141st Canton Fair announcement</a> · <a href="/guides/china-visa-for-buyers/">Visa-free and 240-hour transit options for fair visitors</a></p>
           <div class="btn-row">
             <a class="btn btn--primary" href="/guides/verify-canton-fair-suppliers/"
               >Get the 7-step verification checklist</a
@@ -169,7 +170,7 @@ const collectionSchema = {
   <Section tight>
     <div class="container">
       <SectionHead
-        eyebrow="The 140th session"
+        eyebrow="The 141st session"
         title="Three phases, and where the fair is right now."
         lead="Dates, halls and themes belong to the organiser — confirm the current schedule on cantonfair.org.cn before you book flights."
       />
@@ -191,7 +192,7 @@ const collectionSchema = {
           ))}
           <span class="fair-status__fill" data-fair-fill></span>
         </div>
-        <p class="fair-status__now" data-fair-now>15 October – 4 November 2026</p>
+        <p class="fair-status__now" data-fair-now>15 April – 5 May 2027</p>
         <p class="fair-status__note">
           Five exhibition days in each phase. The halls close for switch-over on 20–22 October and
           28–30 October.

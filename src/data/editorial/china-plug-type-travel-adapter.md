@@ -238,4 +238,6 @@ Yes, with limits. On domestic flights it must have a clear CCC mark and be in ha
 
 ## Before Your Trip
 
+Check [China visa and entry options](/guides/china-visa-for-buyers/) before departure. For mobile data, compare [eSIMs, roaming and local SIM cards](/guides/esim-sim-card-china/).
+
 For phone setup, see the [China travel apps checklist](/guides/china-travel-apps/). For onward travel, use the [Shanghai to Yiwu train guide](/guides/shanghai-to-yiwu/).

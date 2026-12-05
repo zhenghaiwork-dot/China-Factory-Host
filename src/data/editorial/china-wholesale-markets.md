@@ -30,7 +30,7 @@ For personal gifts and single-item shopping, start with [what to buy in China](/
 | Finished shoes | Guangzhou, Zhanxi Road footwear district | Cluster of footwear malls |
 | Leather bags | [Guangzhou, Sanyuanli and Ziyuangang area](/guides/guangzhou-bag-market/#choosing-where-to-start) | Cluster of bag and leather malls |
 | Fabric by the metre | Keqiao (Shaoxing), then Guangzhou's Zhongda area | Largest concentration of dedicated fabric markets |
-| Electronic components and phone accessories | Shenzhen, Huaqiangbei | Dense cluster of specialist electronics malls |
+| Electronic components and phone accessories | [Shenzhen, Huaqiangbei](/guides/shenzhen-electronics-market-huaqiangbei/#quick-answer) | Dense cluster of specialist electronics malls |
 | Finished furniture | Foshan and Shunde, Lecong | Showroom and dealer district |
 | Furniture materials and factory showrooms | Foshan and Shunde, Longjiang | Manufacturing and materials side |
 | Not sure yet | [Find production regions by product](/tools/china-manufacturing-hub-finder/) | Starts from the product, not the city |

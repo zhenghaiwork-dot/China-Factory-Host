@@ -30,6 +30,8 @@ For the complete predeparture checklist, see [China travel essentials](/guides/t
 
 ### What you need before you start
 
+Check [China visa and entry options](/guides/china-visa-for-buyers/) before departure. For mobile data, compare [eSIMs, roaming and local SIM cards](/guides/esim-sim-card-china/).
+
 - A valid passport
 - A card issued outside the Chinese mainland
 - A phone that can receive a verification text
@@ -100,6 +102,10 @@ Visitor guides give these as the most frequent causes of failed payments:
 Before using your wallet on the road, check [China plug types and charging](/guides/china-plug-type-travel-adapter/) so you can keep your phone powered.
 
 Link a second card from a different bank if you can, set up WeChat Pay as a second wallet, and carry some RMB cash. For the wider setup, see [Essential Apps for Traveling in China](/guides/china-travel-apps/).
+
+### WeChat Pay for foreigners
+
+WeChat Pay is a backup for everyday merchant payments. In WeChat, open the wallet or payment setup, add an eligible international card and follow any identity verification prompts. Keep your passport and access to your card issuer’s verification messages handy. Tencent says a single payment of RMB 200 or less generally has no platform fee. Check the confirmation screen for the actual fee and use the merchant payment option. [Tencent’s guide for overseas visitors](https://www.tencent.com/index.php/en-us/articles/2201652.html)
 
 ## Part 2: Paying a Supplier
 

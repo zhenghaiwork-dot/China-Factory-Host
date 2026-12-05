@@ -42,6 +42,8 @@ Use the official [NIA arrival card page](https://s.nia.gov.cn/ArrivalCardFilling
 
 ## 2. Connectivity
 
+For phone compatibility and help choosing a data plan, see our [China eSIM and SIM card guide](/guides/esim-sim-card-china/).
+
 Mobile data comes first, because the other apps need it. The simplest choices are international roaming from your home carrier or a travel eSIM.
 
 Local team experience: a foreign SIM with a data plan generally lets visitors reach their usual apps while in China, because the traffic is routed through the home network. Confirm roaming coverage and data charges with your carrier before you fly.

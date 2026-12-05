@@ -8,7 +8,8 @@
     "what-to-buy-in-china",
     "travel-essentials",
     "chinese-calendar",
-    "china-visa-for-buyers"
+    "china-visa-for-buyers",
+    "esim-sim-card-china"
   ],
   "related": {
     "guangzhou-bag-market": [
@@ -163,6 +164,20 @@
       {
         "label": "Plan a China factory visit",
         "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
+    ],
+    "esim-sim-card-china": [
+      {
+        "label": "Essential apps for traveling in China",
+        "href": "/guides/china-travel-apps/"
+      },
+      {
+        "label": "China travel essentials",
+        "href": "/guides/travel-essentials/"
+      },
+      {
+        "label": "China visa and entry options for buyers",
+        "href": "/guides/china-visa-for-buyers/"
       }
     ]
   }

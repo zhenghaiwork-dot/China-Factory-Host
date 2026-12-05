@@ -13,6 +13,7 @@ Use this checklist to choose the guides that fit your itinerary.
 
 - [Check visa and entry options for buyers](/guides/china-visa-for-buyers/) before booking flights or supplier appointments.
 
+- [Compare eSIMs, roaming and local SIM cards](/guides/esim-sim-card-china/) before choosing a data plan.
 - [Set up China travel apps](/guides/china-travel-apps/) for data, maps, rides, bookings and translation.
 - [Set up Alipay with an overseas card](/guides/alipay-for-foreigners/) and prepare a backup payment method.
 - [Check plug types, voltage and travel adapters](/guides/china-plug-type-travel-adapter/) for every device you plan to pack.

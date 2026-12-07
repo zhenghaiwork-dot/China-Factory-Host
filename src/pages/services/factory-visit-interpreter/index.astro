@@ -4,53 +4,102 @@ import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
-import Checklist from '../../../components/Checklist.astro';
-import ProcessSteps from '../../../components/ProcessSteps.astro';
-import Caveat from '../../../components/Caveat.astro';
-import FAQ from '../../../components/FAQ.astro';
 import Icon from '../../../components/Icon.astro';
+import FAQ from '../../../components/FAQ.astro';
 import RelatedNav from '../../../components/RelatedNav.astro';
+import '../../../styles/services.css';
 import { waLink } from '../../../data/site.ts';
 
-const title = "China Factory Visit Interpreting: Technical Terms and Meetings";
-const description = "English-Mandarin interpreting for factory visits, including specifications, quantities, tooling and payment terms. Standalone availability must be confirmed.";
+const title = 'China Factory Visit & Canton Fair Interpreter | Technical Mandarin–English';
+const description =
+  'Technical Mandarin–English interpreting for China factory visits and Canton Fair booths. Accurate tolerances, MOQs, tooling ownership, payment terms and written notes.';
 
-const wa = waLink('Hi, I would like an interpreter who understands manufacturing.');
+const wa = waLink('Hi, I need a technical Mandarin–English interpreter for a factory visit or Canton Fair.');
 
-const vocabulary = [
-  { k: 'Tolerance', v: '"±0.1mm" is a spec; "very precise" is a hope. The interpreter keeps the number exact in both languages and asks for clarification where needed.' },
-  { k: 'MOQ and its reason', v: 'The minimum is not the point — the reason behind it is. Setup waste, material minimum or a number the factory likes saying all change what is negotiable.' },
-  { k: 'The polite refusal', v: 'Clarify whether an answer is a refusal, a condition or a point awaiting confirmation, and record its status.' },
-  { k: 'Defect acceptance', v: 'AQL and defect thresholds are numbers. If they are translated as "we control quality", the number is lost — and the number is what you are buying.' },
-  { k: 'Payment terms', v: 'The deposit, the balance and what triggers each stage. Vague translation here is how a quote gets quietly more expensive.' },
-  { k: 'Tooling ownership', v: 'Who pays for the mould and who owns it. This is the field that gets lost most often, and the one that costs the most when it does.' },
+const steps = [
+  {
+    n: '01',
+    title: 'Brief on specs before entering the room',
+    body: 'Your interpreter reviews drawings, materials, target MOQ and commercial questions ahead of time—so technical vocabulary is loaded before anyone sits down.',
+    tags: ['Spec & drawing prep', 'Category vocabulary', 'Key questions aligned'],
+  },
+  {
+    n: '02',
+    title: 'Keep numbers exact at the table',
+    body: 'Tolerances, AQL defect thresholds, deposit triggers and tooling ownership are confirmed as exact figures in both languages—never softened into vague adjectives.',
+    tags: ['Exact figures restated', 'Polite refusals flagged', 'Decision-maker focus'],
+  },
+  {
+    n: '03',
+    title: 'Ask the hard questions on the floor',
+    body: 'Interpreting continues beside the machines, QC stations and tooling room—where production staff answer differently from a sales rep in a showroom.',
+    tags: ['Production-floor walk', 'QC & capacity checks', 'Site dialect support'],
+  },
+  {
+    n: '04',
+    title: 'Deliver a written record of agreements',
+    body: 'You leave each meeting or fair booth with plain-English notes capturing what was agreed, who confirmed it, and which commercial points remain open.',
+    tags: ['Same-day written notes', 'Open points logged', 'No memory gaps'],
+  },
 ];
 
-const includes = [
-  'Technical vocabulary — tolerances, surface finish, defect acceptance — stated as numbers, not adjectives',
-  'Honest translation of the politeness codes, so a refusal is not dressed up as a maybe',
-  'A real-time record of what was agreed, so nothing depends on memory',
-  'Negotiation support that keeps the decision-maker at the table',
-  'The technical questions asked on the floor, not just the pleasantries in the meeting room',
+const pitfalls = [
+  {
+    k: 'Gap 01 · Tolerances & QC',
+    title: 'Numbers softened into adjectives',
+    body: 'When "±0.1mm" or an AQL threshold gets translated as "very precise" or "strict quality control", the specification disappears—and shows up later as a rework dispute.',
+  },
+  {
+    k: 'Gap 02 · Polite refusals',
+    title: '"We will consider it" taken as a yes',
+    body: 'In Chinese factory meetings, a soft deferral often means no or requires a hidden condition. A technical interpreter clarifies whether an answer is a refusal, a condition, or pending.',
+  },
+  {
+    k: 'Gap 03 · Tooling & payment triggers',
+    title: 'Ownership and milestones left vague',
+    body: 'Who pays for the mould, who owns it, and what inspection milestone releases the balance payment are the exact clauses that get quietly dropped by general translators.',
+  },
 ];
 
-const meeting = [
-  { n: '01', title: 'Before the meeting', body: 'The interpreter reads your spec first, so the technical vocabulary is loaded before anyone sits down. A translator who meets the product in the room is already behind.' },
-  { n: '02', title: 'In the room', body: 'Numbers are confirmed in both directions. When the factory says a tolerance, the interpreter restates it as a number, not a feeling.' },
-  { n: '03', title: 'On the floor', body: 'The technical questions get asked where the evidence is — at the line, at the QC bench, at the tooling store.' },
-  { n: '04', title: 'After the meeting', body: 'A written record of what was agreed, who agreed it and what is still open, while it is fresh.' },
+const included = [
+  'Category-matched Mandarin–English interpreting for factory floors and Canton Fair booths',
+  'Exact translation of tolerances, MOQ drivers, AQL thresholds, tooling ownership and payment terms',
+  'Direct clarification of polite refusals, conditions and unresolved commercial points',
+  'Real-time written summary of what was agreed and what remains open after each stop',
+];
+
+const boundaries = [
+  'Interpreting is included in every hosted visit; standalone interpreter availability is confirmed by city and dates.',
+  'We clarify terms and record agreements accurately—you make all commercial and purchasing decisions.',
+  'We do not act as legal counsel or certify binding Chinese contract translations.',
+  'We do not take factory commissions or steer negotiations toward preferred suppliers.',
 ];
 
 const faqs = [
-  { q: 'Why not just use a translation app?', a: ['A phrasebook handles dinner. It does not distinguish a tolerance from a preference, and it will not tell you that "we will consider it" is a no. In a factory, those gaps cost real money.'] },
-  { q: 'Do you provide the interpreter on the visit?', a: ['Interpreting is part of every hosted visit. A standalone interpreter service is being prepared — ask us and we will tell you where it stands.'] },
-  { q: 'Can the interpreter help with negotiation?', a: ['The interpreter clarifies terms, keeps figures exact and records agreements or unresolved points. You make the commercial decisions.'] },
-  { q: 'Does the interpreter know my industry?', a: ['We match the interpreter to the category, so the vocabulary is technical, not generic. That is the difference between a factory interpreter and a business translator.'] },
-  { q: 'What if the conversation needs a dialect?', a: ['Site-level dialect help can be arranged where it matters. Most factory management switches to Mandarin for business, but the floor is sometimes another matter.'] },
-  { q: 'Do you write down what was agreed?', a: ['Yes — a real-time record, so nothing depends on memory three days later. The record is part of what you are paying for.'] },
-  { q: 'Can you interpret for multiple languages?', a: ['The business conversation is English–Mandarin. Site-level dialect help can be arranged where it matters.'] },
-  { q: 'What happens when the two sides disagree?', a: ['The interpreter keeps both sides exact and records the disagreement as it stands. We do not paper over it to keep the meeting warm — an unresolved number on the record is worth more than a false agreement.'] },
-  { q: 'Do you interpret at trade fairs too?', a: ['Yes — the same technical vocabulary applies on a booth as on a factory floor, and the fair is often where the first real conversation happens.'] },
+  {
+    q: 'Do you provide Canton Fair interpreters as well as factory-floor interpreters?',
+    a: ['Yes. The same technical vocabulary applies at a Canton Fair booth as on a factory floor, and many buyers use our interpreter for fair days first and follow-up factory visits immediately after. Confirm your phase and dates early, as October and April fill quickly.'],
+  },
+  {
+    q: 'Why not just use a translation app or general tour translator?',
+    a: ['Translation apps handle restaurants and taxis. They do not distinguish a dimensional tolerance from a preference, explain why a factory quoted a specific MOQ, or tell you when a polite deferral is actually a refusal.'],
+  },
+  {
+    q: 'Can I book an interpreter on a standalone basis without a full visit package?',
+    a: ['Interpreting is built into every hosted factory visit. Standalone interpreting is confirmed based on your city, category and dates—send your schedule and we will confirm availability plainly.'],
+  },
+  {
+    q: 'What if factory floor workers speak a local dialect?',
+    a: ['Business meetings run in Mandarin–English, and site-level dialect support can be arranged where it matters on the production floor.'],
+  },
+  {
+    q: 'Do you write down what was agreed during the meeting?',
+    a: ['Yes. We keep a structured record of quoted numbers, commitments, and unresolved points so nothing depends on memory three days later.'],
+  },
+  {
+    q: 'What happens if the factory and I disagree on a term?',
+    a: ['We keep both sides exact and log the disagreement plainly rather than papering over it to keep the room comfortable. An open number on paper is worth far more than a false agreement.'],
+  },
 ];
 ---
 
@@ -61,142 +110,174 @@ const faqs = [
   crumbs={[{ href: '/services/', label: 'Services' }]}
   current="Factory visit interpreter"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Ask about interpreting for your visit.',
-    lead: 'Tell us the category and the cities. We will say how it works and whether it is available for your dates.',
+    title: 'Confirm interpreting for your factory visits or Canton Fair.',
+    lead: 'Tell us your product category, cities and dates. We will confirm availability and how interpreting fits your schedule.',
     primary: { label: 'Ask about interpreting', href: '/contact/' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero">
+  <!-- 1 · Service Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Factory visit interpreter</p>
-          <h1>China Factory Visit Interpreting: Technical Terms and Meetings</h1>
-          <p class="lead hero__lead">
-            The expensive mistakes in a Chinese factory are translation failures wearing a different
-            hat — a misunderstood tolerance, an <a href="/guides/china-factory-visit-checklist/">MOQ</a> nobody explained the reason for.
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Technical &amp; trade fair interpreting</p>
+          <h1>China Factory Visit &amp; Canton Fair Interpreting</h1>
+          <p class="svc-hero__lead">
+            The most expensive mistakes in a Chinese factory are translation failures in disguise—a
+            softened tolerance, an unexplained MOQ, or a polite refusal misread as agreement. We keep
+            every number and commercial term exact.
           </p>
-          <div class="btn-row">
+          <div class="svc-hero__actions">
             <a class="btn btn--primary" href="/contact/">Ask about interpreting</a>
-            <a class="btn btn--secondary" href="/services/on-site-support/">See on-site support</a>
+            <a class="link-arrow" href="/canton-fair/">
+              Planning a Canton Fair trip?
+              <Icon name="arrow" size={14} />
+            </a>
           </div>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="INTERPRET · THE MEETING" variant="media">
-            <OnsitePhoto id="02" />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="INTERPRET · ON SITE" variant="media">
+              <OnsitePhoto id="02" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Factory floors · Canton Fair booths
+              </span>
+              <span>Mandarin–English</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Service summary">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Best for</span>
+          <span class="svc-ledger__v">Buyers negotiating specs, MOQs, tooling and payment terms on factory floors or at the Canton Fair.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Core deliverable</span>
+          <span class="svc-ledger__v">Technical Mandarin–English interpreting plus same-day written notes of agreed and open terms.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Availability note</span>
+          <span class="svc-ledger__v">Included in all hosted visits; standalone days confirmed by city, category and fair season.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · 4-Step Meeting Workflow -->
   <Section>
-    <div class="container container--md">
+    <div class="container">
       <SectionHead
-        eyebrow="The difference"
-        title="What a business interpreter keeps, and what a translator loses."
-        lead="Translation is not neutral. The words that get softened are exactly the words that cost money."
+        eyebrow="How a session runs"
+        title="Before, during and after every supplier meeting."
+        lead="Preparation happens before you enter the factory gate—so meeting time goes into real technical and commercial decisions."
       />
-      <ul class="spec-list clean">
-        {vocabulary.map((v) => (
-          <li>
-            <span class="spec-list__k">{v.k}</span><span class="spec-list__v">{v.v}</span>
+      <ol class="svc-steps">
+        {steps.map((s) => (
+          <li class="svc-step">
+            <div class="svc-step__head">
+              <span class="svc-step__num">{s.n}</span>
+              <h3 class="svc-step__title">{s.title}</h3>
+            </div>
+            <p class="svc-step__body">{s.body}</p>
+            <ul class="svc-step__tags">
+              {s.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 4 · What General Translators Lose -->
+  <Section alternate>
+    <div class="container">
+      <SectionHead
+        eyebrow="Why technical interpreting matters"
+        title="Three translation gaps that cost buyers real money."
+        lead="Translation is never neutral. The exact clauses that get smoothed over for politeness are the ones that determine product quality and cost."
+      />
+      <ul class="svc-cards-3">
+        {pitfalls.map((item) => (
+          <li class="svc-outcome">
+            <p class="svc-outcome__k">{item.k}</p>
+            <h3 class="svc-outcome__title">{item.title}</h3>
+            <p class="svc-outcome__body">{item.body}</p>
           </li>
         ))}
       </ul>
       <p class="u-mt-6">
-        The same vocabulary is what the <a href="/guides/china-factory-visit-checklist/">on-the-floor checklist</a> turns into questions.
+        <a class="link-arrow" href="/guides/questions-to-ask-china-factory-visit/">
+          Read: Questions to ask on a China factory visit
+          <Icon name="arrow" size={14} />
+        </a>
       </p>
     </div>
   </Section>
 
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="What you get" title="What the interpreter actually does." />
-      <Checklist title="Included" numbered items={includes} />
-      <p class="u-mt-6">
-        The interpreter travels to whichever <a href="/destinations/">cluster</a> your visit runs in.
-      </p>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="A meeting" title="Before, during and after." />
-      <ProcessSteps items={meeting} />
-      <p class="u-mt-6">
-        The written record travels alongside the <a href="/about/how-we-vet-factories/">five checks</a>, so what was agreed and what was verified stay separate.
-      </p>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="A sentence, softened" title="What a general translator does to a technical sentence." />
-      <ul class="spec-list clean">
-        <li><span class="spec-list__k">"±0.1mm"</span><span class="spec-list__v">A general translator says "very precise". The interpreter writes ±0.1mm. The difference is a rework order.</span></li>
-        <li><span class="spec-list__k">"We will consider it"</span><span class="spec-list__v">A general translator says "they will think about it". The interpreter says "that is a no". The difference is a deposit on a deal that was never going to happen.</span></li>
-        <li><span class="spec-list__k">"The boss is travelling"</span><span class="spec-list__v">A general translator relays it. The interpreter records it as a failed meeting, which is what it is.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="The cost" title="What a softened word actually costs." />
-      <ul class="spec-list clean">
-        <li><span class="spec-list__k">A tolerance turned into an adjective</span><span class="spec-list__v">Becomes a rework order you did not budget for.</span></li>
-        <li><span class="spec-list__k">A refusal turned into a maybe</span><span class="spec-list__v">Becomes a deposit on a deal that was never going to happen.</span></li>
-        <li><span class="spec-list__k">A payment term turned into vagueness</span><span class="spec-list__v">Becomes a quote that is quietly more expensive than the one you accepted.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="More than words" title="When you need more than interpreting." />
-      <ul class="spec-list clean">
-        <li><span class="spec-list__k">Transport, hotel, logistics</span><span class="spec-list__v">That is <a href="/services/on-site-support/">on-site support</a>, not interpreting. We can cover both, but they are different services.</span></li>
-        <li><span class="spec-list__k">Negotiation strategy</span><span class="spec-list__v">The interpreter keeps the numbers and the meaning exact; the decision stays yours — that is what a <a href="/services/brand-sourcing-visit/">brand sourcing visit</a> runs.</span></li>
-        <li><span class="spec-list__k">Interpreting at a trade fair</span><span class="spec-list__v">Different setting, different job — booth conversation and price rather than tolerances and tooling. The rates, the badge rules and the commission problem are in <a href="/guides/canton-fair-practical-tips-hotels-interpreters/">Canton Fair practical tips</a>.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container container--md">
-      <Caveat
-        title="What an interpreter is not"
-        body="Translation is not decision-making. We keep the two separate."
-        items={[
-          'An interpreter does not sign, commit or negotiate on your behalf.',
-          'A business interpreter is not a certified technical auditor — we flag what we hear, and recommend specialists where it matters.',
-          'We will not soften a refusal into a maybe to make the room feel better.',
-        ]}
-      />
-    </div>
-  </Section>
-
+  <!-- 5 · Scope & Boundaries -->
   <Section>
     <div class="container">
-      <SectionHead title="Questions about interpreting." />
-      <FAQ items={faqs} />
+      <SectionHead
+        eyebrow="Scope & limits"
+        title="What our interpreter handles—and where our role stops."
+      />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included</p>
+          <h3 class="svc-panel__title">Precision on the floor and at the table</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </Section>
 
-  <Section alternate>
+  <!-- 6 · FAQ + Related -->
+  <Section alternate tight>
     <div class="container">
-      <SectionHead eyebrow="Where next" title="Related pages." />
-      <RelatedNav
-        items={[
-          { k: 'Service', t: 'On-site support', href: '/services/on-site-support/' },
-          { k: 'Service', t: 'Brand sourcing visit', href: '/services/brand-sourcing-visit/' },
-          { k: 'Guide', t: 'Factory visit checklist', href: '/guides/china-factory-visit-checklist/' },
-          { k: 'Plan', t: 'Plan my trip', href: '/plan-my-trip/' },
-        ]}
-      />
+      <SectionHead eyebrow="Questions" title="Common questions about factory & Canton Fair interpreting." />
+      <div class="svc-faq">
+        <FAQ items={faqs} />
+      </div>
+      <div class="svc-related-wrap">
+        <RelatedNav
+          items={[
+            { k: 'Trade fair', t: 'Canton Fair support & routing', href: '/canton-fair/' },
+            { k: 'Your shortlist', t: 'Visit existing suppliers', href: '/services/existing-supplier-visits/' },
+            { k: 'Logistics', t: 'Route planning & scheduling', href: '/services/factory-visit-planning/' },
+            { k: 'Guide', t: 'Canton Fair tips: hotels & interpreters', href: '/guides/canton-fair-practical-tips-hotels-interpreters/' },
+          ]}
+        />
+      </div>
     </div>
   </Section>
 </BaseLayout>

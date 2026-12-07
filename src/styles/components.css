@@ -144,6 +144,10 @@
 }
 .btn-row--stack { flex-direction: column; }
 .btn-row--stack .btn { width: 100%; }
+@media (min-width: 768px) {
+  .btn-row--stack { flex-direction: row; }
+  .btn-row--stack .btn { width: auto; flex: 0 0 auto; }
+}
 /* Whatever follows a row of buttons is explanatory small print (an intent
    note, an audience line) or the next content block — it must never sit flush
    against the buttons. Headings and paragraphs carry margin-top: 0 in this
@@ -179,7 +183,7 @@
 /* The verification seal is OUTLINED on a tinted ground with a check glyph and
    the word VERIFIED — three redundant encodings so stop-colour never carries
    the meaning alone (§3.2). */
-.badge--verified{ background: var(--verified-bg); border: 1px solid var(--color-border-accent); color: var(--color-accent); }
+.badge--verified{ background: var(--verified-bg); border: 1px solid var(--green-100); color: var(--color-verified); }
 /* .badge--placeholder is deleted. It was a *visible* amber badge reading
    "Placeholder" — shipping it announced our draft status to a client on the
    deepest page of the funnel (critique round-2 N1). The pre-launch anchor is
@@ -416,12 +420,18 @@
      (audit-visual.md P2-3: this used to say "13px" while the code said
      0.8125rem = 14.625px — off the --fs-* ladder entirely. Now --fs-caption.) */
   font-family: var(--font-body);
-  font-size: var(--fs-caption);
+  font-size: 0.7222rem;   /* 13px on phone so 5-step check text fits without mid-word clipping */
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-transform: none;
   display: flex;
   align-items: center;
+}
+@media (min-width: 768px) {
+  .rail {
+    font-size: var(--fs-caption);
+    letter-spacing: 0.02em;
+  }
 }
 .rail__inner { display: flex; align-items: center; gap: var(--space-4); width: 100%; }
 /* 2026-09-19 — flex + text-level ellipsis. The lead used to go `display:block`
@@ -436,7 +446,10 @@
    24.1px of text + 20px = 44.1px. Moving the rail onto --fs-caption (14px)
    dropped the line box to 23.1px and the target to 43.1px, i.e. 1px under the
    44px floor. 12px puts it at 47.1px. (Measured: 350x43 -> 350x47.) */
-.rail__lead { display: flex; align-items: center; gap: var(--space-2); min-width: 0; color: var(--on-inverse-text-strong); font-weight: var(--fw-semibold); padding-block: var(--space-3); }
+.rail__lead { display: flex; align-items: center; gap: var(--space-2); min-width: 0; color: var(--on-inverse-text-strong); font-weight: var(--fw-medium); padding-block: var(--space-3); }
+@media (min-width: 768px) {
+  .rail__lead { font-weight: var(--fw-semibold); }
+}
 .rail__lead svg { flex: none; }
 .rail__lead-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .rail a { color: var(--on-inverse-text-strong); text-decoration: none; }
@@ -451,7 +464,7 @@
    Do not "fix" this by editing the token: other inverse blocks rely on it. */
 .rail__fact { color: var(--on-inverse-text-strong); white-space: nowrap; }
 .rail__fact a { color: var(--on-inverse-text-strong); }
-.rail__sep { color: var(--on-inverse-border); }
+.rail__sep { color: rgba(245, 242, 238, 0.36); }
 /* 2026-09-19 — the fixed-height rail clipped a wrapped second line ("…check — /
    see how") and the two facts squeezed the lead. Ellipsis is now handled by
    .rail__lead-text at every width; the facts only survive where they genuinely
@@ -478,7 +491,12 @@
               border-color var(--duration-base) var(--ease-out);
 }
 /* app.js toggles .is-stuck on .site-header — the shadow belongs to the bar */
-.site-header.is-stuck .site-header__bar { box-shadow: var(--shadow-sticky); }
+.site-header.is-stuck .site-header__bar {
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: var(--shadow-sticky);
+}
 
 .site-header__inner {
   height: var(--header-h);
@@ -531,9 +549,11 @@
 .over-hero .site-header__bar .brand:hover .brand__word { color: var(--on-inverse-text); }
 /* hover must not flatten the mark either (M3) */
 .over-hero .site-header__bar .brand:hover .brand__host { color: var(--accent-300); }
-/* the moment it is stuck it goes back to solid — never white-on-light */
+/* the moment it is stuck it goes back to solid/frosted — never white-on-light */
 .over-hero .site-header.is-stuck .site-header__bar {
-  background: var(--header-bg);
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
   border-bottom-color: var(--border-hairline-color);
 }
 .over-hero .site-header.is-stuck .site-header__bar .nav-trigger,
@@ -954,8 +974,11 @@
    6. Hero（第 5.3 节）
    ============================================================ */
 .hero {
-  padding-top: clamp(2.5rem, 1.6rem + 4vw, 6rem);
+  padding-top: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);
   padding-bottom: var(--section-py);
+}
+.hero:not(.hero--inverse) {
+  border-bottom: var(--border-hairline);
 }
 .hero--inverse {
   background: var(--color-surface-inverse);
@@ -970,19 +993,30 @@
 .hero__micro {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-6) 0 0;
+  padding: 0;
   font-family: var(--font-body);
   font-size: var(--fs-micro);
   letter-spacing: var(--ls-micro);
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
-.hero__micro li { list-style: none; display: flex; align-items: center; gap: var(--space-3); }
-.hero__micro li + li::before { content: '·'; color: var(--ink-300); }
-.hero--inverse .hero__micro { color: var(--color-text-inverse-3); }
-.hero--inverse .hero__micro li + li::before { color: var(--color-text-inverse-3); }
+.hero__micro li { list-style: none; display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.hero__micro li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-300); flex: none; transform: translateY(-2px); }
+.hero--inverse .hero__micro { color: var(--color-text-inverse-2); }
+.hero--inverse .hero__micro li::before { background: var(--color-text-inverse-3); }
 .hero__media { margin-top: var(--space-8); }
+.hero__media .photo-slot,
+.hero__media > picture,
+.hero__media > img {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.hero--inverse .hero__media .photo-slot {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
 @media (min-width: 1024px) { .hero__media { margin-top: 0; } }
 
 /* --- Hero media: top pinned to the H1, design-system ratio, no forced stretch (2026-10-01) ---
@@ -1014,6 +1048,7 @@
       "title   media"
       "lead    media"
       "aud     media"
+      "note    media"
       "btns    media"
       "micro   media";
     align-items: start;
@@ -1025,6 +1060,8 @@
   .hero .split-7-5 > div:first-child > h1 { grid-area: title; }
   .hero .split-7-5 > div:first-child > .lead { grid-area: lead; }
   .hero .split-7-5 > div:first-child > p.u-sm.u-secondary { grid-area: aud; }
+  .hero .split-7-5 > div:first-child > .note-strip,
+  .hero .split-7-5 > div:first-child > div:not(.btn-row) { grid-area: note; }
   .hero .split-7-5 > div:first-child > .btn-row { grid-area: btns; }
   .hero .split-7-5 > div:first-child > ul.hero__micro { grid-area: micro; }
   .hero .split-7-5 > .hero__media {
@@ -1051,16 +1088,13 @@
    object-position, so we never do it that way (§8.3). */
 .hero-full {
   position: relative;
-  /* 68vh, not 78vh: the reference hero leaves the surface section visible
-     above the fold, which is what makes the rhythm read as "big image → light
-     content band" instead of "wall of photo". */
-  min-height: 60vh;   /* 68vh from the tablet tier up — see the 768 block below */
+  min-height: 62vh;   /* 70vh from the tablet tier up — optical poise above the fold */
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   overflow: hidden;
   background: var(--surface-inverse);
 }
-@media (min-width: 768px) { .hero-full { min-height: 68vh; } }
+@media (min-width: 768px) { .hero-full { min-height: 70vh; } }
 /* (Was `@media (max-width: 767px) { min-height: 60vh }` — mobile-first now:
    60vh is declared on .hero-full itself and the tablet tier raises it.) */
 /* The header is sticky and sits in normal flow, so a hero that must sit UNDER it
@@ -1113,21 +1147,45 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  /* Reference-site move: hero text is CENTRED, not top-left. Centre-aligned
-     display type over a photo is the entire "established operator" signal the
-     user pointed at; the asymmetric top-left variant read as a SaaS landing. */
   text-align: center;
-  padding-top: calc(var(--rail-h) + var(--header-h) + var(--space-10));
-  padding-bottom: var(--section-py-hero);
+  padding-top: calc(var(--rail-h) + var(--header-h) + var(--space-12));
+  padding-bottom: var(--space-16);
   color: var(--on-inverse-text);
 }
-.hero-full__content h1 { color: var(--on-inverse-text-strong); max-width: 34ch; margin-inline: auto; font-size: var(--fs-hero); line-height: var(--lh-hero); hyphens: none; }
-.hero-full__lead { margin-inline: auto; margin-top: var(--space-5); max-width: 52ch; font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--on-inverse-text-secondary); }
-.hero-full__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-8); }
+.hero-full__content h1 {
+  color: var(--on-inverse-text-strong);
+  max-width: 24ch;
+  margin-inline: auto;
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-hero);
+  text-shadow: 0 2px 24px rgba(12, 11, 10, 0.35);
+  hyphens: none;
+}
+.hero-full__lead {
+  margin-inline: auto;
+  margin-top: var(--space-5);
+  max-width: 50ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: rgba(245, 242, 238, 0.90);
+}
+.hero-full__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4) var(--space-8); margin-top: var(--space-8); }
 /* §6.6 hero budget: exactly one button + one text link. The text link is white
-   (17.57:1 on the scrim) and carries the underlay so it reads as a link. */
-.hero-full__actions .link-arrow { color: var(--on-inverse-text); }
-.hero-full__actions .link-arrow:hover { color: var(--on-inverse-link-hover); }
+   (17.57:1 on the scrim) and carries a baseline hairline so it reads intentionally over photography. */
+.hero-full__actions .link-arrow {
+  color: var(--on-inverse-text-strong);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 242, 238, 0.42);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.hero-full__actions .link-arrow:hover {
+  color: var(--on-inverse-text-strong);
+  text-decoration-color: var(--on-inverse-text-strong);
+}
 /* .hero-full__claims retired: the three claims used to sit on the photograph at
    --fs-body-sm, where they read as a footnote. They are now a full-width strip
    directly under the hero, which also softens the hard photo-to-surface edge
@@ -1138,15 +1196,22 @@
    under the hero, so they carry real weight and bridge the photo-to-surface
    cut. Still deliberately NUMBER-FREE: we cannot source a figure yet, and a
    fabricated count is worse than no count. */
-.claims-strip { background: var(--color-surface); border-bottom: 1px solid var(--border-hairline-color); }
+.claims-strip { background: var(--color-surface); border-bottom: var(--border-divider); }
 .claims-strip__inner {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-5) 0;
 }
-@media (min-width: 768px) { .claims-strip__inner { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); } }
+@media (min-width: 768px) {
+  .claims-strip__inner { grid-template-columns: repeat(3, 1fr); gap: 0; padding: var(--space-5) 0; }
+  .claims-strip__item { padding-inline: var(--space-6); justify-content: center; }
+  .claims-strip__item:first-child { padding-left: 0; justify-content: flex-start; }
+  .claims-strip__item:last-child { padding-right: 0; }
+  .claims-strip__item + .claims-strip__item { border-left: var(--border-divider); }
+}
 .claims-strip__item {
   display: flex;
   align-items: flex-start;
@@ -1202,10 +1267,15 @@
   inset: 0 0 auto 0;
   height: 4px;
 }
-/* Card identity edges: the SECOND colour and a neutral rule — not two bars of
-   brand red. Red is reserved for the one primary CTA per screen. */
-.split-card--creator::before { background: var(--green-700); }
-.split-card--buyer::before   { background: var(--border-strong-color); }
+/* Card identity edges: coherent pairing between top accent bar and card icon.
+   Creator = near-black industrial editorial; Buyer = deep ink green. Red stays reserved for primary CTA. */
+.split-card--creator::before { background: var(--ink-950); }
+.split-card--buyer::before   { background: var(--green-700); }
+@media (min-width: 1024px) {
+  .split-card { padding: var(--space-8); }
+  .split-card--creator,
+  .split-card--buyer { padding-top: calc(var(--space-8) + 4px); }
+}
 /* The edge is absolutely positioned, so it does not push content down on its
    own. Cards that actually paint it add the 4px back as top padding, which
    keeps the optical gap between the edge and the first line at 24px — the
@@ -1287,7 +1357,7 @@
    8. TrustBar（第 5.4 节）
    ============================================================ */
 .trust-bar { background: var(--color-surface-inverse); padding-block: var(--section-py-tight); }
-.trust-bar--light { background: var(--color-surface-subtle); }
+.trust-bar--light { background: var(--color-surface-subtle); border-bottom: var(--border-divider); }
 .trust-bar__grid { display: grid; gap: var(--space-6); }
 /* Mobile-first: a stacked bar separates its items with a TOP rule; from the
    tablet tier the bar is a row and the rule becomes a LEFT one. Same two
@@ -1308,9 +1378,9 @@
   gap: var(--space-2);
   font-family: var(--font-body);
   font-size: var(--fs-data-xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--on-inverse-text-strong);
 }
@@ -1335,11 +1405,11 @@
 .trust-bar__foot {
   margin-top: var(--space-6);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--border-divider);
+  border-top: var(--border-divider);
   font-size: var(--fs-caption);
   color: var(--color-text-inverse-3);
-  max-width: 60ch;
-  margin-inline: auto;
+  max-width: 78ch;
+  margin-inline: 0;
 }
 .trust-bar:not(.trust-bar--light) .trust-bar__foot { border-top-color: var(--on-inverse-border-subtle); }
 .trust-bar--light .trust-bar__foot { color: var(--color-text-muted); }
@@ -1460,19 +1530,19 @@
   color: var(--color-text);
 }
 .cmp-table thead th.is-featured {
-  background: var(--color-accent-tint);
-  border-left: var(--border-accent);
-  border-right: var(--border-accent);
-  border-top: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-left: var(--border-divider);
+  border-right: var(--border-divider);
+  border-top: 3px solid var(--green-700);
 }
-.cmp-table thead th:not(.is-featured) { border-left: var(--border-divider); }
+.cmp-table thead th:not(.is-featured) { background: var(--surface-tint); border-left: var(--border-divider); }
 .cmp-table__labelcol { width: 220px; }
 .cmp-table tbody th {
   width: 220px;
   padding: var(--space-4);
   font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
-  color: var(--text-secondary);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
   border-bottom: var(--border-divider);
   border-left: var(--border-divider);
 }
@@ -1480,11 +1550,12 @@
   padding: var(--space-4);
   font-size: var(--fs-body-sm);
   color: var(--text-secondary);
+  background: var(--surface-tint);
   border-bottom: var(--border-divider);
   border-left: var(--border-divider);
 }
 .cmp-table tbody td:last-child { border-right: var(--border-divider); }
-.cmp-table tbody tr td.featured-cell { background: var(--color-accent-tint); border-left: var(--border-accent); border-right: var(--border-accent); }
+.cmp-table tbody tr td.featured-cell { background: var(--color-surface); color: var(--text-primary); font-weight: var(--fw-medium); border-left: var(--border-divider); border-right: var(--border-divider); }
 .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
 /* .row-featured removed 2026-10-01 (dead CSS pass): .cmp-table marks the
    featured column with .featured-cell on the td, not a row class. */
@@ -1509,7 +1580,7 @@
   border-radius: var(--radius-md);
   padding: var(--space-5);
 }
-.cmp-card--featured { border-color: var(--color-border-accent); background: var(--color-accent-tint); }
+.cmp-card--featured { border-color: var(--border-strong-color); border-top: 3px solid var(--green-700); background: var(--color-surface); box-shadow: var(--shadow-card); }
 .cmp-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .cmp-card__name { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
 .cmp-card__rows { margin: 0; padding: 0; list-style: none; display: grid; }
@@ -1543,11 +1614,32 @@
   font-weight: var(--fw-semibold);
   border-bottom: var(--border-emphasis);
 }
-.cost-table thead th:nth-child(2) { background: var(--color-surface-subtle); }
-.cost-table thead th:nth-child(3) { background: var(--color-accent-tint); }
-.cost-table tbody th { font-size: var(--fs-body-sm); font-weight: var(--fw-medium); color: var(--text-secondary); width: 30%; }
-.cost-table td.diy { background: var(--color-surface-subtle); color: var(--text-secondary); }
-.cost-table td.us  { background: var(--color-accent-tint); color: var(--text-primary); border-left: var(--border-accent); border-right: var(--border-accent); }
+.cost-table thead th:nth-child(2) { background: var(--surface-tint); color: var(--text-secondary); }
+.cost-table thead th:nth-child(3) { background: var(--color-surface); color: var(--text-primary); border-top: 3px solid var(--green-700); border-left: var(--border-divider); border-right: var(--border-divider); }
+.cost-table tbody tr { transition: background-color var(--duration-instant) var(--ease-out); }
+.cost-table tbody tr:hover th { background: var(--surface-tint); }
+.cost-table tbody th { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-primary); width: 28%; }
+.cost-table td.diy { background: var(--surface-tint); color: var(--text-secondary); font-size: var(--fs-body-sm); }
+.cost-table td.us  { background: var(--color-surface); color: var(--text-primary); font-size: var(--fs-body-sm); font-weight: var(--fw-medium); border-left: var(--border-divider); border-right: var(--border-divider); }
+.cost-us-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.cost-us-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-circle);
+  background: var(--green-050);
+  border: 1px solid var(--green-100);
+  color: var(--color-verified);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.cost-us-badge svg { width: 14px; height: 14px; color: currentColor; }
 .cost-table td .num { font-weight: 500; }
 /* §3.2 rule: a number never shares a frame with the accent. Money figures are
    mono + --text-primary, full stop — the accent stays wayfinding. */
@@ -1575,13 +1667,16 @@
   padding: var(--space-5);
 }
 .cost-card + .cost-card { margin-top: var(--space-4); }
-.cost-card--us { border-color: var(--color-border-accent); background: var(--color-accent-tint); }
-.cost-card--diy { background: var(--color-surface-subtle); }
+.cost-card--us { border-color: var(--border-strong-color); border-top: 3px solid var(--green-700); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.cost-card--diy { background: var(--surface-tint); }
 .cost-card__rows { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
-.cost-card__rows li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); padding: var(--space-3) 0; border-top: var(--border-hairline); }
+.cost-card__rows li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-3) 0; border-top: var(--border-hairline); }
 .cost-card__rows li:first-child { border-top: 0; }
-.cost-card__k { font-size: var(--fs-caption); color: var(--text-muted); }
-.cost-card__v { font-size: var(--fs-body-sm); text-align: right; }
+.cost-card__k { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-primary); }
+.cost-card__v { font-size: var(--fs-body-sm); color: var(--text-secondary); text-align: left; line-height: 1.5; }
+.cost-card--us .cost-card__v { color: var(--text-primary); display: flex; align-items: flex-start; gap: var(--space-2); }
+.cost-card--us .cost-us-badge { width: 20px; height: 20px; margin-top: 2px; }
+.cost-card--us .cost-us-badge svg { width: 12px; height: 12px; }
 .cost-card--us .cost-card__total { color: var(--text-primary); }
 .cost-card__total-row { border-top: var(--border-emphasis); margin-top: var(--space-3); padding-top: var(--space-4); display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); font-weight: var(--fw-semibold); }
 
@@ -1722,12 +1817,16 @@
   .tl-desc { flex-grow: 1; }
 }
 .tl-dot {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 12px; height: 12px;
   border-radius: var(--radius-circle);
-  background: var(--color-accent);
+  background: var(--color-surface);
+  border: 2px solid var(--ink-950);
   margin-bottom: var(--space-3);
 }
+.tl-item:first-child .tl-dot { background: var(--ink-950); }
 .tl-time { font-family: var(--font-body); font-size: var(--fs-label); letter-spacing: var(--ls-mono-tag); color: var(--text-muted); text-transform: uppercase; }
 .tl-title { font-family: var(--font-display); font-size: var(--fs-body); font-weight: var(--fw-semibold); margin-top: var(--space-1); }
 .tl-desc { font-size: var(--fs-caption); color: var(--color-text-secondary); margin-top: var(--space-2); }
@@ -1787,7 +1886,8 @@
    oxblood check beside "We do not take undisclosed commissions" reads as
    "confirmed: we do this" — the opposite of the sentence. A refusal gets a
    neutral rule in secondary ink, so the two list kinds cannot be confused. */
-.checklist--refusal .checklist__list li { color: var(--text-primary); }
+.checklist--refusal .checklist__list { gap: var(--space-4); }
+.checklist--refusal .checklist__list li { color: var(--text-primary); font-size: var(--fs-body); font-weight: var(--fw-medium); }
 .checklist__rule {
   width: 14px;
   height: 2px;
@@ -2017,13 +2117,14 @@
 /* ============================================================
    18. FAQAccordion（第 5.11 节）
    ============================================================ */
-.faq { display: grid; gap: var(--space-2); max-width: var(--container-prose); }
+.faq { display: grid; gap: var(--space-3); max-width: min(100%, 960px); }
 .faq-item {
   background: var(--color-surface);
   border: var(--border-default);
   border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
-.faq-item[open] { border-color: var(--border-strong-color); }
+.faq-item[open] { border-color: var(--border-strong-color); box-shadow: var(--shadow-xs); }
 .faq-item__q {
   display: flex;
   align-items: center;
@@ -2567,8 +2668,10 @@ ul.legend.clean { margin-top: var(--space-5); }
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  background: var(--color-surface);
-  border-top: var(--border-default);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-top: var(--border-divider);
   box-shadow: var(--shadow-md);
   padding: var(--space-3) var(--container-px);
   padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
@@ -2694,16 +2797,16 @@ ul.legend.clean { margin-top: var(--space-5); }
   color: var(--on-inverse-action-text);
 }
 .hero--inverse .btn--primary {
-  background: var(--green-700);
-  color: var(--on-inverse-text-strong);
-  border-color: var(--green-700);
+  background: var(--action-bg);
+  color: var(--action-text);
+  border-color: var(--action-bg);
 }
 .hero--inverse .btn--primary:hover {
-  background: var(--green-800);
-  border-color: var(--green-800);
-  color: var(--on-inverse-text-strong);
+  background: var(--action-bg-hover);
+  border-color: var(--action-bg-hover);
+  color: var(--action-text);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-accent-green);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent-600) 32%, transparent);
 }
 .hero--inverse .btn--primary:active { transform: translateY(0); box-shadow: none; }
 .section--inverse .btn--secondary,
@@ -2851,27 +2954,36 @@ ul.legend.clean { margin-top: var(--space-5); }
 @media (min-width: 768px) { .related-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .related-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .related-nav a {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;   /* grid child: allow long words to wrap instead of overflowing */
   background: var(--color-surface);
   border: var(--border-default);
   border-radius: var(--radius-lg);
-  /* 16px, not the 24px of .service-card / .split-card — deliberately tighter.
-     This is a 4-up strip of navigation tiles carrying only a kicker + a one-line
-     title, not a content card; at 24px they read as four bloated boxes and the
-     strip stops reading as "next steps". (audit-visual.md P1-3: documented as
-     intentional rather than silently drifted.) */
-  padding: var(--space-4);
+  padding: var(--space-5);
+  padding-right: var(--space-10);
   text-decoration: none;
   color: var(--color-text);
   box-shadow: var(--shadow-card);
-  /* 2026-09-20 audit P2-1: hover recolours .related-nav__t, so `color` has to
-     be in the list or the city name snaps while everything else glides. */
   transition: border-color var(--duration-base) var(--ease-out),
               color        var(--duration-base) var(--ease-out),
               box-shadow var(--duration-base) var(--ease-out),
               transform var(--duration-base) var(--ease-out);
+}
+.related-nav a::after {
+  content: '↗';
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: var(--fs-body-sm);
+  line-height: 1;
+  color: var(--ink-400);
+  transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.related-nav a:hover::after {
+  color: var(--color-accent);
+  transform: translate(2px, -2px);
 }
 .related-nav a:hover {
   border-color: var(--border-hover-color);
@@ -3044,6 +3156,10 @@ ul.legend.clean { margin-top: var(--space-5); }
   border-top: var(--border-divider);
 }
 .service-list > .service-card:last-child { border-bottom: var(--border-divider); }
+@media (min-width: 768px) {
+  .service-list > .service-card:last-child { border-bottom: 0; }
+}
+.service-list > .service-card .service-card__cta { align-self: end; padding-top: var(--space-3); }
 .service-list > .service-card .service-card__icon {
   grid-row: 1 / span 3;
   margin-bottom: 0;

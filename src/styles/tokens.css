@@ -237,8 +237,8 @@ html { font-size: 112.5%; }
   --on-inverse-action-text:    #1A1917;
 
   /* ---------- 10 · Status — colour is never the only signal (§3.3) ---------- */
-  --color-verified: var(--green-700);   /* the seal — check glyphs, tick lists. Was oxblood #6E000B; green is the universal "verified" signal and does not spend brand red. */
-  --verified-bg:    var(--accent-100);   /* 10.79:1 */
+  --color-verified: var(--green-700);   /* the seal — check glyphs, tick lists, verified badges. */
+  --verified-bg:    var(--green-050);   /* soft green tint, pairs with --green-700 (6.9:1 AA) */
 
   --color-success: #0E6B41;   /* 6.57:1 on #FFF · 6.57:1 with white text as a fill */
   --success-bg:    #EDF6F1;   /* 5.96:1 */
@@ -273,11 +273,14 @@ html { font-size: 112.5%; }
   --scrim:        rgba(12, 11, 10, 0.72);   /* 8.9:1  — safe floor */
   --scrim-strong: rgba(12, 11, 10, 0.86);   /* 13.9:1 — hostile photo */
   --scrim-soft:   rgba(12, 11, 10, 0.48);   /* DECORATIVE ONLY — never put text on this */
-  --scrim-hero: linear-gradient(100deg,
-                  rgba(12,11,10,0.82) 0%,
-                  rgba(12,11,10,0.68) 42%,
-                  rgba(12,11,10,0.30) 72%,
-                  rgba(12,11,10,0.10) 100%);   /* text zone 0–42% ≥ 0.68 → AAA */
+  --scrim-hero: radial-gradient(ellipse 85% 75% at 50% 48%,
+                  rgba(12,11,10,0.74) 0%,
+                  rgba(12,11,10,0.58) 55%,
+                  rgba(12,11,10,0.44) 100%),
+                linear-gradient(to bottom,
+                  rgba(12,11,10,0.68) 0%,
+                  rgba(12,11,10,0.38) 45%,
+                  rgba(12,11,10,0.76) 100%);   /* centered text zone ≥ 0.72 → AAA */
   --scrim-card: linear-gradient(to top,
                   rgba(12,11,10,0.88) 0%,
                   rgba(12,11,10,0.66) 46%,
@@ -328,10 +331,10 @@ html { font-size: 112.5%; }
   --fs-display-xl: var(--fs-hero-xl);
 
   /* ---------- 14 · Typography metrics — serif ≠ sans tracking (§2.6) ---------- */
-  --lh-hero:    1.15;
-  --lh-display: 1.16;
-  --lh-h1:      1.18;
-  --lh-h2:      1.22;   /* reference uses 1.3 — deviation justified in §2.5 */
+  --lh-hero:    1.08;
+  --lh-display: 1.12;
+  --lh-h1:      1.14;
+  --lh-h2:      1.18;   /* tighter editorial display leading */
   --lh-h3:      1.28;
   --lh-h4:      1.32;
   --lh-h5:      1.35;
@@ -351,11 +354,11 @@ html { font-size: 112.5%; }
        h2 35px  -0.015em -> -0.53px
        h3 25px  -0.010em -> -0.25px
      Judgement values — tune by eye at 1440 if a heading ever looks cramped. */
-  --ls-hero:    -0.020em;
-  --ls-display: -0.020em;
-  --ls-h1:      -0.020em;
-  --ls-h2:      -0.015em;
-  --ls-h3:      -0.010em;
+  --ls-hero:    -0.028em;
+  --ls-display: -0.024em;
+  --ls-h1:      -0.024em;
+  --ls-h2:      -0.020em;
+  --ls-h3:      -0.012em;
   --ls-h4:       0;
   --ls-lead:     0;
   --ls-body:     0;
@@ -390,9 +393,9 @@ html { font-size: 112.5%; }
   --space-32: 128px;
 
   /* ---------- 16 · Section rhythm — reference: 100 / 50 / 30 (§5.3) ---------- */
-  --section-py:       clamp(2.778rem, 1.6rem  + 5.5vw, 5.556rem);  /* 50  → 100 */
-  --section-py-tight: clamp(2rem,     1.2rem  + 3.4vw, 3.333rem);  /* 36  → 60  */
-  --section-py-hero:  clamp(3.333rem, 1.9rem  + 6vw,   6.667rem);  /* 60  → 120 */
+  --section-py:       clamp(2.5rem,  1.4rem + 4.2vw, 4.75rem);   /* 45 → 85.5 */
+  --section-py-tight: clamp(1.85rem, 1.1rem + 2.8vw, 3.0rem);    /* 33 → 54   */
+  --section-py-hero:  clamp(3.0rem,  1.8rem + 5.0vw, 5.5rem);    /* 54 → 99   */
 
   /* ---------- 17 · Layout & grid ---------- */
   --container-prose: 68ch;
@@ -453,13 +456,13 @@ html { font-size: 112.5%; }
          rgb(110,0,11). Re-pointed to the live brand red #D0202A. */
   --shadow-none:   none;
   --shadow-xs:     0 1px 2px rgba(16, 24, 40, 0.05);              /* at rest, tiny */
-  --shadow-card:   0 1px 2px rgba(16, 24, 40, 0.04),
-                   0 6px 16px rgba(16, 24, 40, 0.06);             /* ★ cards AT REST */
-  --shadow-sm:     0 2px 4px rgba(16, 24, 40, 0.05),
+  --shadow-card:   0 1px 2px rgba(16, 24, 40, 0.03),
+                   0 4px 12px rgba(16, 24, 40, 0.04);             /* ★ cards AT REST */
+  --shadow-sm:     0 2px 4px rgba(16, 24, 40, 0.04),
                    0 8px 20px rgba(16, 24, 40, 0.06);             /* lifted (hover/focus) */
   --shadow-card-hover:
-                   0 4px 8px rgba(16, 24, 40, 0.06),
-                   0 18px 40px rgba(16, 24, 40, 0.10);            /* ★ cards ON HOVER */
+                   0 4px 8px rgba(16, 24, 40, 0.05),
+                   0 14px 32px rgba(16, 24, 40, 0.09);            /* ★ cards ON HOVER */
   --shadow-md:     0 8px 12px rgba(51, 65, 80, 0.06),
                    0 14px 44px rgba(51, 65, 80, 0.11);            /* floating layer */
   --shadow-lg:     0 16px 48px rgba(0, 0, 0, 0.18);               /* modal / large media hover */

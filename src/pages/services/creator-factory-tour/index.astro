@@ -4,96 +4,103 @@ import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
-import FactGrid from '../../../components/FactGrid.astro';
-import NoteStrip from '../../../components/NoteStrip.astro';
-import ComparisonTable from '../../../components/ComparisonTable.astro';
-import Timeline from '../../../components/Timeline.astro';
-import Checklist from '../../../components/Checklist.astro';
-import Caveat from '../../../components/Caveat.astro';
-import CaseCard from '../../../components/CaseCard.astro';
+import Icon from '../../../components/Icon.astro';
 import FAQ from '../../../components/FAQ.astro';
-import { waLink, FILMING_LEAD_TIME, FILMING_LEAD_TIME_SHORT } from '../../../data/site.ts';
-import { pickUnique } from '../../../data/onsite-photos.ts';
-import { getCollection } from 'astro:content';
+import RelatedNav from '../../../components/RelatedNav.astro';
+import '../../../styles/services.css';
+import { waLink, FILMING_LEAD_TIME } from '../../../data/site.ts';
 
-const title = "China Factory Tours for Creators: Filming Access and Support";
+const title = 'China Factory Tours for Creators: Filming Access & On-Site Support';
 const description =
-  'Group and private factory tours for creators. Filming permission requested in writing 3–4 weeks ahead, technical interpreter on the floor, and a straight answer on what cannot be filmed before you book.';
+  'Group and private factory tours in China for creators and production crews. Written filming permission requested ahead of travel, technical interpreting, and backup plants.';
 
 const wa = waLink('Hi, I want to film inside factories in China. Can you tell me what is feasible?');
 
-/* Case cards read the caseStudies collection, filtered to creator trips — the
-   cards used to be hardcoded here and had already drifted from /case-studies/.
-   One source: add or reorder an entry in src/content/case-studies/ and every
-   surface that shows it changes with it. */
-const creatorCases = (await getCollection('caseStudies'))
-  .filter((e) => e.data.clientType === 'creator')
-  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
-
-/* Photo coordination for this page: the hero is onsite-01; the case cards pick
-   first (avoiding the hero and each other), then the day-by-day timeline avoids
-   hero + cards — so no photograph appears on this page twice. */
-const casePicks = pickUnique(
-  creatorCases.map((c) => c.data.photo),
-  ['01']
-);
-
-const faqs = [
+const steps = [
   {
-    q: 'Can I really film inside the factory?',
-    a: [
-      'In most cases yes. Filming permission is requested in writing, addressed to the factory owner rather than the sales contact, and confirmed before you book anything. Where a plant refuses, we tell you before you pay for a flight rather than at the gate.',
-    ],
+    n: '01',
+    title: 'Scope the story, product lines & camera needs',
+    body: 'Share your topic, target manufacturing processes, crew size and camera gear. We tell you plainly which industrial clusters and factory types will actually allow cameras on the floor.',
+    tags: ['Story & process fit', 'Crew & gear brief', 'Straight feasibility check'],
   },
   {
-    q: 'How early do I need to book?',
-    a: [
-      `Three weeks for a group tour, four for a private route that needs per-factory permission work. Under ${FILMING_LEAD_TIME}, expect refusals and fewer choices.`,
-    ],
+    n: '02',
+    title: 'Secure written filming permission ahead of flights',
+    body: 'We request camera access directly from the factory owner or plant manager—not a junior sales contact—and confirm approved zones and any brand-NDA restrictions in writing before you fly.',
+    tags: [`${FILMING_LEAD_TIME} lead time`, 'Owner-level approval', 'Approved zones mapped'],
   },
   {
-    q: 'Who owns the footage?',
-    a: [
-      'You do. Some factories ask to review what you publish; that condition is agreed in writing up front, and we tell you when it applies. We do not take a cut of anything your content earns.',
-    ],
+    n: '03',
+    title: 'Shoot on live lines with technical interpreting',
+    body: 'Your host manages gate check-in, safety rules and shot flow while a technical interpreter translates engineering and process explanations accurately for on-camera interviews.',
+    tags: ['Live production access', 'On-camera interpreting', 'Local crew logistics'],
   },
   {
-    q: 'Can I bring a drone?',
-    a: [
-      'Assume no unless we clear it in writing. Drone use around Chinese industrial zones involves registration and local restrictions that most visitors underestimate.',
-    ],
-  },
-  {
-    q: 'What happens if permission falls through at the last minute?',
-    a: [
-      'We build a substitute factory into every itinerary for exactly this reason. You will still have a shooting day. What we will not do is tell you everything is fine when it is not.',
-    ],
-  },
-  {
-    q: 'Do you work with first-time visitors?',
-    a: [
-      'Often. We handle visa invitation letters, hotel near the industrial zone, SIM card, payment apps and the parts of China that quietly trip people up.',
-    ],
-  },
-  {
-    q: 'Do you take commission from the factories?',
-    a: [
-      'No. Our fee comes from you. That is the only way we can tell you to walk away from a factory on the day.',
-    ],
+    n: '04',
+    title: 'Protect the shooting day with backup plants',
+    body: 'Production schedules and client NDA rules can shift at short notice. Every creator route holds a pre-cleared substitute factory in the same cluster so you never lose a shooting day.',
+    tags: ['Backup plant held', 'Same-day pivot ready', 'You own your footage'],
   },
 ];
 
-/* FAQPage structured data — built from the SAME faqs array the visible list
-   renders, so the machine-readable answers can never drift from the page. */
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') },
-  })),
-};
+const realities = [
+  {
+    k: 'Reality 01 · Access',
+    title: 'Which factories actually allow cameras',
+    body: 'Owner-run plants producing machinery, components, home goods and hardware are often open to well-managed filming. Refusals cluster around foreign-brand OEM lines under NDA and defence-adjacent facilities.',
+  },
+  {
+    k: 'Reality 02 · Lead time',
+    title: 'Why 3–4 weeks notice matters',
+    body: `Allow three weeks for group departures and four weeks for private custom routes. Under ${FILMING_LEAD_TIME}, expect fewer options and higher refusal rates.`,
+  },
+  {
+    k: 'Reality 03 · Ownership',
+    title: 'You keep full rights to your footage',
+    body: 'You own everything you film. Where a factory requests a pre-publish check to protect a client logo or proprietary jig, that condition is agreed in writing before you book.',
+  },
+];
+
+const included = [
+  'Written filming permission requests sent to factory decision-makers before you commit flights',
+  'Cluster-sequenced group departures or private crew itineraries with pre-cleared backup plants',
+  'Technical Mandarin–English interpreting for engineering explanations and factory-owner interviews',
+  'Industrial-zone ground transport and practical local support for first-time visitors to China',
+];
+
+const boundaries = [
+  'We never promise camera access at a specific plant before the factory confirms it in writing.',
+  'Drone flights around Chinese industrial zones are assumed prohibited unless cleared in writing ahead of time.',
+  'We do not sell sightseeing or leisure-tour packages—every stop is a working industrial site.',
+  'We do not take any revenue share or commission on your channel or content.',
+];
+
+const faqs = [
+  {
+    q: 'Can creators really film inside working Chinese factories?',
+    a: ['In most categories, yes—when permission is requested properly in writing from the factory owner ahead of travel. Where a plant refuses due to client NDAs, we tell you before you book flights rather than at the gate.'],
+  },
+  {
+    q: 'How far in advance do I need to book a creator factory tour?',
+    a: [`Plan at least three weeks ahead for a group route and four weeks for a private custom shoot. Under ${FILMING_LEAD_TIME}, written permissions become much harder to secure.`],
+  },
+  {
+    q: 'Who owns the footage I shoot inside the factories?',
+    a: ['You do. If a factory requires a review to ensure no third-party client logos appear on camera, that rule is stated in writing upfront before you commit.'],
+  },
+  {
+    q: 'Can I bring a drone for exterior factory shots?',
+    a: ['Assume no unless cleared in writing in advance. Drone use around Chinese industrial parks involves local registration and airspace rules that cannot be improvised on the day.'],
+  },
+  {
+    q: 'What happens if a factory pulls filming permission at the last minute?',
+    a: ['We build a substitute factory into the same cluster for every shooting day so a last-minute refusal costs you one location, not your entire filming day.'],
+  },
+  {
+    q: 'Do you support first-time visitors to China?',
+    a: ['Yes. Beyond factory access and interpreting, we share practical guidance on hotel districts near industrial zones, eSIMs, Alipay/WeChat Pay and local transport.'],
+  },
+];
 ---
 
 <BaseLayout
@@ -104,336 +111,175 @@ const faqSchema = {
   crumbs={[{ href: '/services/', label: 'Services' }]}
   current="Creator factory tour"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Tell us what you want to shoot. We will tell you if it is feasible.',
-    lead: 'Send your category, city and rough dates. You get a straight answer including the parts that will not work.',
-    primary: { label: 'Check upcoming tour dates', href: '/contact/' },
+    title: 'Tell us what you want to shoot. We will tell you what is feasible.',
+    lead: 'Send your topic, target manufacturing category, crew size and rough dates. You will get a straight answer—including what cannot be filmed.',
+    primary: { label: 'Check tour & shoot dates', href: '/contact/' },
     form: { destination: 'Creator factory tour' },
-    secondary: { label: 'Ask about filming permission', href: wa, external: true },
+    secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <!-- 1 · Hero -->
-  <section class="hero hero--inverse">
+  <!-- 1 · Service Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Creator factory tour</p>
-          <h1 class="display-xl">Film inside factories in China</h1>
-          <p class="lead hero__lead">
-            We coordinate filming requests, approved areas and on-site support for your crew.
-            Access depends on the factory, production schedule and filming scope.
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Path 02 · Creators &amp; production crews</p>
+          <h1>China Factory Tours for Creators</h1>
+          <p class="svc-hero__lead">
+            Film inside real Chinese production lines—not staged showrooms. We secure written
+            camera permission ahead of your flight, provide technical interpreting on the floor, and
+            hold backup plants if access shifts.
           </p>
-          <div class="btn-row btn-row--stack">
-            <a class="btn btn--primary" href="/contact/">Check upcoming tour dates</a>
-            <a class="btn btn--secondary" href="/services/on-site-support/filming-coordination/"
-              >Ask about filming permission</a
-            >
+          <div class="svc-hero__actions">
+            <a class="btn btn--primary" href="/contact/">Check tour &amp; shoot dates</a>
+            <a class="link-arrow" href="/services/on-site-support/filming-coordination/">
+              How filming permits work
+              <Icon name="arrow" size={14} />
+            </a>
           </div>
-          <ul class="hero__micro">
-            <li>Permission requested <span class="num">3–4</span> weeks ahead</li>
-            <li>Interpreter who knows the process vocabulary</li>
-            <li>You own your footage</li>
-          </ul>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="CREATOR-HERO · LINE SHOOT" variant="media">
-            <OnsitePhoto id="01" eager />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="CREATOR · PRODUCTION FLOOR" variant="media">
+              <OnsitePhoto id="07" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Group departures · Private crew routes
+              </span>
+              <span>Written permits</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2 · The three questions creators actually ask first -->
-  <Section tight>
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Service summary">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Best for</span>
+          <span class="svc-ledger__v">YouTube creators, documentary filmmakers and brand media teams filming live manufacturing in China.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Core deliverable</span>
+          <span class="svc-ledger__v">Written factory filming approvals, technical interpreting, ground logistics and backup plants.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Footage rights</span>
+          <span class="svc-ledger__v">You own your footage outright—any NDA or logo-blurring rules are agreed in writing before you fly.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · 4-Step Creator Production Workflow -->
+  <Section>
+    <div class="container">
+      <SectionHead
+        eyebrow="How a shoot is built"
+        title="Written permission first—cameras on the line second."
+        lead="Walking up to a Chinese factory gate with a camera unannounced gets you turned away. We do the clearance work before you book flights."
+      />
+      <ol class="svc-steps">
+        {steps.map((s) => (
+          <li class="svc-step">
+            <div class="svc-step__head">
+              <span class="svc-step__num">{s.n}</span>
+              <h3 class="svc-step__title">{s.title}</h3>
+            </div>
+            <p class="svc-step__body">{s.body}</p>
+            <ul class="svc-step__tags">
+              {s.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 4 · Straight Answers on Filming -->
+  <Section alternate>
     <div class="container">
       <SectionHead
         eyebrow="Straight answers first"
-        title="Can you film here? Three questions, answered plainly."
+        title="Three things every creator should know before flying."
+        lead="Honest feasibility upfront saves you wasted flights, dead shooting days and NDA surprises."
       />
-      <FactGrid
-        items={[
-          {
-            k: 'Can I film?',
-            v: 'Usually',
-            note: 'Owner-run factories are generally open to being filmed. Refusals cluster in defence-adjacent lines, brand-contract OEM plants and anything with a foreign-brand NDA.',
-          },
-          {
-            k: 'What can I film?',
-            v: 'Depends on zone',
-            note: 'Assembly, packing, warehouse and interviews are normally fine. Restricted areas exist in every plant, and we find out which before you arrive — not at the gate.',
-          },
-          {
-            k: 'How early to ask?',
-            v: '3–4 weeks',
-            note: `Under ${FILMING_LEAD_TIME_SHORT} and the answer is often “not this time”. We tell you the real window for your category, not a generic one.`,
-          },
-        ]}
-      />
-      <p class="u-mt-6">
-        The full boundaries — what gets approved, what does not, and the lead time — are in the <a href="/guides/can-you-film-inside-a-chinese-factory/">filming guide</a>.
-      </p>
-    </div>
-  </Section>
-
-  <!-- 3 · Group vs Private -->
-  <Section alternate>
-    <div class="container">
-      <SectionHead
-        eyebrow="Two ways to travel"
-        title="Group tour or private tour."
-        lead="The difference is not luxury. It is how much control you need over what gets filmed and when."
-      />
-
-      <ComparisonTable
-        caption="Group tour versus private tour features"
-        labelCol="What's included"
-        columns={[
-          {
-            name: 'Group tour',
-            sub: 'fixed dates',
-            cta: { label: 'Check upcoming dates', href: '/contact/', variant: 'btn--secondary' },
-          },
-          {
-            name: 'Private tour',
-            sub: 'your dates, your route',
-            featured: true,
-            badge: 'Most flexible',
-            cta: { label: 'Plan a private tour', href: '/contact/', variant: 'btn--primary' },
-          },
-        ]}
-        rows={[
-          { label: 'Trip length', values: [{ v: '5 days / 4 nights' }, { v: '3–7 days' }] },
-          { label: 'Group size', values: [{ v: '4–8 creators' }, { v: 'You, plus up to 4' }] },
-          { label: 'Filming permission', values: [true, true] },
-          {
-            label: 'Filming windows',
-            values: [{ v: 'Shared, scheduled per stop' }, { v: 'Built around your shot list' }],
-          },
-          {
-            label: 'Route control',
-            values: [{ v: 'Fixed, optimised for variety' }, { v: 'Chosen factory by factory' }],
-          },
-          {
-            label: 'Equipment handling',
-            values: [{ v: 'Shared transport' }, { v: 'Dedicated vehicle space' }],
-          },
-          { label: 'Interpreter with technical vocabulary', values: [true, true] },
-          { label: 'Second unit / local crew', values: [false, { v: 'On request' }] },
-          { label: 'Lead time needed', values: [{ v: '3 weeks' }, { v: '4 weeks' }] },
-          /* "On request", not an em-dash: a dash reads as a rendering fault
-             rather than a deliberate blank. The slots keep tbc: true, so they
-             still carry data-placeholder for a pre-launch grep. */
-          {
-            label: 'Trip fee per person',
-            values: [
-              { v: 'On request', price: true, tbc: true },
-              { v: 'On request', price: true, tbc: true },
-            ],
-          },
-        ]}
-        footnote="Trip fees are quoted per booking rather than printed here. We will publish the audited range rather than a number we cannot stand behind — ask us and we will quote your dates directly. Day count, cluster count, permission work and crew size are what move the figure."
-      />
-    </div>
-  </Section>
-
-  <!-- 4 · Itinerary -->
-  <Section>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Sample structure"
-        title="Five days, arranged around light and production runs."
-        lead="This is a typical group-tour skeleton. It changes with your category, your shot list and which lines happen to be running that week."
-      />
-
-      <Timeline
-        media
-        exclude={['01', ...casePicks]}
-        items={[
-          {
-            day: 'DAY 1',
-            time: 'ARRIVAL',
-            title: 'Pick-up and briefing',
-            desc: 'Airport pick-up, hotel check-in, then a two-hour briefing: which factories cleared permission, what is off limits at each, and the shot order we recommend.',
-            slot: 'DAY1 · BRIEFING',
-          },
-          {
-            day: 'DAY 2',
-            time: 'MARKET',
-            title: 'Context day at the market',
-            desc: 'A full day in the wholesale market your category trades in — prices, MOQs and how the sourcing actually happens, before any factory visit.',
-            slot: 'DAY2 · MARKET',
-          },
-          {
-            day: 'DAY 3',
-            time: 'FACTORY A + B',
-            title: 'Two factories, one developed shoot',
-            desc: 'One factory shot for depth, one for volume. Production manager interview scheduled between the two, with a technical interpreter in the room.',
-            slot: 'DAY3 · LINE',
-          },
-          {
-            day: 'DAY 4',
-            time: 'DEEP VISIT',
-            title: 'Single-site deep dive',
-            desc: 'The factory that agreed to the most access. Raw material store, tooling room, QC bench and the packing line — with time to re-shoot.',
-            slot: 'DAY4 · TOOLING',
-          },
-          {
-            day: 'DAY 5',
-            time: 'WRAP',
-            title: 'Pick-up shots and departure',
-            desc: 'B-roll, street-level context around the industrial zone, quotes reviewed for accuracy, then transfer to the airport or station.',
-            slot: 'DAY5 · B-ROLL',
-          },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <!-- 5 · Filming coordination included -->
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="Included in every tour" title="What we do before you get on the plane." />
-      <Checklist
-        title="Filming coordination"
-        numbered
-        items={[
-          'Written permission request to the factory owner, not only the sales contact',
-          'Shot restrictions confirmed per zone, in writing, before booking',
-          'Equipment list submitted ahead of time so security knows what is coming',
-          'A production calendar check — we do not visit during a shutdown week',
-          'Interpreter briefed on your technical questions, not just general Mandarin',
-          'Filming windows built into the itinerary instead of squeezed into it',
-        ]}
-      />
-      <p class="u-mt-6">
-        That permission work is the <a href="/services/on-site-support/filming-coordination/">filming coordination</a> service, available on its own too.
-      </p>
-    </div>
-  </Section>
-
-  <!-- 6 · Price -->
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="Money" title="What the trip costs — and what is not included." />
-      <FactGrid
-        items={[
-          {
-            k: 'Trip fee (group)',
-            /* Blank on purpose — the "Why the price is blank" note below already
-               says so in visitor-facing words. The marker is machine-readable
-               (grep -rn 'data-placeholder="price"' src/) so the slot can be
-               filled in one pass; no visible [ PRICE TBC ] tag. */
-            v: '<span data-placeholder="price">On request</span>',
-            note: 'Per person, covering hosting, interpreting, factory access and ground transport.',
-          },
-          {
-            k: 'Trip fee (private)',
-            v: '<span data-placeholder="price">On request</span>',
-            note: 'Per group, varying with day count, crew size and how much permission work is needed.',
-          },
-          {
-            k: 'What moves the number',
-            v: 'Day count · cluster count · permission work · crew size',
-            note: 'The four variables we quote against — nothing else is added afterwards.',
-          },
-          {
-            k: 'Quote timing',
-            v: 'Fixed against your dates before you pay anything',
-            note: 'You see the number, the scope and the conditions attached to it before any money moves.',
-          },
-          {
-            k: 'Not included, and never marked up',
-            v: 'Flights · Hotel · Visa',
-            note: 'You book these yourself. We do not resell them and we do not add margin to them.',
-          },
-        ]}
-      />
-      <NoteStrip label="Why no number is printed"
-        >We would rather quote your specific dates than publish a range that does not survive
-        contact with real factories. Ask and you will get a number, a scope, and the conditions
-        attached to it.</NoteStrip
-      >
-    </div>
-  </Section>
-
-  <!-- 7 · What you can shoot -->
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Usable output"
-        title="What has been cleared on past trips."
-        lead="This list is what factories have typically agreed to. It is an expectation to plan around, never a promise for your specific shoot."
-      />
-      <ul class="chip-list u-mb-6">
-        <li><span class="chip-tag">Assembly line running</span></li>
-        <li><span class="chip-tag">Worker close-ups</span></li>
-        <li><span class="chip-tag">Raw material store</span></li>
-        <li><span class="chip-tag">Tooling room</span></li>
-        <li><span class="chip-tag">QC bench</span></li>
-        <li><span class="chip-tag">Warehouse &amp; loading</span></li>
-        <li><span class="chip-tag">Sample room</span></li>
-        <li><span class="chip-tag">Owner interview</span></li>
-        <li><span class="chip-tag">Production manager interview</span></li>
-        <li><span class="chip-tag">Dormitory / canteen (rare)</span></li>
-        <li><span class="chip-tag">Street-level industrial zone</span></li>
-        <li><span class="chip-tag">Price negotiation on camera (rare)</span></li>
+      <ul class="svc-cards-3">
+        {realities.map((item) => (
+          <li class="svc-outcome">
+            <p class="svc-outcome__k">{item.k}</p>
+            <h3 class="svc-outcome__title">{item.title}</h3>
+            <p class="svc-outcome__body">{item.body}</p>
+          </li>
+        ))}
       </ul>
-      <Caveat
-        title="Where camera access stops"
-        body="Some requests fail more often than creators expect. Knowing them in advance means you can design a story that does not depend on them."
-        items={[
-          'Factories running a foreign-brand order under NDA — usually a flat refusal, sometimes only a denial that the line exists',
-          'Restricted processes (coating, plating, some clean rooms) for hygiene or safety reasons',
-          'Live screen content showing customer names or unshipped designs',
-          'Filming staff who have not agreed to appear, including dormitory areas',
-          'Same-day permission requests — we do not pretend these usually work',
-        ]}
-      />
       <p class="u-mt-6">
-        The whole package is spelled out for <a href="/who-we-help/creators/">creators</a> — permissions, footage ownership and the equipment limits.
+        <a class="link-arrow" href="/guides/can-you-film-inside-a-chinese-factory/">
+          Read: Can you film inside a Chinese factory?
+          <Icon name="arrow" size={14} />
+        </a>
       </p>
     </div>
   </Section>
 
-  <!-- 8 · Cases -->
+  <!-- 5 · Scope & Boundaries -->
   <Section>
     <div class="container">
       <SectionHead
-        eyebrow="Sample reports"
-        title="What a creator trip report looks like."
-        lead="Two worked examples, written to the format you receive. They are illustrative — not records of named clients. A real report is published only with that client's written permission."
+        eyebrow="Scope & limits"
+        title="What our ground team handles—and what we will not promise."
       />
-      <div class="case-grid">
-        {
-          creatorCases.map((c, k) => (
-            <CaseCard
-              href={`/case-studies/${c.id}/`}
-              type={c.data.clientType}
-              destination={c.data.destination}
-              photo={c.data.photo}
-              id={casePicks[k]}
-              category={c.data.category}
-              place={c.data.place}
-              title={c.data.title}
-              result={c.data.result}
-              info={c.data.info}
-            />
-          ))
-        }
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included</p>
+          <h3 class="svc-panel__title">Cleared access &amp; on-site crew support</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      {/* The same caveat the case-study detail page carries, repeated here:
-          a visitor may read the card and never open the report. */}
-      <p class="u-caption u-secondary u-mt-6">Sample format, not a completed trip.</p>
     </div>
   </Section>
 
-  <!-- 9 · FAQ -->
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="Before you book" title="Questions creators ask us most." />
-      <FAQ items={faqs} schema={false} />
-      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <!-- 6 · FAQ + Related -->
+  <Section alternate tight>
+    <div class="container">
+      <SectionHead eyebrow="Questions" title="Common questions about creator factory tours." />
+      <div class="svc-faq">
+        <FAQ items={faqs} />
+      </div>
+      <div class="svc-related-wrap">
+        <RelatedNav
+          items={[
+            { k: 'Permits', t: 'Filming coordination details', href: '/services/on-site-support/filming-coordination/' },
+            { k: 'Sample route', t: 'Shenzhen hardware shoot example', href: '/case-studies/sample-creator-shenzhen/' },
+            { k: 'Sample route', t: 'Yiwu market & plant shoot example', href: '/case-studies/sample-creator-yiwu/' },
+            { k: 'Who we help', t: 'Creators & documentary crews', href: '/who-we-help/creators/' },
+          ]}
+        />
+      </div>
     </div>
   </Section>
 </BaseLayout>

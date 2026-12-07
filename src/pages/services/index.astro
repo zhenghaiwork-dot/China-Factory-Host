@@ -5,16 +5,157 @@ import SectionHead from '../../components/SectionHead.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../components/OnsitePhoto.astro';
 import Icon from '../../components/Icon.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
-import VetLink from '../../components/VetLink.astro';
-import RelatedNav from '../../components/RelatedNav.astro';
+import '../../styles/services.css';
 import { waLink, VET_STEPS } from '../../data/site.ts';
 
-const title = "China Factory Visit and Sourcing Trip Services";
+const title = 'China Factory Visit and Sourcing Services';
 const description =
-  'Two kinds of visitors, one China ground team: get you into the factory, prove what you are looking at is real, and stay with you while it happens. Pick your path, or ask us which fits.';
+  'On-the-ground factory visits, supplier verification, manufacturer matching, Canton Fair and floor interpreting, and filming coordination in China.';
 
-const wa = waLink('Hi, I am not sure which service fits my situation.');
+const wa = waLink('Hi, I would like to discuss which China factory visit service fits my trip.');
+
+const diagnosticOptions = [
+  {
+    id: 'shortlist',
+    step: 'Situation 01',
+    tab: 'I have an Alibaba or fair shortlist',
+    eyebrow: 'Recommended · Supplier verification & visits',
+    title: 'Verify who is real before you book flights.',
+    desc: 'Send your supplier names, links or quotes. We run business-licence and scope checks first, cluster the surviving factories, and host decision-maker floor walks.',
+    primaryLabel: 'Explore existing supplier visits',
+    primaryHref: '/services/existing-supplier-visits/',
+    secondaryLabel: 'Use the free comparison scorecard',
+    secondaryHref: '/tools/factory-visit-scorecard/',
+    prep: 'Send company names, profile links, quotes or business cards.',
+    deliverable: 'Pre-trip screening log + hosted visits + written comparison report.',
+  },
+  {
+    id: 'no-list',
+    step: 'Situation 02',
+    tab: 'I have a product, no factories yet',
+    eyebrow: 'Recommended · Factory matching',
+    title: 'Find real manufacturers in the right Chinese cluster.',
+    desc: 'We identify candidate plants by product and process, separate factories from trading companies, and prepare a vetted shortlist for sampling or an on-site visit.',
+    primaryLabel: 'Explore factory matching',
+    primaryHref: '/services/factory-matching/',
+    secondaryLabel: 'Check hubs with our free finder',
+    secondaryHref: '/tools/china-manufacturing-hub-finder/',
+    prep: 'Share product photos or drawings, order quantity and destination market.',
+    deliverable: 'Comparable shortlist with screening notes, MOQ context and open checks.',
+  },
+  {
+    id: 'interpreter',
+    step: 'Situation 03',
+    tab: 'I need Canton Fair or floor interpreting',
+    eyebrow: 'Recommended · Technical interpreting',
+    title: 'Keep tolerances, MOQs and payment terms exact.',
+    desc: 'Work with a bilingual technical escort who knows manufacturing vocabulary and clarifies polite refusals—on a Canton Fair booth or on a factory production floor.',
+    primaryLabel: 'See interpreting support',
+    primaryHref: '/services/factory-visit-interpreter/',
+    secondaryLabel: 'Read Canton Fair practical tips',
+    secondaryHref: '/guides/canton-fair-practical-tips-hotels-interpreters/',
+    prep: 'Share your product spec, dates, and fair or city schedule.',
+    deliverable: 'Live English–Mandarin technical interpreting + written meeting notes.',
+  },
+  {
+    id: 'filming',
+    step: 'Situation 04',
+    tab: 'I want to film inside factories',
+    eyebrow: 'Recommended · Creator tour & filming permits',
+    title: 'Secure written filming permission before you fly.',
+    desc: 'We request written access from factory owners ahead of travel, confirm shootable zones and equipment rules, and hold substitute plants in case access changes.',
+    primaryLabel: 'Explore creator factory tours',
+    primaryHref: '/services/creator-factory-tour/',
+    secondaryLabel: 'See filming coordination details',
+    secondaryHref: '/services/on-site-support/filming-coordination/',
+    prep: 'Share your niche, crew size, gear list and target travel window (3–4 weeks ahead).',
+    deliverable: 'Written filming permissions + cluster schedule + bilingual on-site fixer.',
+  },
+];
+
+const modularServices = [
+  {
+    num: '01',
+    title: 'Visit existing suppliers',
+    trigger: 'You already have names from Alibaba, 1688 or a trade fair',
+    scope: 'We verify licences and production scope before you fly, book decision-makers, and host each floor walk.',
+    href: '/services/existing-supplier-visits/',
+    cta: 'Explore verification visits',
+  },
+  {
+    num: '02',
+    title: 'Factory matching',
+    trigger: 'You have a product brief, no vetted shortlist yet',
+    scope: 'We identify manufacturers in the right industrial cluster, screen trading companies out, and deliver a comparable shortlist.',
+    href: '/services/factory-matching/',
+    cta: 'Find manufacturers',
+  },
+  {
+    num: '03',
+    title: 'Factory visit & Canton Fair interpreting',
+    trigger: 'You need technical Mandarin–English interpreting on site',
+    scope: 'Interpreters who carry tolerances, MOQs, tooling ownership and payment terms accurately—at booths or on the line.',
+    href: '/services/factory-visit-interpreter/',
+    cta: 'See interpreting support',
+  },
+  {
+    num: '04',
+    title: 'Route planning & on-site logistics',
+    trigger: 'You have travel dates and need cluster sequencing',
+    scope: 'Realistic factory-by-factory itineraries, industrial-zone transport, and same-day backup plans when schedules shift.',
+    href: '/services/factory-visit-planning/',
+    cta: 'See route planning',
+  },
+  {
+    num: '05',
+    title: 'Filming coordination & on-site support',
+    trigger: 'You are filming inside working plants or adding local crew support',
+    scope: 'Written factory filming permits requested ahead of travel, approved zones, equipment prep and ground coordination.',
+    href: '/services/on-site-support/filming-coordination/',
+    cta: 'See filming coordination',
+  },
+];
+
+const deliverables = [
+  {
+    tag: 'Sample report',
+    title: 'Written factory visit report',
+    desc: 'Every hosted visit ends with a plain-English record you can share with partners or procurement leads.',
+    points: ['Supplier brief & licence status', 'What cleared vs. what failed on site', 'Quoted MOQ, lead time & open actions'],
+    href: '/case-studies/',
+    cta: 'Read sample visit reports',
+  },
+  {
+    tag: 'Free interactive tool',
+    title: 'Supplier comparison scorecard',
+    desc: 'Compare up to three factories side by side on the same six evidence checks. Runs locally—no email needed.',
+    points: ['6 structured verification dimensions', 'Save & reopen JSON files locally', 'Clean print / PDF summary view'],
+    href: '/tools/factory-visit-scorecard/',
+    cta: 'Open the free scorecard',
+  },
+  {
+    tag: 'Downloadable PDF',
+    title: '5-step factory vetting checklist',
+    desc: 'See the exact pre-trip registration checks and on-the-floor observations we use to filter suppliers.',
+    points: ['Licence vs. registered scope checks', 'Equipment & capacity arithmetic', 'Red flags that reveal trading companies'],
+    href: '/about/how-we-vet-factories/',
+    cta: 'View the vetting method & PDF',
+  },
+];
+
+const included = [
+  `${VET_STEPS.length}-step supplier check (licence, registered scope, capacity, floor and decision-maker)`,
+  'Appointments confirmed with production or management staff—not only sales reps',
+  'Technical Mandarin–English interpreting that records exact numbers and open questions',
+  'A plain-English written record of every factory visited, verified or rejected',
+];
+
+const boundaries = [
+  'We do not take undisclosed commissions or kickbacks from factories.',
+  'We do not present a sourcing visit as a formal ISO audit or lab compliance certification.',
+  'We do not promise filming access before the factory confirms it in writing.',
+  'We do not sell sightseeing or leisure-tour packages.',
+];
 ---
 
 <BaseLayout
@@ -25,224 +166,395 @@ const wa = waLink('Hi, I am not sure which service fits my situation.');
   crumbs={[]}
   current="Services"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Not sure which you need? Talk to us.',
-    lead: 'One short message is enough. We will say which service fits, or tell you plainly that none does.',
-    primary: { label: 'Talk to us', href: '/contact/' },
+    title: 'Not sure which service fits your trip?',
+    lead: 'Send your product, supplier list or shoot brief. We will tell you plainly which route fits—or if a trip is not necessary yet.',
+    primary: { label: 'Plan my factory visit', href: '/contact/' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero">
+  <!-- 1 · Editorial Split Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Services</p>
-          <h1>China Factory Visit and Sourcing Trip Services</h1>
-          <p class="lead hero__lead">
-            We host on-the-ground visits to China factories — factory tours, sourcing visits and the
-            filming permission that makes either one possible. Same three capabilities either way:
-            get you in the door, prove what you are looking at is real, and stay with you while it
-            happens. What changes is the evidence each path needs.
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Services · On the ground in China</p>
+          <h1>China Factory Visit and Sourcing Services</h1>
+          <p class="svc-hero__lead">
+            One ground team based in Zhejiang, working nationwide. We screen suppliers before you
+            fly, host your factory visits on the floor, and coordinate technical interpreting or
+            filming access.
           </p>
+          <div class="svc-hero__actions">
+            <a class="btn btn--primary" href="/contact/">Plan my factory visit</a>
+            <a class="link-arrow" href="/about/how-we-vet-factories/">
+              Read our 5-step vetting method
+              <Icon name="arrow" size={14} />
+            </a>
+          </div>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="SERVICES · ON THE GROUND" variant="media">
-            <OnsitePhoto id="10" eager />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="SERVICES · ON THE GROUND" variant="media">
+              <OnsitePhoto id="10" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Zhejiang · Guangdong · Nationwide
+              </span>
+              <span>Direct ground team</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dual funnel, Creator first -->
-  <Section tight>
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Core service principles">
     <div class="container">
-      <div class="splitter">
-        <p class="splitter__q">Start where you are</p>
-        <div class="splitter__grid">
-          <div class="split-card split-card--creator" data-track="creator">
-            <span class="split-card__icon"><Icon name="camera" size={32} /></span>
-            <h2 class="split-card__title">For creators</h2>
-            <p class="split-card__desc">
-              You need shots nobody else can get, and you need them taken inside places that
-              normally say no.
-            </p>
-            <ul class="split-card__bullets">
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/services/creator-factory-tour/">Creator factory tour</a> — group or
-                  private</span
-                >
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/services/on-site-support/filming-coordination/"
-                    >Filming coordination</a
-                  > — permission and scheduling</span
-                >
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/services/on-site-support/">On-site support</a> — interpreting, transport,
-                  logistics</span
-                >
-              </li>
-            </ul>
-            <p class="split-card__evidence">
-              <Icon name="check" size={14} />Filming permit: pre-arranged
-            </p>
-            <p class="split-card__cta">
-              <a class="btn btn--primary" href="/services/creator-factory-tour/">I'm a Creator</a>
-            </p>
-          </div>
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">01 · Verification first</span>
+          <span class="svc-ledger__v">Every supplier goes through {VET_STEPS.length} documented checks before you commit travel days.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">02 · Zero hidden commissions</span>
+          <span class="svc-ledger__v">Visit fees and any optional sourcing support are quoted transparently in writing.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">03 · Written handover</span>
+          <span class="svc-ledger__v">Every visit ends with structured notes on what checked out and what failed.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-          <div class="split-card split-card--buyer" data-track="buyer">
-            <span class="split-card__icon"><Icon name="clipboard" size={32} /></span>
-            <h2 class="split-card__title">For brand buyers</h2>
-            <p class="split-card__desc">
-              You need to confirm the factory is real, meet someone who can agree terms, and leave
-              with numbers you can quote.
-            </p>
-            <ul class="split-card__bullets">
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/services/brand-sourcing-visit/">Brand sourcing visit</a> — verify and
-                  negotiate</span
-                >
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/about/how-we-vet-factories/">How we vet factories</a> — the five
-                  checks</span
-                >
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span
-                  ><a href="/services/on-site-support/">On-site support</a> — logistics and
-                  negotiation</span
-                >
-              </li>
-            </ul>
-            <p class="split-card__evidence">
-              <Icon name="check" size={14} />{VET_STEPS.length}-step vet: on every factory
-            </p>
-            <p class="split-card__cta">
-              <a class="btn btn--second" href="/services/brand-sourcing-visit/"
-                >I'm a Brand Buyer</a
-              >
-            </p>
+  <!-- 3 · Dual Path Showcase: Buyer (Daylight) vs Creator (Studio Dark) -->
+  <Section>
+    <div class="container">
+      <SectionHead
+        eyebrow="Two main paths"
+        title="Choose the visit built for your goal."
+        lead="Buyers need verified production capacity and commercial terms. Creators need confirmed camera access inside working plants."
+      />
+      <div class="svc-paths">
+        <article class="svc-path svc-path--buyer">
+          <p class="svc-path__kicker">Path 01 · Brand buyers &amp; procurement</p>
+          <h2 class="svc-path__title">Brand sourcing visits</h2>
+          <p class="svc-path__desc">
+            Verify whether a supplier actually manufactures your product, inspect lines with a
+            technical interpreter, and negotiate terms directly with decision-makers.
+          </p>
+          <ul class="svc-path__links">
+            <li>
+              <a class="svc-path__link" href="/services/existing-supplier-visits/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">Visit existing suppliers</span>
+                  <span class="svc-path__link-sub">Screen and visit your Alibaba or fair shortlist</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="svc-path__link" href="/services/factory-matching/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">Factory matching</span>
+                  <span class="svc-path__link-sub">Find manufacturers in the right Chinese cluster</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="svc-path__link" href="/services/factory-visit-interpreter/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">Technical &amp; Canton Fair interpreting</span>
+                  <span class="svc-path__link-sub">Tolerances, MOQ, tooling and payment terms</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+          <div class="svc-path__foot">
+            <span class="svc-path__seal">
+              <Icon name="check" size={16} />
+              {VET_STEPS.length}-step vet on every factory
+            </span>
+            <a class="btn btn--primary" href="/services/brand-sourcing-visit/">Explore buyer visits</a>
           </div>
+        </article>
+
+        <article class="svc-path svc-path--creator">
+          <p class="svc-path__kicker">Path 02 · Creators &amp; production crews</p>
+          <h2 class="svc-path__title">Creator factory tours</h2>
+          <p class="svc-path__desc">
+            Film inside real Chinese production lines with written permission secured ahead of your
+            flight, technical interpreting, and backup plants if access shifts.
+          </p>
+          <ul class="svc-path__links">
+            <li>
+              <a class="svc-path__link" href="/services/creator-factory-tour/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">Creator factory tour</span>
+                  <span class="svc-path__link-sub">Group departures or private crew routes</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="svc-path__link" href="/services/on-site-support/filming-coordination/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">Filming coordination</span>
+                  <span class="svc-path__link-sub">Written permits, approved zones and shot schedules</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="svc-path__link" href="/services/on-site-support/">
+                <span class="svc-path__link-main">
+                  <span class="svc-path__link-title">On-site ground support</span>
+                  <span class="svc-path__link-sub">Transport, equipment logistics and local fixing</span>
+                </span>
+                <span class="svc-path__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+          <div class="svc-path__foot">
+            <span class="svc-path__seal">
+              <Icon name="check" size={16} />
+              Written filming permit before you fly
+            </span>
+            <a class="btn btn--primary" href="/services/creator-factory-tour/">Explore creator tours</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4 · Interactive 3-Second Diagnostic + Modular Service Index -->
+  <Section alternate>
+    <div class="container">
+      <SectionHead
+        eyebrow="Match your starting point"
+        title="Pick your situation—see the exact setup."
+        lead="Select where you are right now to see the recommended service, what to send us, and what you walk away with."
+      />
+
+      <div class="svc-diag" data-svc-diag>
+        <div class="svc-diag__tabs" role="tablist" aria-label="Choose your current situation">
+          {diagnosticOptions.map((opt, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class="svc-diag__tab"
+              id={`diag-tab-${opt.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`diag-panel-${opt.id}`}
+              data-diag-tab={opt.id}
+            >
+              <span class="svc-diag__tab-k">{opt.step}</span>
+              <span class="svc-diag__tab-t">{opt.tab}</span>
+            </button>
+          ))}
+        </div>
+
+        {diagnosticOptions.map((opt, idx) => (
+          <div
+            class="svc-diag__panel"
+            role="tabpanel"
+            id={`diag-panel-${opt.id}`}
+            aria-labelledby={`diag-tab-${opt.id}`}
+            data-diag-panel={opt.id}
+            hidden={idx !== 0}
+          >
+            <div>
+              <p class="svc-diag__eyebrow">{opt.eyebrow}</p>
+              <h3 class="svc-diag__title">{opt.title}</h3>
+              <p class="svc-diag__desc">{opt.desc}</p>
+              <div class="svc-diag__actions">
+                <a class="btn btn--primary" href={opt.primaryHref}>{opt.primaryLabel}</a>
+                <a class="link-arrow" href={opt.secondaryHref}>
+                  {opt.secondaryLabel}
+                  <Icon name="arrow" size={14} />
+                </a>
+              </div>
+            </div>
+            <dl class="svc-diag__meta">
+              <div>
+                <dt>What to send us first</dt>
+                <dd>{opt.prep}</dd>
+              </div>
+              <div>
+                <dt>What you walk away with</dt>
+                <dd>{opt.deliverable}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      <ol class="svc-index">
+        {modularServices.map((s) => (
+          <li class="svc-index__row">
+            <a class="svc-index__link" href={s.href}>
+              <span class="svc-index__num">{s.num}</span>
+              <div>
+                <h3 class="svc-index__title">{s.title}</h3>
+                <span class="svc-index__trigger">{s.trigger}</span>
+              </div>
+              <p class="svc-index__scope">{s.scope}</p>
+              <span class="svc-index__cta">{s.cta} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 5 · Tangible Deliverables Preview (QIMA benchmark) -->
+  <Section>
+    <div class="container">
+      <SectionHead
+        eyebrow="What you walk away with"
+        title="Inspect the exact tools and reports before you book."
+        lead="Every visit is structured around documented evidence—not casual impressions. Preview the sample report format, scorecard and checklist we use."
+      />
+      <div class="svc-deliverables">
+        {deliverables.map((d) => (
+          <a class="svc-deliv" href={d.href}>
+            <div class="svc-deliv__head">
+              <span class="svc-deliv__tag">{d.tag}</span>
+              <span class="svc-path__arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3 class="svc-deliv__title">{d.title}</h3>
+            <p class="svc-deliv__desc">{d.desc}</p>
+            <ul class="svc-deliv__spec">
+              {d.points.map((pt) => (
+                <li>
+                  <Icon name="check" size={14} />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <span class="svc-deliv__cta">{d.cta} <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6 · Clear Scope, Boundaries & Transparent Fee Structure -->
+  <Section alternate>
+    <div class="container">
+      <SectionHead
+        eyebrow="Scope & fee transparency"
+        title="What we handle—and how fees are structured."
+      />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included in our ground work</p>
+          <h3 class="svc-panel__title">What you can rely on</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Clear boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
-  </Section>
 
-  <!-- Task-based entry points.
-       The dual funnel above splits by WHO you are (creator / brand). These four
-       split by WHAT you already have — a shortlist, no shortlist, a route to
-       plan, or a language gap. Two cuts over the same service set, because a
-       returning buyer with a supplier list does not recognise themselves in
-       "creator tour" and bounces.
-       They lived only in the header menu until now, which made them orphans:
-       zero inbound links from any page on the site. -->
-  <Section>
-    <div class="container">
-      <SectionHead
-        eyebrow="By what you already have"
-        title="Four ways a visit usually starts."
-        lead="You do not need to know which service name applies. Pick the situation that matches and the page will tell you what we do, what we need from you, and what we will not promise."
-      />
-      <RelatedNav
-        items={[
-          { k: 'You have a shortlist', t: 'Visit existing suppliers', href: '/services/existing-supplier-visits/' },
-          { k: 'You have nothing yet', t: 'Factory matching', href: '/services/factory-matching/' },
-          { k: 'You have dates', t: 'Visit planning', href: '/services/factory-visit-planning/' },
-          { k: 'You have a language gap', t: 'Interpreter', href: '/services/factory-visit-interpreter/' },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <!-- Planned next — no dead links.
-       The four live-service cards that used to sit here were removed: they
-       repeated the six cards on the homepage card for card. The dual funnel
-       above and this planned list are what is actually unique to /services/. -->
-  <Section alternate>
-    <div class="container">
-      <SectionHead
-        eyebrow="Planned next"
-        title="What we are building, and what we are not pretending to offer."
-        lead="These are things clients have asked for. We list them because pretending they do not exist is worse than admitting they are not ready. Each one links to contact rather than to an empty page."
-      />
-      <div class="grid--3">
-        <ServiceCard
-          soon
-          icon="doc"
-          title="Factory pre-screening (remote)"
-          desc="Licence, scope and address checks run before you commit to a trip. Partially available today — we will tell you how far it goes."
-          href="/contact/"
-          cta="Ask about remote screening"
-        />
-        <ServiceCard
-          soon
-          icon="pin"
-          title="Remote verification visits"
-          desc="A walk-through on your behalf with photos, video and a written report, for suppliers you cannot visit yet."
-          href="/contact/"
-          cta="Ask about remote verification"
-        />
-        <ServiceCard
-          soon
-          icon="clock"
-          title="Sample & production follow-up"
-          desc="Chasing samples, confirming tolerances and holding suppliers to agreed lead times after the trip ends."
-          href="/contact/"
-          cta="Ask about follow-up"
-        />
-        <ServiceCard
-          soon
-          icon="mail"
-          title="Visa invitation support"
-          desc="Formalising the invitation-letter process so it stops being a case-by-case scramble."
-          href="/contact/"
-          cta="Ask about visa support"
-        />
+      <div class="svc-fees" aria-label="Fee structure summary">
+        <div class="svc-fees__intro">
+          <p class="svc-fees__eyebrow">Fee transparency</p>
+          <h3 class="svc-fees__title">Two separate lines. Zero factory kickbacks.</h3>
+          <p class="svc-fees__lead">
+            Our fee comes solely from you, so our only incentive on the factory floor is telling you
+            whether a supplier actually holds up.
+          </p>
+          <a class="btn btn--secondary" href="/pricing/">See how visits are quoted</a>
+        </div>
+        <ol class="svc-fees__rows">
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">01</span>
+            <div>
+              <span class="svc-fees__k">Visit &amp; hosting fee</span>
+              <span class="svc-fees__v">Quoted in writing based on cities, days and support scope before you commit.</span>
+            </div>
+          </li>
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">02</span>
+            <div>
+              <span class="svc-fees__k">Optional sourcing support</span>
+              <span class="svc-fees__v">Only if you request post-visit order follow-up—agreed separately, never hidden.</span>
+            </div>
+          </li>
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">03</span>
+            <div>
+              <span class="svc-fees__k">Zero undisclosed commissions</span>
+              <span class="svc-fees__v">We never take supplier kickbacks, so we can advise you to walk away on site.</span>
+            </div>
+          </li>
+        </ol>
       </div>
-    </div>
-  </Section>
 
-  <!-- Not sure -->
-  <Section>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Still deciding"
-        title="Not sure which service you need?"
-        lead="Describe what you are trying to achieve and we will say which of these applies — or that none of them do."
-      />
-      <VetLink
-        desc="Whatever you book, every factory goes through the same five documented checks. Read them before you commit to anything."
-      />
-    </div>
-  </Section>
-
-  <!-- Related -->
-  <Section alternate>
-    <div class="container">
-      <SectionHead eyebrow="Where to next" title="Pick a service, or start with the method." />
-      <RelatedNav
-        items={[
-          { k: 'Method', t: 'How we vet factories', href: '/about/how-we-vet-factories/' },
-          { k: 'Service', t: 'Creator factory tour', href: '/services/creator-factory-tour/' },
-          { k: 'Service', t: 'Brand sourcing visit', href: '/services/brand-sourcing-visit/' },
-          { k: 'Destinations', t: 'Where we host visits', href: '/destinations/' },
-        ]}
-      />
+      <nav class="svc-explore" aria-label="Related resources">
+        <span class="svc-explore__label">Keep exploring</span>
+        <ul class="svc-explore__links">
+          <li><a href="/how-it-works/">How a visit works <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/destinations/">Industrial clusters we cover <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/china-trade-fairs/">China trade fairs directory <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/tools/china-manufacturing-hub-finder/">Manufacturing hub finder <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
     </div>
   </Section>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-svc-diag]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-diag-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-diag-panel]')];
+    const activate = (id: string, focusTab = false) => {
+      tabs.forEach((t) => {
+        const selected = t.dataset.diagTab === id;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        if (selected && focusTab) t.focus();
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.diagPanel !== id; });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = idx === 0 ? 0 : -1;
+      tab.addEventListener('click', () => activate(tab.dataset.diagTab!));
+      tab.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          activate(tabs[next].dataset.diagTab!, true);
+        }
+      });
+    });
+  }
+</script>

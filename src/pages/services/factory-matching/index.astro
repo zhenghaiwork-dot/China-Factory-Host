@@ -4,145 +4,102 @@ import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
-import Checklist from '../../../components/Checklist.astro';
-import ProcessSteps from '../../../components/ProcessSteps.astro';
-import Caveat from '../../../components/Caveat.astro';
-import FAQ from '../../../components/FAQ.astro';
 import Icon from '../../../components/Icon.astro';
+import FAQ from '../../../components/FAQ.astro';
 import RelatedNav from '../../../components/RelatedNav.astro';
-import { waLink } from '../../../data/site.ts';
+import '../../../styles/services.css';
+import { waLink, VET_STEPS } from '../../../data/site.ts';
 
-const title = "Find Manufacturers in China for Your Product";
-const description = "Find manufacturers in China that fit your product, order size and target market. Get supplier screening and a shortlist to plan factory visits.";
+const title = 'Find Manufacturers in China for Your Product | Factory Matching';
+const description =
+  'Find verified manufacturers in China that fit your product, order size and target market. We screen out trading companies and build a comparable factory shortlist.';
 
-const wa = waLink('Hi, I need help finding factories for my product in China.');
+const wa = waLink('Hi, I need help finding manufacturers in China for my product.');
 
 const steps = [
   {
-    "n": "01",
-    "title": "Start with your product brief",
-    "body": "Share a product link, photos or drawings, materials, order quantity and destination market. We identify missing details before contacting suppliers.",
-    "evidence": [
-      "Product and manufacturing process",
-      "Initial order size and customization",
-      "Target market and required documents"
-    ]
+    n: '01',
+    title: 'Define your product brief & target cluster',
+    body: 'Send a product link, photos or drawings, materials, initial order quantity and destination market. We identify missing technical details and map the right Chinese industrial clusters before approaching suppliers.',
+    tags: ['Process & material fit', 'Cluster mapping', 'Initial MOQ check'],
   },
   {
-    "n": "02",
-    "title": "Identify relevant suppliers and regions",
-    "body": "Narrow the search by product and production process. Compare potential manufacturing locations before deciding where to travel.",
-    "evidence": [
-      "Candidate suppliers and locations",
-      "Reasons each region may fit your product"
-    ]
+    n: '02',
+    title: 'Source real factories—not trading layers',
+    body: 'We identify manufacturers inside the relevant production hubs, review business licences and registered scope, and separate direct factories from intermediaries before putting names on your shortlist.',
+    tags: ['Licence & scope review', 'Subcontracting flagged', 'Direct production sites'],
   },
   {
-    "n": "03",
-    "title": "Screen candidates against your requirements",
-    "body": "Review company identity, product scope and the evidence suppliers provide. Separate supplier claims from completed checks, and flag what needs a sample, site visit or specialist review.",
-    "evidence": [
-      "Company and production-site information",
-      "Supplier-stated MOQ and capacity",
-      "Missing evidence and follow-up questions"
-    ]
+    n: '03',
+    title: 'Compare MOQ, tooling & commercial terms',
+    body: 'Each candidate is evaluated on the same criteria: stated MOQ, customization or tooling capability, compliance document relevance, and quote scope—so you compare apples to apples instead of headline unit prices.',
+    tags: ['Tooling & customization', 'Compliance scope', 'Comparable quotes'],
   },
   {
-    "n": "04",
-    "title": "Prepare a shortlist and next steps",
-    "body": "Compare suitable candidates, explain outstanding questions and agree which suppliers are worth contacting or visiting. Appointments depend on supplier confirmation.",
-    "evidence": [
-      "Reasons to include each candidate",
-      "Open questions and suggested next steps"
-    ]
-  }
+    n: '04',
+    title: 'Deliver a visit-ready shortlist',
+    body: 'You receive a structured shortlist explaining why each factory made the cut, what evidence is still open, and which plants are worth sampling or visiting in person.',
+    tags: ['Selection rationale', 'Open questions logged', 'Ready for visits or sampling'],
+  },
 ];
 
-const needFromYou = [
+const criteria = [
   {
-    "k": "Product reference",
-    "v": "A product link, photos, sample or drawing, with material and dimensions where known."
+    k: 'Check 01 · Production fit',
+    title: 'In-house process vs. subcontracted steps',
+    body: 'We verify whether the supplier actually runs the core manufacturing process for your category and flag which operations are outsourced to partner workshops.',
   },
   {
-    "k": "Order quantity",
-    "v": "Your first order quantity and likely repeat orders. An estimate is useful if demand is not yet confirmed."
+    k: 'Check 02 · Order feasibility',
+    title: 'Stated MOQ, lead time & tooling reality',
+    body: 'Whether you are launching with a small initial run or custom moulds, we record what each factory actually accepts before you commit sample fees or travel days.',
   },
   {
-    "k": "Budget or target price",
-    "v": "Share a range if you have one, and say whether it includes packaging or shipping. It is fine to ask for a feasibility check first."
+    k: 'Check 03 · Evidence & documents',
+    title: 'Claims separated from verified records',
+    body: 'We check whether shared certificates match the legal entity, product model and target market, and flag where lab testing or a specialist audit is still needed.',
   },
-  {
-    "k": "Destination market",
-    "v": "Where you will sell the product and any testing or compliance requirements already identified."
-  },
-  {
-    "k": "Customization",
-    "v": "Existing design, private label or new tooling? Note the changes you need and your preferred launch date."
-  }
 ];
 
-const scoring = [
-  {
-    "k": "Product and process fit",
-    "v": "Does the supplier make this type of product, and which production steps are in-house or subcontracted?"
-  },
-  {
-    "k": "Order size and timing",
-    "v": "Does the supplier’s stated MOQ and availability fit your initial order? Capacity and dates need evidence and confirmation."
-  },
-  {
-    "k": "Documents and open checks",
-    "v": "Do available reports relate to the correct company, product model and target market? Specialist compliance review may still be needed."
-  },
-  {
-    "k": "Commercial fit",
-    "v": "Compare customization, tooling, sample terms and quote scope rather than unit price alone."
-  }
+const included = [
+  'Cluster-led manufacturer search matched to your product process and order volume',
+  `${VET_STEPS.length}-step screening framework separating supplier claims from verified evidence`,
+  'Structured comparison covering MOQ, tooling, customization and open technical questions',
+  'Optional transition directly into hosted on-site factory visits in the shortlisted clusters',
+];
+
+const boundaries = [
+  'We do not steer you toward kickback factories—our fee comes solely from you.',
+  'We cannot promise a fixed MOQ or unit price before manufacturers review your specification.',
+  'A factory shortlist is not a substitute for lab product testing or a formal compliance audit.',
+  'We do not sign purchase contracts or hold supplier deposits on your behalf.',
 ];
 
 const faqs = [
   {
-    "q": "How do I find a manufacturer in China for my product?",
-    "a": [
-      "Start with a product brief, then identify suppliers by product and manufacturing process. Compare their company details, order requirements and evidence before requesting samples or arranging visits. This service helps prepare that shortlist."
-    ]
+    q: 'How do I find a reliable manufacturer in China for my product?',
+    a: ['Start with a clear product brief—materials, process, first-order quantity and destination market—then source inside the industrial cluster that actually makes your category. Screen company registration and production scope before paying for samples or booking flights.'],
   },
   {
-    "q": "Can you check suppliers I found on Alibaba or at a trade fair?",
-    "a": [
-      "Send their company names, profile links, quotes and contact details with your product brief. We can discuss screening your existing candidates instead of starting a new search. For an established shortlist, see our existing-supplier visit service."
-    ]
+    q: 'How is factory matching different from visiting existing suppliers?',
+    a: ['Factory matching builds a vetted shortlist from scratch when you have a product brief but no verified factories yet. If you already have names from Alibaba, 1688 or a trade fair, use our existing-supplier verification and visit service instead.'],
   },
   {
-    "q": "Can you help with a small order or low MOQ?",
-    "a": [
-      "Share your actual first-order quantity. Stock products and existing tooling may offer different options from a custom design, but no minimum quantity can be promised before suppliers review your specification."
-    ]
+    q: 'Can you help find manufacturers for a small first order or low MOQ?',
+    a: ['Yes—share your actual first-order quantity upfront. Stock items and existing tooling have different minimums than custom moulds, and we will tell you plainly what is feasible before you spend time on mismatched factories.'],
   },
   {
-    "q": "How do you distinguish a factory from a trading company?",
-    "a": [
-      "Review the legal entity, production address, product scope and evidence of relevant processes. A business licence or platform badge alone does not establish who makes the product. Record subcontracting and arrange further checks where the evidence is incomplete."
-    ]
+    q: 'How do you tell a real factory from a trading company?',
+    a: ['We cross-check legal registration, registered business scope, production address and process evidence. Platform badges alone never prove manufacturing ownership; anything unresolved is flagged for on-site verification.'],
   },
   {
-    "q": "What do I receive from supplier matching?",
-    "a": [
-      "The agreed shortlist includes candidate details, reasons for selection, screening status and questions to resolve before sampling or visiting. We confirm the scope and expected number of candidates with your project brief rather than promise a fixed number for every category."
-    ]
+    q: 'Do I have to fly to China after receiving the shortlist?',
+    a: ['Initial manufacturer research and document screening can be completed remotely. Visiting in person helps confirm live equipment and negotiate directly with production management, and we can host that trip when you are ready.'],
   },
   {
-    "q": "Do I have to visit China?",
-    "a": [
-      "Initial supplier research and document review can be handled remotely. A visit can help examine the production site and discuss technical questions, but neither a shortlist nor a visit replaces product testing or a specialist audit when required."
-    ]
+    q: 'How are factory matching fees structured?',
+    a: ['Send your product brief and target volume first. We confirm the scope, fee and timeline in writing before starting, with zero hidden factory commissions.'],
   },
-  {
-    "q": "How much does supplier matching cost, and how long does it take?",
-    "a": [
-      "Send your product brief and any existing candidates so we can confirm scope, fees and a schedule before you proceed. Supplier response times, customization and the checks required affect the work. Sampling, travel and specialist testing should be clarified separately."
-    ]
-  }
 ];
 ---
 
@@ -153,218 +110,174 @@ const faqs = [
   crumbs={[{ href: '/services/', label: 'Services' }]}
   current="Factory matching"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Start with your product and order size.',
-    lead: 'Send a product link, photos or drawings, your first-order quantity and target market. We will review whether we can help and confirm the proposed scope.',
+    title: 'Start with your product brief and order size.',
+    lead: 'Send a product link, photos or drawings, first-order quantity and target market. We will confirm which Chinese clusters fit and propose the screening scope.',
     primary: { label: 'Discuss my supplier shortlist', href: '/contact/' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero hero--centered">
+  <!-- 1 · Service Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="hero__center">
-        <p class="eyebrow">Factory matching</p>
-        <h1>Find Manufacturers in China for Your Product</h1>
-        <p class="lead hero__lead">
-          Need suppliers for a new product, or a second opinion on names you already have? We help identify relevant manufacturers, screen candidates and prepare a shortlist for sampling or factory visits.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/contact/">Discuss my supplier shortlist</a>
-          <a class="btn btn--secondary" href="/destinations/">See the clusters</a>
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Manufacturer sourcing &amp; screening</p>
+          <h1>Find Manufacturers in China for Your Product</h1>
+          <p class="svc-hero__lead">
+            Have a product brief but no vetted factories yet? We identify direct manufacturers in
+            the right Chinese industrial clusters, screen out trading layers, and deliver a
+            comparable shortlist built for sampling or on-site visits.
+          </p>
+          <div class="svc-hero__actions">
+            <a class="btn btn--primary" href="/contact/">Discuss my supplier shortlist</a>
+            <a class="link-arrow" href="/tools/china-manufacturing-hub-finder/">
+              Explore China’s manufacturing hubs
+              <Icon name="arrow" size={14} />
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="hero__media hero__banner">
-        <PhotoSlot name="MATCH · THE SHORTLIST" variant="strip">
-          <OnsitePhoto id="04" sizes="(max-width: 720px) 100vw, 100vw" />
-        </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="MATCH · MANUFACTURERS" variant="media">
+              <OnsitePhoto id="03" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Cluster-led sourcing · Direct factories
+              </span>
+              <span>Zero kickbacks</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Service summary">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Best for</span>
+          <span class="svc-ledger__v">Brands and buyers with a product brief who need vetted direct manufacturers—not random directory listings.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Core deliverable</span>
+          <span class="svc-ledger__v">A screened, cluster-mapped shortlist with MOQ, capability notes and open technical questions.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Commercial independence</span>
+          <span class="svc-ledger__v">Zero factory commissions—every candidate is selected strictly on product and order fit.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · 4-Step Workflow Grid -->
   <Section>
-    <div class="container container--md">
+    <div class="container">
       <SectionHead
-        center
-        eyebrow="The process"
-        title="From spec to shortlist."
-        lead="We use your product brief to identify sourcing regions, screen suppliers and prepare a shortlist for visits."
+        eyebrow="How matching works"
+        title="From product brief to a visit-ready factory shortlist."
+        lead="We match by manufacturing process and regional cluster first, then screen company evidence so every candidate on your list can actually be compared."
       />
-      <ProcessSteps items={steps} />
-      <p class="u-mt-6">
-        Use the <a href="/tools/china-manufacturing-hub-finder/">manufacturing hub finder</a> to explore possible regions, then review our <a href="/about/how-we-vet-factories/">supplier screening method</a>. Suppliers you meet at <a href="/china-trade-fairs/">trade fairs in China</a> can also be starting points for a shortlist.
-      </p>
+      <ol class="svc-steps">
+        {steps.map((s) => (
+          <li class="svc-step">
+            <div class="svc-step__head">
+              <span class="svc-step__num">{s.n}</span>
+              <h3 class="svc-step__title">{s.title}</h3>
+            </div>
+            <p class="svc-step__body">{s.body}</p>
+            <ul class="svc-step__tags">
+              {s.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
     </div>
   </Section>
 
+  <!-- 4 · How Candidates Are Evaluated -->
   <Section alternate>
-    <div class="container container--md">
-      <SectionHead center eyebrow="What we need" title="What to send us to get started." />
-      <ul class="spec-list clean spec-list--split">
-        {needFromYou.map((n) => (
-          <li>
-            <span class="spec-list__k">{n.k}</span><span class="spec-list__v">{n.v}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead center eyebrow="How we score" title="How we compare potential suppliers." />
-      <ul class="soft-grid clean">
-        {scoring.map((s) => (
-          <li>
-            <p class="soft-grid__k">{s.k}</p>
-            <p class="soft-grid__v">{s.v}</p>
+    <div class="container">
+      <SectionHead
+        eyebrow="Screening criteria"
+        title="What we check before a factory reaches your shortlist."
+        lead="Unit price is meaningless until you know who owns the machines, what is subcontracted, and whether the MOQ fits your launch volume."
+      />
+      <ul class="svc-cards-3">
+        {criteria.map((item) => (
+          <li class="svc-outcome">
+            <p class="svc-outcome__k">{item.k}</p>
+            <h3 class="svc-outcome__title">{item.title}</h3>
+            <p class="svc-outcome__body">{item.body}</p>
           </li>
         ))}
       </ul>
       <p class="u-mt-6">
-        <a class="link-arrow" href="/tools/factory-visit-scorecard/">
-          See the full six-dimension scorecard
+        <a class="link-arrow" href="/about/how-we-vet-factories/">
+          Read our full {VET_STEPS.length}-step factory vetting method
           <Icon name="arrow" size={14} />
         </a>
       </p>
     </div>
   </Section>
 
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead center eyebrow="Deliverable" title="A shortlist you can compare." lead="Agree the scope before work starts. Each candidate should show what is known and what still needs checking." />
-      <Checklist items={[
-        'Company name, location and available contact details',
-        'Relevant products and production processes, with the source of the information',
-        'Supplier-stated MOQ, sample and customization terms where available',
-        'Completed screening checks, missing documents and unresolved questions',
-        'Suggested next steps: clarification, sample request or a factory visit',
-      ]} />
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead center eyebrow="The three stages" title="Matching, a visit and a full trip are different things." />
-      <ul class="soft-grid soft-grid--three clean">
-        <li>
-          <p class="soft-grid__k">Matching</p>
-          <p class="soft-grid__v">Finds and compares candidates against your product requirements.</p>
-        </li>
-        <li>
-          <p class="soft-grid__k">A visit</p>
-          <p class="soft-grid__v">Examines the site and follows up on production questions, as in an <a href="/services/existing-supplier-visits/">existing-supplier visit</a>.</p>
-        </li>
-        <li>
-          <p class="soft-grid__k">A full trip</p>
-          <p class="soft-grid__v">Coordinates supplier appointments and travel around your shortlist. Discuss the scope of <a href="/china-sourcing-trips/">a sourcing trip</a> before booking.</p>
-        </li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead center eyebrow="How long" title="How long matching takes." />
-      <ul class="spec-list clean spec-list--split">
-        <li><span class="spec-list__k">It depends on the category</span><span class="spec-list__v">A well-documented category moves faster than an unusual one.</span></li>
-        <li><span class="spec-list__k">It depends on the checks</span><span class="spec-list__v">Public records, supplier responses, samples and on-site checks have different timelines.</span></li>
-        <li><span class="spec-list__k">We will give you a window</span><span class="spec-list__v">We confirm the proposed schedule after reviewing your brief and the checks needed.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <Caveat
-        title="What matching does not do"
-        body="A shortlist supports your next decision. It is not a guarantee of supplier performance or product compliance."
-        items={[
-          'Completed checks and supplier-provided information are identified separately.',
-          'Order acceptance, pricing, MOQ and production dates require supplier confirmation.',
-          'Product testing, formal audits and shipment inspection are separate tasks; confirm what your project requires.',
-        ]}
-      />
-    </div>
-  </Section>
-
+  <!-- 5 · Scope & Boundaries -->
   <Section>
     <div class="container">
-      <SectionHead center title="Questions about finding factories." />
-      <FAQ items={faqs} />
+      <SectionHead
+        eyebrow="Scope & limits"
+        title="What is included—and where our role stops."
+      />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included</p>
+          <h3 class="svc-panel__title">Independent manufacturer matching</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </Section>
 
-  <Section alternate>
+  <!-- 6 · High-Intent FAQ + Related -->
+  <Section alternate tight>
     <div class="container">
-      <SectionHead center eyebrow="Where next" title="Related pages." />
-      <RelatedNav
-        items={[
-          { k: 'Tool', t: 'Manufacturing hub finder', href: '/tools/china-manufacturing-hub-finder/' },
-          { k: 'Page', t: 'All destinations', href: '/destinations/' },
-          { k: 'Service', t: 'Visit existing suppliers', href: '/services/existing-supplier-visits/' },
-          { k: 'Plan', t: 'Plan my trip', href: '/plan-my-trip/' },
-        ]}
-      />
+      <SectionHead eyebrow="Questions" title="Common questions about finding manufacturers in China." />
+      <div class="svc-faq">
+        <FAQ items={faqs} />
+      </div>
+      <div class="svc-related-wrap">
+        <RelatedNav
+          items={[
+            { k: 'Already have names?', t: 'Visit existing suppliers', href: '/services/existing-supplier-visits/' },
+            { k: 'Full trip', t: 'Brand sourcing visits', href: '/services/brand-sourcing-visit/' },
+            { k: 'Free tool', t: 'Manufacturing hub finder', href: '/tools/china-manufacturing-hub-finder/' },
+            { k: 'Guide', t: 'Sourcing agent vs. factory visit', href: '/guides/china-sourcing-agent-vs-factory-visit/' },
+          ]}
+        />
+      </div>
     </div>
   </Section>
 </BaseLayout>
-
-<style>
-  /* wps.com layout grammar (docs/visual-grammar-wps.md), page-scoped. */
-
-  .hero__center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-5);
-    text-align: center;
-  }
-  .hero__center :global(.eyebrow) { justify-content: center; }
-  .hero__center :global(h1) { max-width: 15em; }
-  .hero__center :global(.hero__lead) {
-    font-size: var(--fs-h4);
-    line-height: 1.5;
-    max-width: 34em;
-  }
-  .hero__banner {
-    max-width: none;
-    margin-top: var(--space-12);
-  }
-
-  :global(.section:not(.section--tight)) {
-    padding-block: calc(var(--section-py) * 1.3);
-  }
-
-  /* Borderless soft blocks: sunken on white bands, white on grey bands. */
-  .soft-grid {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: var(--space-4);
-  }
-  .soft-grid li {
-    background: var(--surface-sunken);
-    border-radius: var(--radius-lg);
-    padding: var(--space-5) var(--space-6);
-  }
-  .soft-grid__k {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--fs-body);
-    font-weight: var(--fw-semibold);
-    color: var(--text-primary);
-  }
-  .soft-grid__v {
-    margin: var(--space-2) 0 0;
-    font-size: var(--fs-body-sm);
-    color: var(--text-secondary);
-  }
-  @media (min-width: 768px) {
-    .soft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
-    .soft-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  :global(.section--alternate) .soft-grid li {
-    background: var(--color-surface);
-  }
-</style>

@@ -2,6 +2,7 @@
 /* CostComparisonTable — §5.7. DIY vs hosted, with the hidden-cost rows called
    out. Undecided figures render as "—" and carry no visible placeholder tag
    (critique round-2 N1); the footnote states the reason in visitor language. */
+import Icon from './Icon.astro';
 export interface CostRow { item: string; diy: string; us: string; total?: boolean; hidden?: boolean; }
 interface Props { rows: CostRow[]; caption: string; footnote?: string; }
 const { rows, caption, footnote } = Astro.props;
@@ -29,7 +30,18 @@ const totals = rows.filter((r) => r.total);
                 {r.hidden && <span class="cost-hidden">[ HIDDEN ]</span>}
               </th>
               <td class="diy">{r.diy}</td>
-              <td class="us">{r.us}</td>
+              <td class="us">
+                {!r.total && num(r.us) ? (
+                  <div class="cost-us-cell">
+                    <span>{r.us}</span>
+                    <span class="cost-us-badge" aria-hidden="true">
+                      <Icon name="check" size={14} />
+                    </span>
+                  </div>
+                ) : (
+                  r.us
+                )}
+              </td>
             </tr>
           ))
         }
@@ -67,7 +79,18 @@ const totals = rows.filter((r) => r.total);
                 {r.item}
                 {r.hidden && <span class="cost-hidden">[ HIDDEN ]</span>}
               </span>
-              <span class="cost-card__v">{num(r.us) ? <span class="num">{r.us}</span> : '—'}</span>
+              <span class="cost-card__v">
+                {num(r.us) ? (
+                  <>
+                    <span class="cost-us-badge" aria-hidden="true">
+                      <Icon name="check" size={13} />
+                    </span>
+                    <span class="num">{r.us}</span>
+                  </>
+                ) : (
+                  '—'
+                )}
+              </span>
             </li>
           ))
         }

@@ -4,18 +4,103 @@ import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
-import ServiceCard from '../../../components/ServiceCard.astro';
-import ProcessSteps from '../../../components/ProcessSteps.astro';
-import CoverageRegions from '../../../components/CoverageRegions.astro';
-import Caveat from '../../../components/Caveat.astro';
-import VetLink from '../../../components/VetLink.astro';
+import Icon from '../../../components/Icon.astro';
+import FAQ from '../../../components/FAQ.astro';
+import RelatedNav from '../../../components/RelatedNav.astro';
+import '../../../styles/services.css';
 import { waLink } from '../../../data/site.ts';
 
-const title = "On-site Support for China Factory Visits";
+const title = 'On-Site Support for China Factory Visits | Modular Ground Services';
 const description =
-  'Pick the pieces, not a package. Filming coordination is available now; technical interpreting, industrial-zone transport and itinerary control are being prepared. Tier 1 and Tier 2 clusters.';
+  'Add only the on-site ground support your China factory trip needs: filming coordination, technical Mandarin–English interpreting, cluster route planning and local transport.';
 
-const wa = waLink('Hi, I would like to add on-site support to my factory visit.');
+const wa = waLink('Hi, I would like to add on-site ground support to my China factory visit.');
+
+const modules = [
+  {
+    num: '01',
+    title: 'Filming coordination & camera permits',
+    trigger: 'You are shooting inside working Chinese factories',
+    scope: 'Written permission requests sent to factory owners, approved shooting zones, equipment declarations and backup plants.',
+    cta: 'See filming coordination',
+    href: '/services/on-site-support/filming-coordination/',
+  },
+  {
+    num: '02',
+    title: 'Technical & Canton Fair interpreting',
+    trigger: 'You need exact tolerances, MOQs and terms carried both ways',
+    scope: 'Category-matched Mandarin–English interpreters for factory floors and fair booths, plus same-day written notes.',
+    cta: 'See interpreting support',
+    href: '/services/factory-visit-interpreter/',
+  },
+  {
+    num: '03',
+    title: 'Route planning & industrial-zone transport',
+    trigger: 'You have travel dates and need realistic cluster sequencing',
+    scope: 'Cluster-grouped itineraries, confirmed decision-maker slots, local drivers who know industrial parks, and same-day rebuilds.',
+    cta: 'See route planning',
+    href: '/services/factory-visit-planning/',
+  },
+  {
+    num: '04',
+    title: 'Pre-trip supplier verification',
+    trigger: 'You already have Alibaba or fair contacts to check before flying',
+    scope: 'Licence, registered-scope and address screening before you commit flights, followed by hosted comparison walks.',
+    cta: 'See supplier verification',
+    href: '/services/existing-supplier-visits/',
+  },
+];
+
+const scenarios = [
+  {
+    k: 'Gap 01 · Arrival friction',
+    title: 'Wrong hotel district & lost transit hours',
+    body: 'Factories sit in outer industrial parks, not downtown tourist areas. Staying in the wrong district or relying on map apps that miss industrial-park gates quietly burns half a day.',
+  },
+  {
+    k: 'Gap 02 · Gate & access surprises',
+    title: 'Arriving without owner-level clearance',
+    body: 'A sales rep saying "come anytime" rarely equals production-floor or camera access. Confirming the right contact in writing before arrival prevents wasted transfers.',
+  },
+  {
+    k: 'Gap 03 · Schedule slippage',
+    title: 'One rescheduled meeting derailing the day',
+    body: 'When a factory pushes a slot back by three hours, local ground coordination lets you swap to a backup plant or reorder the afternoon instead of losing the day.',
+  },
+];
+
+const included = [
+  'Modular ground support—add only the specific pieces your team does not already have covered',
+  'Direct ground team based in Zhejiang and operating across major Pearl River Delta and Yangtze River Delta clusters',
+  'Practical pre-arrival guidance on hotel districts near industrial zones, eSIMs and local payment apps',
+  'Transparent written scope and fee confirmation before you commit travel dates',
+];
+
+const boundaries = [
+  'Standalone availability for interpreting or logistics is confirmed by city, dates and fair-season demand.',
+  'We do not resell flights, hotels or sightseeing packages; we advise on practical industrial-zone locations.',
+  'Visa invitation letters are discussed case by case depending on your visit scope and supplier confirmation.',
+  'We never take supplier commissions or steer your itinerary toward kickback factories.',
+];
+
+const faqs = [
+  {
+    q: 'Can I book just one on-site module instead of a full hosted visit?',
+    a: ['Yes. Many buyers and production crews already have flights and suppliers lined up and only need filming coordination, technical interpreting, or cluster routing. Tell us your city and dates and we will confirm what we can cover standalone.'],
+  },
+  {
+    q: 'Which regions of China do you cover for on-site support?',
+    a: ['Our ground team is based in Zhejiang (Yiwu, Ningbo, Hangzhou, Shaoxing) and works nationwide across key clusters including Shenzhen, Guangzhou, Dongguan and Foshan.'],
+  },
+  {
+    q: 'Can you help with practical China travel setup like Alipay, eSIMs and hotels?',
+    a: ['Yes—we share practical setup checklists and recommend hotel areas close to the industrial zones you are visiting, while keeping all flight and hotel bookings directly under your control.'],
+  },
+  {
+    q: 'How far ahead should I request on-site support?',
+    a: ['For interpreting or route planning during Canton Fair months (April and October), reach out as early as possible. For factory filming coordination, plan 3–4 weeks ahead so written owner permissions can be secured.'],
+  },
+];
 ---
 
 <BaseLayout
@@ -26,229 +111,176 @@ const wa = waLink('Hi, I would like to add on-site support to my factory visit.'
   crumbs={[{ href: '/services/', label: 'Services' }]}
   current="On-site support"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Add on-site support to your trip.',
-    lead: 'Tell us where you are going and what you need covered. We will tell you what we can take off your hands.',
+    title: 'Tell us which ground pieces you need covered.',
+    lead: 'Share your cities, dates and whether you need filming permits, interpreting or route logistics. We will confirm availability plainly.',
     primary: { label: 'Ask what we can cover', href: '/contact/' },
     form: { destination: 'On-site support' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero">
+  <!-- 1 · Service Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">On-site support</p>
-          <h1>On-site Support for China Factory Visits</h1>
-          <p class="lead hero__lead">
-            Most of what goes wrong on a China trip happens in the first six hours and has nothing
-            to do with factories: the wrong hotel district, no working payment method, a driver who
-            has never heard of the industrial zone.
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Modular ground support</p>
+          <h1>On-Site Support for China Factory Visits</h1>
+          <p class="svc-hero__lead">
+            Already have dates or suppliers lined up? Pick only the on-the-ground support you
+            need—written filming permits, technical interpreting, or cluster-by-cluster routing
+            and industrial-zone transport.
           </p>
-          <p class="u-sm u-secondary">
-            For creators and brand buyers who already have dates — add only the pieces you need.
-          </p>
-          <div class="btn-row">
+          <div class="svc-hero__actions">
             <a class="btn btn--primary" href="/contact/">Ask what we can cover</a>
-            <a class="btn btn--secondary" href="/services/on-site-support/filming-coordination/"
-              >Jump to filming coordination</a
-            >
+            <a class="link-arrow" href="/services/on-site-support/filming-coordination/">
+              Jump to filming coordination
+              <Icon name="arrow" size={14} />
+            </a>
           </div>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="SUPPORT · FACTORY FLOOR" variant="media">
-            <OnsitePhoto id="05" />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="SUPPORT · ON THE GROUND" variant="media">
+              <OnsitePhoto id="05" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Zhejiang · Guangdong · Nationwide
+              </span>
+              <span>Modular support</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Available now -->
-  <Section>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Available now"
-        title="One module you can book today."
-        lead="This is the only piece of on-site support we are running properly right now. The rest are listed below as planned, because listing them as available would be a promise we cannot keep."
-      />
-      <ServiceCard
-        icon="film"
-        title="Filming coordination"
-        desc="Permission requests, restricted-zone agreements, equipment declaration and filming windows built into the itinerary."
-        list={[
-          'Available now (P1)',
-          'Written permission before you fly',
-          'Substitute location held for refusals',
-        ]}
-        cta="See filming coordination"
-        href="/services/on-site-support/filming-coordination/"
-      />
-      <p class="u-mt-6">
-        The permission mechanics are spelled out in the <a href="/guides/can-you-film-inside-a-chinese-factory/">filming guide</a>.
-      </p>
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Service summary">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Best for</span>
+          <span class="svc-ledger__v">Buyers and production crews who already have dates and want targeted local support—not a bundled package.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Coverage</span>
+          <span class="svc-ledger__v">Based in Zhejiang with direct coverage across Yangtze River Delta and Pearl River Delta clusters.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">How it is quoted</span>
+          <span class="svc-ledger__v">Scoped and quoted in writing by city, days and modules—zero factory commissions.</span>
+        </li>
+      </ul>
     </div>
-  </Section>
+  </section>
 
-  <!-- Planned modules — listed, not sold -->
-  <Section tight>
+  <!-- 3 · 01–04 Modular Directory -->
+  <Section>
     <div class="container">
       <SectionHead
-        eyebrow="Planned"
-        title="Being prepared. Not bookable yet."
-        lead="These are the other pieces clients ask for. We are honest about the state of each one rather than dressing it up as live — ask us and we will tell you where it stands."
+        eyebrow="Modular components"
+        title="Pick the exact on-site pieces your trip needs."
+        lead="Every module below is built into our full hosted visits and can be scoped individually subject to city and date availability."
       />
-      <div class="grid--2">
-        <ServiceCard
-          soon
-          icon="translate"
-          title="Interpreting & technical translation"
-          desc="Not conversation Mandarin. Someone who can carry tolerances, tooling terms and payment conditions both ways without softening them."
-          cta="Ask when interpreting is available"
-          href="/contact/"
-        />
-        <ServiceCard
-          soon
-          icon="car"
-          title="Transport & arrival logistics"
-          desc="Airport or station pick-up, movement between industrial zones, and a hotel placed near the factories you are actually visiting."
-          cta="Ask when transport is available"
-          href="/contact/"
-        />
-        <ServiceCard
-          soon
-          icon="route"
-          title="Itinerary control"
-          desc="Sequencing, buffer for the things that always slip, and rebuilding the day when something does."
-          cta="Ask when itinerary control is available"
-          href="/contact/"
-        />
-        <ServiceCard
-          soon
-          icon="pin"
-          title="Visa invitation letters"
-          desc="Currently handled case by case while we formalise the process. We will tell you honestly whether your case is straightforward."
-          href="/contact/"
-          cta="Ask about visa support"
-        />
-        <ServiceCard
-          soon
-          icon="clock"
-          title="After-hours troubleshooting"
-          desc="A reachable number for the evening problems: lost equipment, pharmacy runs, a restaurant that only takes a payment app you do not have."
-          href="/contact/"
-          cta="Ask what we cover"
+      <ol class="svc-index">
+        {modules.map((m) => (
+          <li class="svc-index__row">
+            <a class="svc-index__link" href={m.href}>
+              <span class="svc-index__num">{m.num}</span>
+              <div>
+                <h3 class="svc-index__title">{m.title}</h3>
+                <span class="svc-index__trigger">{m.trigger}</span>
+              </div>
+              <p class="svc-index__scope">{m.scope}</p>
+              <span class="svc-index__cta">{m.cta} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 4 · Where Unhosted Trips Usually Lose Time -->
+  <Section alternate>
+    <div class="container">
+      <SectionHead
+        eyebrow="Why ground support matters"
+        title="Where China factory trips quietly lose days."
+        lead="Most trip friction has nothing to do with the product—it happens in transit, at factory gates, or when schedules shift."
+      />
+      <ul class="svc-cards-3">
+        {scenarios.map((item) => (
+          <li class="svc-outcome">
+            <p class="svc-outcome__k">{item.k}</p>
+            <h3 class="svc-outcome__title">{item.title}</h3>
+            <p class="svc-outcome__body">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="u-mt-6">
+        <a class="link-arrow" href="/guides/travel-essentials/">
+          Read: China sourcing travel essentials (apps, payments, SIMs)
+          <Icon name="arrow" size={14} />
+        </a>
+      </p>
+    </div>
+  </Section>
+
+  <!-- 5 · Scope & Boundaries -->
+  <Section>
+    <div class="container">
+      <SectionHead
+        eyebrow="Scope & limits"
+        title="What we cover on the ground—and what stays separate."
+      />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included</p>
+          <h3 class="svc-panel__title">Practical local execution</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6 · FAQ + Related -->
+  <Section alternate tight>
+    <div class="container">
+      <SectionHead eyebrow="Questions" title="Common questions about on-site support." />
+      <div class="svc-faq">
+        <FAQ items={faqs} />
+      </div>
+      <div class="svc-related-wrap">
+        <RelatedNav
+          items={[
+            { k: 'All services', t: 'Services overview', href: '/services/' },
+            { k: 'Full buyer trip', t: 'Brand sourcing visit', href: '/services/brand-sourcing-visit/' },
+            { k: 'Full creator trip', t: 'Creator factory tour', href: '/services/creator-factory-tour/' },
+            { k: 'Regions', t: 'Industrial clusters we cover', href: '/destinations/' },
+          ]}
         />
       </div>
-      <p class="u-mt-6">
-        The interpreting role in particular has its own page — see <a href="/services/factory-visit-interpreter/">the interpreter</a>.
-      </p>
-    </div>
-  </Section>
-
-  <!-- One day, hour by hour -->
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="A day on the ground"
-        title="08:30 to 18:00, with the boring parts included."
-        lead="This is what a normal working day looks like. The unglamorous rows are where trips usually fail."
-      />
-      <ProcessSteps
-        items={[
-          {
-            n: '01',
-            code: 'DAY-AM',
-            title: '08:30 — Pick-up',
-            body: 'Driver meets you at the hotel. We use the same drivers repeatedly in a cluster because industrial-park addresses are poorly served by map apps.',
-          },
-          {
-            n: '02',
-            code: 'DAY-AM',
-            title: '10:00 — Factory A',
-            body: 'Walk-through with the production manager. Interpreter handles tolerances and tooling specifics rather than pleasantries.',
-          },
-          {
-            n: '03',
-            code: 'DAY-MID',
-            title: '12:30 — Working lunch',
-            body: 'Near the industrial zone, not across town. Used to review the morning and adjust the afternoon order.',
-          },
-          {
-            n: '04',
-            code: 'DAY-PM',
-            title: '14:00 — Factory B',
-            body: 'Second visit, or the substitute factory if the morning one fell through. Usually the deeper technical conversation.',
-          },
-          {
-            n: '05',
-            code: 'DAY-PM',
-            title: '17:00 — Same-day notes',
-            body: 'Written notes sent while it is fresh, so nothing depends on remembering it three days later.',
-          },
-          {
-            n: '06',
-            code: 'DAY-PM',
-            title: '18:00 — Debrief',
-            body: 'Thirty minutes on what we saw, what we distrust, and what the next day should do differently.',
-          },
-        ]}
-      />
-      <p class="u-mt-6">
-        The floor part follows the <a href="/guides/china-factory-visit-checklist/">on-the-floor checklist</a>.
-      </p>
-    </div>
-  </Section>
-
-  <!-- Coverage -->
-  <Section>
-    <div class="container support-coverage">
-      <SectionHead
-        eyebrow="Coverage"
-        title="Where we can support your visit."
-        lead="Based in Zhejiang, with regional support in the Pearl River Delta and other locations by arrangement. Confirm availability for your dates and service."
-      />
-      <div class="support-coverage__panel"><CoverageRegions /></div>
-      <p class="u-mt-6">
-        Explore the <a href="/destinations/">destination guides</a> for local industries and factory-visit planning.
-      </p>
-    </div>
-  </Section>
-
-  <!-- What we do not do -->
-  <Section alternate>
-    <div class="container container--md">
-      <Caveat
-        title="What on-site support is not"
-        body="We are hosting ground support, not a concierge service and not a substitute for your own judgement."
-        items={[
-          'We do not book your flights or hotels, and we take no margin on them.',
-          'We do not offer leisure sightseeing programmes — if a client wants a free day, we plan the transport and leave the day alone.',
-          'We do not carry cash advances or handle your payments to suppliers.',
-          'We are not a licensed tour operator for packaged tourism, and we do not present ourselves as one.',
-          'We will not sign anything on your behalf, ever.',
-        ]}
-      />
-      <p class="u-mt-6">
-        This support sits under a <a href="/services/brand-sourcing-visit/">brand sourcing visit</a> or a creator trip.
-      </p>
-    </div>
-  </Section>
-
-  <!-- Trust cross-link -->
-  <Section>
-    <div class="container container--md">
-      <VetLink
-        desc="Every factory we take you into has been through the five checks. Here they are, step by step, along with the signals that make us walk away."
-      />
     </div>
   </Section>
 </BaseLayout>
-
-<style>
-  .support-coverage__panel { background: #f5f6f8; border-radius: 16px; padding: 24px; }
-  .support-coverage__panel :global(.coverage-regions) { margin-top: 0; }
-  @media (max-width: 760px) {
-    .support-coverage__panel { padding: 14px; border-radius: 12px; }
-  }
-</style>

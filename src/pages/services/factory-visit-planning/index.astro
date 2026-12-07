@@ -4,53 +4,102 @@ import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
-import Checklist from '../../../components/Checklist.astro';
-import Timeline from '../../../components/Timeline.astro';
-import ProcessSteps from '../../../components/ProcessSteps.astro';
-import Caveat from '../../../components/Caveat.astro';
-import FAQ from '../../../components/FAQ.astro';
 import Icon from '../../../components/Icon.astro';
+import FAQ from '../../../components/FAQ.astro';
 import RelatedNav from '../../../components/RelatedNav.astro';
+import '../../../styles/services.css';
 import { waLink } from '../../../data/site.ts';
 
-const title = "China Factory Visit Planning: Suppliers, Appointments and Routes";
+const title = 'China Factory Visit Planning: Routes, Appointments & Cluster Logistics';
 const description =
-  'Sequencing, transport and appointments built around production schedules and industrial clusters, so you cover ground instead of wasting days backtracking.';
+  'Cluster-by-cluster factory visit routing, confirmed decision-maker appointments, industrial-zone transport and same-day backup plans across China.';
 
-const wa = waLink('Hi, I would like help planning a factory visit itinerary.');
+const wa = waLink('Hi, I would like help planning a China factory visit route and schedule.');
 
-const includes = [
-  'A cluster-by-cluster itinerary, not a list of addresses in the order you found them',
-  'Appointments confirmed with the decision-maker at each stop',
-  'A realistic number of visits per day — density that respects the depth of each one',
-  'Transport between factories and a hotel placed near the industrial zone',
-  'Buffer for the things that always slip, and a same-day rebuild when one does',
-];
-
-const day = [
-  { day: 'DAY', time: '08:30', title: 'Pick-up at the hotel', desc: 'A driver who knows the industrial parks, not a map app guessing at a postcode.' },
-  { day: 'DAY', time: '10:00', title: 'Factory A', desc: 'The walk-through with the production manager. The interpreter carries the technical questions.' },
-  { day: 'DAY', time: '12:30', title: 'Working lunch', desc: 'Near the industrial zone, used to review the morning and adjust the afternoon order.' },
-  { day: 'DAY', time: '14:00', title: 'Factory B', desc: 'The second visit — the comparison, run on the same structure as the first.' },
-  { day: 'DAY', time: '17:00', title: 'Same-day notes', desc: 'Written while fresh, so nothing depends on remembering it three days later.' },
-  { day: 'DAY', time: '18:00', title: 'Debrief', desc: 'Thirty minutes on what we saw, what we distrust and what the next day should change.' },
+const steps = [
+  {
+    n: '01',
+    title: 'Group factories by industrial cluster',
+    body: 'Factories sit in outer industrial zones, not city centres. We map your shortlist by cluster first so you spend travel days on production floors instead of backtracking across provinces.',
+    tags: ['Cluster grouping', 'Realistic transfer times', 'Hotel area advice'],
+  },
+  {
+    n: '02',
+    title: 'Sequence stops for commercial leverage',
+    body: 'Visit order shapes the quotes you get. We sequence factories so each floor walk informs the next, with realistic daily density—typically two focused visits per day in one cluster.',
+    tags: ['2 focused stops/day', 'Shift-time alignment', 'Benchmark ordering'],
+  },
+  {
+    n: '03',
+    title: 'Confirm decision-makers & ground transport',
+    body: 'We confirm appointments directly with production or management staff—not just junior sales reps—and arrange local drivers who know industrial-park access and gate procedures.',
+    tags: ['Decision-makers confirmed', 'Industrial-park drivers', 'Trade fair alignment'],
+  },
+  {
+    n: '04',
+    title: 'Hold backup plants & rebuild on slippage',
+    body: 'Schedules shift in manufacturing. Your route includes buffer windows and substitute stops so a last-minute factory reschedule costs you one location, not an entire travel day.',
+    tags: ['Same-day rebuilds', 'Backup candidates held', 'Holiday shutdown checks'],
+  },
 ];
 
 const slippage = [
-  { k: 'A factory reschedules', v: 'The plan holds a substitute, and the day is rebuilt around it rather than collapsing.' },
-  { k: 'A visit runs long', v: 'The buffer absorbs it. The schedule is a sequence of priorities, not a minute-by-minute prison.' },
-  { k: 'A transfer is slower than planned', v: 'The route is built around shift times and rush hour, so the surprise is small when it comes.' },
+  {
+    k: 'Contingency 01 · Reschedule',
+    title: 'A factory cancels or moves the slot',
+    body: 'We hold a pre-screened backup plant in the same cluster and rebuild the day around it immediately, so your flight and hotel day stays productive.',
+  },
+  {
+    k: 'Contingency 02 · Overrun',
+    title: 'A technical floor walk runs long',
+    body: 'Daily schedules are built as prioritized blocks with built-in transfer buffers—never packed back-to-back so tight that one deep negotiation collapses the afternoon.',
+  },
+  {
+    k: 'Contingency 03 · Calendar',
+    title: 'Dates land near a holiday or fair rush',
+    body: 'We flag Chinese public holidays, factory shutdown windows and Canton Fair phase transitions before you book flights so you never fly twenty hours into closed lines.',
+  },
+];
+
+const included = [
+  'Cluster-sequenced day-by-day itinerary matched to live production schedules',
+  'Confirmed appointments with decision-makers or production managers at each stop',
+  'Industrial-zone ground transport and practical hotel-area recommendations',
+  'Built-in buffer windows and same-day route adjustments when supplier schedules slip',
+];
+
+const boundaries = [
+  'We do not resell flights, hotels or leisure-tour packages—you book travel directly at real cost.',
+  'We will tell you plainly when a multi-province wish list is unrealistic for your travel window.',
+  'Appointments always depend on supplier confirmation and live production availability.',
+  'Route planning covers commercial sourcing logistics, not tourist sightseeing itineraries.',
 ];
 
 const faqs = [
-  { q: 'How many factories can I fit in a day?', a: ['Two focused visits in one cluster is realistic. Three usually means cutting a walk-through short. We plan around the cluster and will tell you when your wish list is too full.'] },
-  { q: 'Can you combine cities?', a: ['Yes, when they are adjacent clusters and the transfer respects shift times. Crossing half a province between appointments is how trips lose two days, so we will say plainly when a multi-city plan is not worth it.'] },
-  { q: 'Do you book hotels and flights?', a: ['We do not resell travel, but we will tell you which hotel area to pick so you are near the factories, not the tourist centre.'] },
-  { q: 'What if a factory cancels on the day?', a: ['The plan holds a substitute, and the day is rebuilt around it. A cancellation costs you a location, not a day.'] },
-  { q: 'How far ahead do I need to plan?', a: ['Enough that appointments can be confirmed with the decision-maker — and if filming is involved, the lead time is longer. Tell us your window and we will say what is realistic.'] },
-  { q: 'Do you plan around production schedules?', a: ['Yes — visits are built around when lines are actually running, not just when the sales team is free. A shutdown week is a wasted week, and we will tell you if your dates land on one.'] },
-  { q: 'What if my dates fall on a holiday?', a: ['We will say so and suggest different dates before you book anything. Flying twenty hours to a shutdown is the mistake the planning exists to prevent.'] },
-  { q: 'Do you plan around trade fairs?', a: ['Yes — the fair and the factory visits are sequenced so neither wastes the other. Build the shortlist at the fair, then verify it on the floor.'] },
+  {
+    q: 'How many factories can I realistically visit in one day?',
+    a: ['Two focused visits inside the same industrial cluster is the sweet spot. Trying to force three or four usually cuts floor walks short and leaves no time for technical questions or traffic delays.'],
+  },
+  {
+    q: 'Can you combine multiple cities like Guangzhou, Shenzhen and Yiwu?',
+    a: ['Yes, when the sequence respects high-speed rail transfers and shift times. Crossing provinces in the wrong order burns days; we will tell you plainly when a multi-city route works and when to narrow it.'],
+  },
+  {
+    q: 'Do you book my hotels and flights?',
+    a: ['We do not resell travel or take hotel commissions. We recommend the exact district to stay in so you are close to the industrial zones rather than stuck in downtown traffic.'],
+  },
+  {
+    q: 'Can you plan factory visits right before or after the Canton Fair?',
+    a: ['Yes—combining Canton Fair phases in Guangzhou with nearby Pearl River Delta or Zhejiang factory visits is one of the most efficient ways to structure a sourcing trip.'],
+  },
+  {
+    q: 'How far ahead should I start planning the route?',
+    a: ['Enough ahead that decision-makers can confirm dates—and if filming is involved, allow extra lead time for written factory permits. Send your target window and we will advise what is realistic.'],
+  },
+  {
+    q: 'What if my travel dates overlap with a Chinese holiday?',
+    a: ['We check your window against the Chinese production calendar before you book flights and suggest better dates if lines will be paused.'],
+  },
 ];
 ---
 
@@ -61,188 +110,174 @@ const faqs = [
   crumbs={[{ href: '/services/', label: 'Services' }]}
   current="Factory visit planning"
   cta={{
-    eyebrow: 'Next step',
-    title: 'Build a route that covers ground.',
-    lead: 'Tell us the category and the cities. We return a day-by-day plan.',
+    title: 'Build a factory visit route that covers real ground.',
+    lead: 'Send your product category, cities and travel window. We will map a realistic cluster-by-cluster schedule.',
     primary: { label: 'Build my route', href: '/contact/' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero">
+  <!-- 1 · Service Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Factory visit planning</p>
-          <h1>Plan your China factory visit route</h1>
-          <p class="lead hero__lead">
-            Group supplier appointments by location and production schedule. Allow travel time,
-            technical discussions and room for appointment changes.
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Route planning &amp; on-site logistics</p>
+          <h1>Plan Your China Factory Visit Route</h1>
+          <p class="svc-hero__lead">
+            Sequencing is where sourcing trips are won or lost. We group appointments by industrial
+            cluster and live production schedules, confirm decision-makers, and hold backup options
+            when timetables slip.
           </p>
-          <div class="btn-row">
+          <div class="svc-hero__actions">
             <a class="btn btn--primary" href="/contact/">Build my route</a>
-            <a class="btn btn--secondary" href="/how-it-works/">See the process</a>
+            <a class="link-arrow" href="/guides/chinese-calendar/">
+              Check the China sourcing calendar
+              <Icon name="arrow" size={14} />
+            </a>
           </div>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="PLANNING · THE ROUTE" variant="media">
-            <OnsitePhoto id="02" eager />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="PLANNING · THE ROUTE" variant="media">
+              <OnsitePhoto id="08" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Zhejiang · Pearl River Delta · Multi-city
+              </span>
+              <span>Cluster routing</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Service summary">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Best for</span>
+          <span class="svc-ledger__v">Buyers with travel dates who need realistic cluster sequencing, confirmed appointments and transport.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Core deliverable</span>
+          <span class="svc-ledger__v">A cluster-by-cluster day plan, confirmed decision-maker slots, local transport and backup options.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">Travel boundary</span>
+          <span class="svc-ledger__v">Sourcing logistics only—we recommend hotel districts but never resell flights or leisure tours.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · 4-Step Planning Workflow -->
   <Section>
-    <div class="container container--md">
+    <div class="container">
       <SectionHead
-        eyebrow="Why it matters"
-        title="Sequencing is where trips are won or lost."
-        lead="The order of the visits changes the quotes you get, and the travel between them changes the days you lose."
+        eyebrow="How the route is built"
+        title="Built around industrial zones and shift times—not map guesses."
+        lead="Two factories in the same industrial park make a productive morning; two across a province burn a full travel day."
       />
-      <div class="prose stack">
-        <p>
-          The second quote you receive is only as good as the first one it is compared against. If
-          you visit the cheap factory before the honest one, the honest one looks expensive. If you
-          visit them in the right order — the same idea as the <a href="/guides/how-to-plan-a-china-factory-visit/">planning guide</a> —
-          the price difference becomes a question you can ask, not a feeling you are left with.
-        </p>
-        <p>
-          And the travel matters as much as the visits. Factories sit in industrial zones outside the
-          cities, and <a href="/destinations/">two clusters</a> can be a few hours apart. A route that ignores that burns a day on
-          backtracking — a route that respects it turns the transfer into part of the plan.
-        </p>
-      </div>
+      <ol class="svc-steps">
+        {steps.map((s) => (
+          <li class="svc-step">
+            <div class="svc-step__head">
+              <span class="svc-step__num">{s.n}</span>
+              <h3 class="svc-step__title">{s.title}</h3>
+            </div>
+            <p class="svc-step__body">{s.body}</p>
+            <ul class="svc-step__tags">
+              {s.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
     </div>
   </Section>
 
+  <!-- 4 · When Reality Intervenes -->
   <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="What this covers" title="What the plan actually contains." />
-      <Checklist title="Included" numbered items={includes} />
-      <p class="u-mt-6">
-        This is the planning half of <a href="/how-it-works/">the process</a> — the visit half is the floor walk.
-      </p>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="A day" title="A planned day, hour by hour." />
-      {/* Six hourly slots, not five days: the shared 5-column timeline grid
-          wraps the sixth item onto a lonely second row, so this page alone
-          widens the grid to six. Same pattern as the 3-column override on the
-          between-phases guide. */}
-      <div class="day-grid">
-        <Timeline items={day} />
-      </div>
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="When it slips" title="What the plan does when reality intervenes." />
-      <ul class="spec-list clean">
-        {slippage.map((s) => (
-          <li>
-            <span class="spec-list__k">{s.k}</span><span class="spec-list__v">{s.v}</span>
+    <div class="container">
+      <SectionHead
+        eyebrow="Built for slippage"
+        title="What the route does when schedules move."
+        lead="Factory visits rarely run like a rigid tour bus. Good planning builds resilience in before you land."
+      />
+      <ul class="svc-cards-3">
+        {slippage.map((item) => (
+          <li class="svc-outcome">
+            <p class="svc-outcome__k">{item.k}</p>
+            <h3 class="svc-outcome__title">{item.title}</h3>
+            <p class="svc-outcome__body">{item.body}</p>
           </li>
         ))}
       </ul>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="How it is built" title="How the route actually comes together." />
-      <ProcessSteps
-        items={[
-          { n: '01', title: 'Cluster first', body: 'Your suppliers get grouped by cluster, not by the order you found them. Two factories in the same industrial zone are one morning; two across a province are a lost day.' },
-          { n: '02', title: 'Sequence by comparison', body: 'The order is set so each quote is informed by the last. The cheap factory before the honest one makes the honest one look expensive.' },
-          { n: '03', title: 'Lock appointments', body: 'With the decision-maker, not the sales rep. A confirmed meeting with the wrong person is not a confirmed visit.' },
-          { n: '04', title: 'Buffer in', body: 'Time for the things that always slip — a long walk-through, a slow transfer, a reschedule.' },
-          { n: '05', title: 'Place the hotel', body: 'Near the industrial zone, not the tourist centre. The wrong hotel adds an hour to every morning.' },
-        ]}
-      />
       <p class="u-mt-6">
-        The region-first step is the same logic as the <a href="/tools/china-manufacturing-hub-finder/">manufacturing hub finder</a>.
+        <a class="link-arrow" href="/guides/canton-fair-to-factory-visits/">
+          Read: Sequencing factory visits around the Canton Fair
+          <Icon name="arrow" size={14} />
+        </a>
       </p>
     </div>
   </Section>
 
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="Multi-city" title="How cities combine into one route." />
-      <ul class="spec-list clean">
-        <li><span class="spec-list__k">Yiwu + Ningbo</span><span class="spec-list__v">A market day in <a href="/destinations/yiwu/">Yiwu</a>, then a plant visit in <a href="/destinations/ningbo-hangzhou/">Ningbo</a> — one transfer, one week, two different answers.</span></li>
-        <li><span class="spec-list__k">Guangzhou + Dongguan + Foshan</span><span class="spec-list__v">Packaging, injection and furniture across <a href="/destinations/guangzhou-dongguan/">Guangzhou / Dongguan</a> and <a href="/destinations/foshan-shunde/">Foshan / Shunde</a> — one working radius.</span></li>
-        <li><span class="spec-list__k">The rule</span><span class="spec-list__v">Adjacent clusters combine; distant clusters cost a day each. We will say plainly which side your plan falls on.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section>
-    <div class="container container--md">
-      <SectionHead eyebrow="One or several" title="How many regions a trip can hold." />
-      <ul class="spec-list clean">
-        <li><span class="spec-list__k">One region</span><span class="spec-list__v">The deepest visit — two or three days, no transfer days, the comparison that matters.</span></li>
-        <li><span class="spec-list__k">Two regions</span><span class="spec-list__v">Breadth, at the cost of one transfer day. Worth it when the product spans clusters.</span></li>
-        <li><span class="spec-list__k">Three or more</span><span class="spec-list__v">Only on a long trip. Each extra region adds travel and makes each visit shallower.</span></li>
-      </ul>
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container container--md">
-      <Caveat
-        title="What planning does not guarantee"
-        body="A plan is a plan. Factories still reschedule, and we build for that."
-        items={[
-          'We cannot guarantee a factory is available on any specific date — we confirm appointments, and we hold substitutes.',
-          'We do not overpack the day to make the plan look full. Two good visits beat six rushed ones.',
-          'We do not plan sightseeing into factory days; if you want a free day, we plan the transport and leave the day alone.',
-        ]}
-      />
-    </div>
-  </Section>
-
-  <Section alternate>
-    <div class="container">
-      <SectionHead title="Questions about planning a visit." />
-      <FAQ items={faqs} />
-    </div>
-  </Section>
-
+  <!-- 5 · Scope & Boundaries -->
   <Section>
     <div class="container">
-      <SectionHead eyebrow="Where next" title="Related pages." />
-      <RelatedNav
-        items={[
-          { k: 'Travel', t: 'Shanghai to Yiwu: allow time for the full connection', href: '/guides/shanghai-to-yiwu/' },
-          { k: 'Guide', t: 'Plan market stops by district and product', href: '/guides/yiwu-market-map/' },
-          { k: 'Guide', t: 'How to plan a visit', href: '/guides/how-to-plan-a-china-factory-visit/' },
-          { k: 'Service', t: 'Visit existing suppliers', href: '/services/existing-supplier-visits/' },
-          { k: 'Page', t: 'All destinations', href: '/destinations/' },
-          { k: 'Plan', t: 'Plan my trip', href: '/plan-my-trip/' },
-        ]}
+      <SectionHead
+        eyebrow="Scope & limits"
+        title="What the route plan covers—and what stays yours."
       />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--do">
+          <p class="svc-panel__kicker">Included</p>
+          <h3 class="svc-panel__title">Commercial routing &amp; scheduling</h3>
+          <ul class="svc-panel__list">
+            {included.map((item) => (
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Boundaries</p>
+          <h3 class="svc-panel__title">What we will not do</h3>
+          <ul class="svc-panel__list">
+            {boundaries.map((item) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </Section>
-  <div class="container"><p>If you are deciding how much local support you need, read our <a href="/guides/china-sourcing-agent-vs-factory-visit/">sourcing agent versus supplier visit comparison</a>.</p></div>
+
+  <!-- 6 · FAQ + Related -->
+  <Section alternate tight>
+    <div class="container">
+      <SectionHead eyebrow="Questions" title="Common questions about planning a China factory visit." />
+      <div class="svc-faq">
+        <FAQ items={faqs} />
+      </div>
+      <div class="svc-related-wrap">
+        <RelatedNav
+          items={[
+            { k: 'Regions', t: 'Industrial clusters we cover', href: '/destinations/' },
+            { k: 'Interpreting', t: 'Factory visit & Canton Fair interpreter', href: '/services/factory-visit-interpreter/' },
+            { k: 'Trade fairs', t: 'China trade fairs directory', href: '/china-trade-fairs/' },
+            { k: 'Guide', t: 'How to plan a China factory visit', href: '/guides/how-to-plan-a-china-factory-visit/' },
+          ]}
+        />
+      </div>
+    </div>
+  </Section>
 </BaseLayout>
-
-<style>
-  /* Tier-step, same pattern as the header's tight band: 1024–1279 lays the six
-     hourly slots out as 3 x 2 (~150px columns would wrap the descriptions to
-     seven lines at six-across); from 1280 the day reads as one hour-by-hour
-     row. Below the desktop tier the component's vertical list applies. */
-  @media (min-width: 1024px) {
-    .day-grid :global(.timeline) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1280px) {
-    .day-grid :global(.timeline) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
-</style>

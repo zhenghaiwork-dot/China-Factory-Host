@@ -1,127 +1,532 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import '../../../styles/growth-editorial.css';
-const title="Keqiao Fabric Market and Textile Supplier Visits";
-const description="Prepare a Keqiao fabric sourcing trip: compare market samples, record fabric specifications and arrange confirmed textile supplier visits in Shaoxing.";
----
-<BaseLayout title={title} description={description} crumbs={[{href:"/destinations/",label:"Destinations"}]} current={title} cta={false}>
-<article class="growth-article keqiao-page">
-<header><p class="eyebrow">Shaoxing · Zhejiang</p><h1>Keqiao fabric market and textile supplier visits</h1><p class="lead">Start at the market to compare fabrics. Arrange a separate production visit when you need to understand who makes the cloth and how your specification will be produced.</p><p>China Textile City is in Keqiao district, Shaoxing, Zhejiang. The regional textile industry includes weaving, dyeing and other production stages. A market address alone does not establish that a seller owns a mill.</p></header>
-<nav class="jump-links" aria-label="On this page"><a href="#brief">Prepare your fabric brief</a><a href="#route">Market to mill</a><a href="#confirm">Confirm before travel</a></nav>
-<section id="brief"><h2>Bring a specification you can compare</h2><p>Use a physical reference sample where possible. Record each quote against the same requirements, and label swatches before moving to the next supplier.</p><div class="table-wrap"><table><caption>Fabric sourcing brief</caption><thead><tr><th scope="col">Record</th><th scope="col">Clarify with the supplier</th></tr></thead><tbody>
-<tr><th scope="row">End use and construction</th><td>Garment, upholstery or another use; woven or knitted construction; required composition.</td></tr>
-<tr><th scope="row">Weight and width</th><td>Your target and acceptable variation; usable width and the unit used in the quote.</td></tr>
-<tr><th scope="row">Colour and finish</th><td>Reference sample, colour approval, printing or finishing needs and sample approval steps.</td></tr>
-<tr><th scope="row">Quantity</th><td>Quantity per colour or design; stock availability versus a new production run; MOQ.</td></tr>
-<tr><th scope="row">Performance requirements</th><td>Your intended market and required test methods or results. Agree specialist testing where needed.</td></tr>
-<tr><th scope="row">Delivery and traceability</th><td>Lead-time assumptions, sample reference, seller identity and the production stages to verify.</td></tr>
-</tbody></table></div></section>
-<section id="route"><h2>Move from a market shortlist to a confirmed visit</h2><ol class="keqiao-steps">
-<li><h3>Compare samples and collect records</h3><p>Record the stall or showroom, contact, swatch reference and quote assumptions together. Ask whether the offer is for stock fabric or production to order.</p></li>
-<li><h3>Clarify the seller's role</h3><p>Ask who weaves or knits the fabric and who dyes, prints or finishes it. The work may involve several businesses. Confirm which site is relevant to your question before asking for a visit.</p></li>
-<li><h3>Arrange the production appointment</h3><p>Confirm the address, host, permitted areas and whether the process you want to see will be running. Do not plan on same-day access simply because the market and supplier are in the same region.</p></li>
-<li><h3>Compare against the same brief</h3><p>Use the <a href="/tools/factory-visit-scorecard/">supplier comparison template</a> for the evidence and open questions. Keep the approved sample and specification linked to later quotations.</p></li>
-</ol></section>
-<section id="confirm"><h2>Confirm these details before travelling</h2><div class="two-up"><article><h3>Market appointment</h3><p>Ask for the specific market building, floor, stall or showroom and opening hours for your date. “China Textile City” is not a sufficiently precise meeting point.</p><p>Allow time for comparing materials rather than booking every hour with a different seller.</p></article><article><h3>Production appointment</h3><p>Confirm travel from your hotel or market, visitor requirements and the production schedule. Ask about seasonal or holiday changes directly.</p><p>Get permission before filming or photographing. Access to a sales area does not include access to production.</p></article></div></section>
-<section class="note"><h2>Plan the visit around the fabric</h2><p>Send your fabric specification, quantities, dates and any existing supplier contacts. We can review what needs checking and which appointments would support your decision.</p><p><a href="/contact/">Discuss a Keqiao sourcing visit</a></p></section>
-<section class="regional-sources"><h2>Regional sources</h2><p class="meta">Regional background checked 15 October 2026. These sources describe the market and textile industry; they do not verify individual suppliers or appointment availability.</p><ul><li><a href="https://www.ezhejiang.gov.cn/shaoxing/2025-04/03/c_1084790.htm">Zhejiang government portal: China Textile City in Keqiao</a> (3 April 2025).</li><li><a href="https://www.ezhejiang.gov.cn/shaoxing/2025-02/05/c_1069447.htm">Zhejiang government portal: Keqiao textile production and trade</a> (5 February 2025).</li></ul></section>
-<div class="related"><a href="/guides/best-time-to-visit-china-sourcing/#best-time-by-manufacturing-region">Best months for sourcing in Keqiao</a><a href="/china-trade-fairs/#filters=city%3DShaoxing%2B%2528Keqiao%2529">Keqiao textile fair — dates and details</a><a href="/destinations/zhejiang/">Other Zhejiang destinations</a><a href="/tools/china-manufacturing-hub-finder/">Find regions by product</a><a href="/guides/questions-to-ask-china-factory-visit/">Questions for your supplier</a></div></article>
-  <section class="section"><div class="container"><h2>Related guides</h2><p>For visitor shopping and silk by the metre, use the <a href="/guides/hangzhou-silk-market/">Hangzhou Silk Market visitor guide</a>.</p></div></section>
-</BaseLayout>
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import PhotoSlot from '../../../components/PhotoSlot.astro';
+import OnsitePhoto from '../../../components/OnsitePhoto.astro';
+import Icon from '../../../components/Icon.astro';
+import '../../../styles/services.css';
+import { waLink } from '../../../data/site.ts';
 
-<style>
-  .keqiao-page { max-width:1080px; padding:44px 32px 76px; color:#30343a; }
-  .keqiao-page header { max-width:100%; margin-bottom:32px; }
-  .keqiao-page h1 { font-size:clamp(2rem,3.8vw,2.8rem); line-height:1.16; letter-spacing:-.04em; font-weight:650; text-wrap:pretty; margin:0 0 22px; }
-  .keqiao-page header .eyebrow { margin-bottom:18px; font-size:.7rem; }
-  .keqiao-page header .lead { max-width:88ch; font-size:1.08rem; line-height:1.75; color:#59616b; margin:0 0 20px; }
-  .keqiao-page p { font-size:.94rem; line-height:1.8; color:#606872; max-width:76ch; margin:0 0 16px; }
-  .keqiao-page section { margin:52px 0; }
-  .keqiao-page section[id] { scroll-margin-top:130px; }
-  .keqiao-page h2 { font-size:clamp(1.35rem,2.5vw,1.75rem); line-height:1.3; letter-spacing:-.025em; font-weight:600; margin:0 0 20px; text-wrap:pretty; }
-  .keqiao-page h3 { font-size:1.05rem; line-height:1.45; font-weight:600; letter-spacing:-.01em; margin:0 0 12px; }
-  .keqiao-page a { text-underline-offset:4px; text-decoration-color:#c0c5cd; }
-  .keqiao-page a:hover { color:#a82332; text-decoration-color:currentColor; }
-  .keqiao-page .jump-links { gap:10px 26px; border-block:1px solid #e6e8ec; padding:20px 0; }
-  .keqiao-page .jump-links a { font-size:.8rem; line-height:1.6; font-weight:500; color:#535d69; text-decoration:none; padding:4px 0; }
-  .keqiao-page .jump-links a:hover { color:#a82332; text-decoration:underline; }
-  .keqiao-page .table-wrap { margin-top:24px; }
-  .keqiao-page table { table-layout:fixed; font-size:.87rem; }
-  .keqiao-page caption { text-align:left; padding:0 0 13px; color:#7a828e; font-size:.73rem; }
-  .keqiao-page th, .keqiao-page td { min-width:0; overflow-wrap:break-word; padding:19px 22px; line-height:1.7; border-bottom:1px solid #e8eaee; }
-  .keqiao-page thead { background:#f3f5f8; }
-  .keqiao-page thead th { font-size:.75rem; color:#737d8a; font-weight:600; padding-block:14px; }
-  .keqiao-page th:first-child { width:29%; }
-  .keqiao-page tbody th { font-weight:550; color:#3e4752; }
-  .keqiao-page td { color:#646d79; }
-  .keqiao-page tbody tr:last-child > * { border-bottom:0; }
-  /* A page-specific name prevents the site's five-column timeline from leaking in. */
-  .keqiao-steps { list-style:none; padding:0; margin:30px 0 0; counter-reset:keqiao-step; max-width:900px; }
-  .keqiao-steps > li { position:relative; margin:0 0 0 19px; padding:0 0 32px 42px; border-left:1px solid #e1e5ec; counter-increment:keqiao-step; }
-  .keqiao-steps > li::before { content:counter(keqiao-step,decimal-leading-zero); position:absolute; top:0; left:-19px; display:grid; place-items:center; width:38px; height:38px; background:#f1f3f7; color:#66717f; border:3px solid white; border-radius:50%; font-size:.75rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; }
-  .keqiao-steps > li:last-child { border-color:transparent; padding-bottom:0; }
-  .keqiao-steps h3 { padding-top:5px; margin-bottom:10px; }
-  .keqiao-steps p { margin:0; }
-  .keqiao-page .two-up { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-  .keqiao-page .two-up > article { padding:26px 28px; background:#f6f7fa; border-radius:12px; min-width:0; }
-  .keqiao-page .two-up h3 { margin-bottom:16px; }
-  .keqiao-page .two-up p { font-size:.9rem; }
-  .keqiao-page .two-up p:last-child { margin-bottom:0; }
-  .keqiao-page .note { padding:30px 34px; border:0; border-radius:12px; background:#f3f5f8; }
-  .keqiao-page .note h2 { font-size:1.4rem; margin-bottom:15px; }
-  .keqiao-page .note p:last-child { margin:20px 0 0; }
-  .keqiao-page .note a { font-size:.86rem; font-weight:600; color:#a82332; }
-  .keqiao-page .regional-sources h2 { font-size:1.2rem; }
-  .keqiao-page .regional-sources .meta { font-size:.78rem; line-height:1.75; color:#828a95; }
-  .keqiao-page .regional-sources ul { padding-left:20px; margin:20px 0 0; }
-  .keqiao-page .regional-sources li { font-size:.81rem; line-height:1.8; padding-left:4px; margin-bottom:10px; color:#7b838e; }
-  .keqiao-page .regional-sources li a { color:#596574; }
-  .keqiao-page .related { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; border-top:1px solid #e5e8ee; padding-top:26px; }
-  .keqiao-page .related a { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px 20px; background:#f6f7fa; border-radius:8px; font-size:.82rem; line-height:1.6; text-decoration:none; color:#566170; }
-  .keqiao-page .related a::after { content:'→'; color:#9aa2ad; }
-  .keqiao-page .related a:hover { background:#eef1f6; color:#a82332; }
-  @media(max-width:700px) {
-    .keqiao-page { padding:28px 20px 46px; }
-    .keqiao-page header .lead { max-width:88ch; font-size:1rem; }
-    .keqiao-page p { font-size:.9rem; }
-    .keqiao-page section { margin:38px 0; }
-    .keqiao-page .jump-links { gap:8px 20px; padding:14px 0; }
-    .keqiao-page .jump-links a { font-size:.76rem; }
-    .keqiao-steps > li { padding-left:29px; padding-bottom:28px; margin-left:17px; }
-    .keqiao-steps > li::before { width:34px; height:34px; left:-17px; font-size:.7rem; }
-    .keqiao-steps h3 { font-size:.98rem; padding-top:3px; }
-    .keqiao-page th:first-child { width:35%; }
-    .keqiao-page th, .keqiao-page td { padding:14px 10px; font-size:.8rem; line-height:1.7; }
-    .keqiao-page thead th { font-size:.7rem; }
-    .keqiao-page .two-up, .keqiao-page .related { grid-template-columns:1fr; }
-    .keqiao-page .two-up { gap:16px; }
-    .keqiao-page .two-up > article { padding:22px; }
-    .keqiao-page .note { padding:24px 22px; }
-    .keqiao-page .related a { padding:16px 18px; }
-  }
-  /* Match the quiet editorial rhythm of the guides and resource indexes. */
-  .keqiao-page{max-width:1180px;padding-top:56px;color:var(--ink-900)}
-  .keqiao-page h1{font-size:clamp(36px,4.2vw,54px);max-width:1050px;line-height:1.13;text-wrap:balance}
-  .keqiao-page header .lead{font-size:19px;max-width:1000px}
-  .keqiao-page header>p:last-child{max-width:1000px}
-  .keqiao-page p{font-size:16px;line-height:1.8}
-  .keqiao-page h2{font-size:29px}
-  .keqiao-page .jump-links{justify-content:space-between;gap:16px;padding:12px 0}
-  .keqiao-page .jump-links a{font-size:14px;padding:12px 0}
-  .keqiao-page th,.keqiao-page td{font-size:15px;padding:20px}
-  .keqiao-page thead{background:#f7f7f5}
-  .keqiao-page thead th,.keqiao-page caption{font-size:12px}
-  .keqiao-steps{max-width:none}
-  .keqiao-steps p{max-width:86ch}
-  .keqiao-page .two-up{gap:40px}
-  .keqiao-page .two-up>article{padding:24px 0;background:none;border-radius:0;border-top:1px solid #dededb}
-  .keqiao-page .two-up p{font-size:16px}
-  .keqiao-page .note{background:#f7f7f5;border-radius:8px}
-  .keqiao-page .note p{max-width:none}
-  .keqiao-page .note a{font-size:14px}
-  .keqiao-page .related{gap:0 32px}
-  .keqiao-page .related a{padding:20px 0;background:none;border-radius:0;border-bottom:1px solid #e4e4e0;font-size:14px}
-  .keqiao-page .related a:hover{background:none}
-  .keqiao-page .regional-sources .meta,.keqiao-page .regional-sources li{font-size:13px}
-  @media(max-width:700px){.keqiao-page{padding:32px 22px 56px}.keqiao-page h1{font-size:36px}.keqiao-page header .lead{font-size:17px}.keqiao-page h2{font-size:25px}.keqiao-page .jump-links{justify-content:flex-start;gap:0 24px}.keqiao-page th,.keqiao-page td{font-size:14px;padding:14px 10px}.keqiao-page .two-up{gap:16px}}
-</style>
+const title = 'Keqiao Fabric Market and Textile Supplier Visits';
+const description =
+  'Plan a Keqiao fabric market visit: market areas, getting there from Hangzhou and Shanghai, and how to check mills before you order.';
+
+const wa = waLink('Hi, I am planning a Keqiao fabric market and textile mill visit in Shaoxing.');
+
+const buyerFit = [
+  'Buyers who want to compare many fabric types in one trip.',
+  'Designers and brands developing specific fabrics, such as knits, jacquards or functional cloth.',
+  'Home-textile buyers looking for curtain and furnishing fabrics.',
+  'Garment factories and printers sourcing greige (unfinished) cloth.',
+];
+
+const marketAreas = [
+  {
+    area: 'North Market',
+    focus: 'Wide range of garment fabrics, home textiles and trims; described as the largest area',
+    forWho: 'First-time visitors comparing many categories',
+    confirm: 'Which zone and floor carry your category',
+  },
+  {
+    area: 'Dongsheng Road area',
+    focus: 'Mid-to-upper range knitted and fashion fabrics',
+    forWho: 'Buyers developing women’s or boutique lines',
+    confirm: 'Which buildings handle knit versus woven',
+  },
+  {
+    area: 'Union Market and East Market',
+    focus: 'Fashion, imported and functional fabrics; yarn-dyed and jacquard',
+    forWho: 'Brands and designers developing specific fabrics',
+    confirm: 'Whether the seller is a mill or a trader; sampling and minimum terms',
+  },
+  {
+    area: 'Beilian curtain fabric market',
+    focus: 'Curtains, sheers and home-furnishing fabrics',
+    forWho: 'Home soft-furnishing buyers',
+    confirm: 'Usable width, finishing and test requirements',
+  },
+  {
+    area: 'Grey fabric market',
+    focus: 'Greige and unfinished cloth',
+    forWho: 'Garment factories and dye houses sourcing raw cloth',
+    confirm: 'Whether you need greige or finished fabric',
+  },
+];
+
+const fabricBrief = [
+  {
+    k: 'End use and construction',
+    v: 'Garment, upholstery or another use; woven or knitted construction; required composition.',
+  },
+  {
+    k: 'Weight and width',
+    v: 'Your target and acceptable variation; usable width and the unit used in the quote.',
+  },
+  {
+    k: 'Colour and finish',
+    v: 'Reference sample, colour approval, printing or finishing needs and sample approval steps.',
+  },
+  {
+    k: 'Quantity',
+    v: 'Quantity per colour or design; stock availability versus a new production run; MOQ.',
+  },
+  {
+    k: 'Performance requirements',
+    v: 'Your intended market and required test methods or results. Agree specialist testing where needed.',
+  },
+  {
+    k: 'Delivery and traceability',
+    v: 'Lead-time assumptions, sample reference, seller identity and the production stages to verify.',
+  },
+];
+
+const routeSteps = [
+  {
+    n: '01',
+    title: 'Compare samples and collect records',
+    body: 'Record the stall or showroom, contact, swatch reference and quote assumptions together. Ask whether the offer is for stock fabric or production to order.',
+    tags: ['Swatch reference logged', 'Stock vs. made-to-order'],
+  },
+  {
+    n: '02',
+    title: 'Clarify the seller’s role',
+    body: 'Ask who weaves or knits the fabric and who dyes, prints or finishes it. The work may involve several businesses. Confirm which site is relevant to your question before asking for a visit.',
+    tags: ['Weaving vs. dyeing', 'Finishing site clarified'],
+  },
+  {
+    n: '03',
+    title: 'Arrange the production appointment',
+    body: 'Confirm the address, host, permitted areas and whether the process you want to see will be running. Do not plan on same-day access simply because the market and supplier are in the same region.',
+    tags: ['Address & host confirmed', 'Live run checked'],
+  },
+  {
+    n: '04',
+    title: 'Compare against the same brief',
+    body: 'Use our supplier comparison scorecard for the evidence and open questions. Keep the approved sample and specification linked to later quotations.',
+    tags: ['Same criteria per mill', 'Sample linked to quote'],
+    href: '/tools/factory-visit-scorecard/',
+    linkLabel: 'Open the supplier comparison scorecard',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  active="destinations"
+  crumbs={[{ href: '/destinations/', label: 'Destinations' }]}
+  current="Shaoxing / Keqiao"
+  cta={false}
+>
+  <!-- 1 · Editorial Hero -->
+  <section class="svc-hero">
+    <div class="container">
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Shaoxing · Zhejiang</p>
+          <h1>Keqiao fabric market and textile supplier visits</h1>
+          <p class="svc-hero__lead">
+            Start at the market to compare fabrics. Arrange a separate production visit when you
+            need to understand who makes the cloth and how your specification will be produced.
+          </p>
+          <p class="svc-hero__note">
+            China Textile City is in Keqiao district, Shaoxing, Zhejiang. It is made up of several
+            specialist market areas rather than a single hall, and the regional textile industry
+            includes weaving, dyeing and other production stages. A market address alone does not
+            establish that a seller owns a mill.
+          </p>
+          <div class="svc-hero__actions">
+            <a class="btn btn--primary" href="/contact/">Discuss a Keqiao sourcing visit</a>
+            <a class="link-arrow" href="/about/how-we-vet-factories/">
+              Read our 5-step vetting method
+              <Icon name="arrow" size={14} />
+            </a>
+          </div>
+        </div>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="KEQIAO · TEXTILE CITY" variant="media">
+              <OnsitePhoto id="03" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                Shaoxing · Zhejiang
+              </span>
+              <span>China Textile City</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dest-jumps" aria-label="On this page">
+        <span class="dest-jumps__label">On this page</span>
+        <a href="#areas"><span>01</span> Market areas</a>
+        <a href="#brief"><span>02</span> Prepare your fabric brief</a>
+        <a href="#route"><span>03</span> Market to mill</a>
+        <a href="#getting-there"><span>04</span> Getting there</a>
+        <a href="#confirm"><span>05</span> Confirm before travel</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2 · Architectural Ledger Strip -->
+  <section class="svc-ledger" aria-label="Keqiao quick orientation">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">01 · Upstream textile hub</span>
+          <span class="svc-ledger__v">Specialist market areas backed by regional weaving, dyeing and finishing facilities.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">02 · High-speed rail access</span>
+          <span class="svc-ledger__v">About 20 min from Hangzhou East and roughly 1h15–1h40 from Shanghai Hongqiao to Shaoxing North.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">03 · Mill verification</span>
+          <span class="svc-ledger__v">A market stall address never proves mill ownership—verify who weaves, dyes and finishes before ordering.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 · Who It Suits + Market Areas Orientation (#areas) -->
+  <Section id="areas">
+    <div class="container">
+      <SectionHead
+        eyebrow="Buyer fit & orientation"
+        title="Who the Keqiao market suits—and how its areas divide."
+        lead="Use Keqiao when fabric comparison or development drives the trip. For small personal cuts of silk by the metre, start in Hangzhou instead."
+      />
+
+      <div class="about-split" style="margin-bottom: var(--space-10);">
+        <div class="about-split__prose">
+          <p>
+            Keqiao works best when you are sourcing at wholesale or brand-development scale and want
+            to see multiple constructions side by side before scheduling{' '}
+            <a href="/industries/textiles-fabrics/">textile mill visits</a>.
+          </p>
+          <p>
+            If you only need a few metres for personal use, the{' '}
+            <a href="/guides/hangzhou-silk-market/">Hangzhou Silk Market visitor guide</a> is a
+            better starting point.
+          </p>
+        </div>
+        <ol class="about-bridge">
+          {buyerFit.map((item, idx) => (
+            <li>
+              <span class="about-bridge__num">0{idx + 1}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="dest-subhead">
+        <p class="dest-subhead__k">China Textile City · 5 core zones</p>
+        <h3 class="dest-subhead__t">Keqiao market areas: a buyer’s orientation</h3>
+        <p class="dest-note" style="margin: 0;">
+          The table summarises how on-site buyers commonly describe the main areas of China Textile
+          City. It is a buyer-reported orientation, not an official directory. Stalls, floors and
+          categories change, so rely on the market’s own signage and confirm each supplier’s location
+          before you travel.
+        </p>
+      </div>
+
+      <div class="dest-table-wrap">
+        <table class="dest-table">
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Commonly described focus</th>
+              <th scope="col">Often suggested for</th>
+              <th scope="col">Confirm on site</th>
+            </tr>
+          </thead>
+          <tbody>
+            {marketAreas.map((row, idx) => (
+              <tr>
+                <th scope="row">
+                  <span class="dest-table__cell">
+                    <span class="dest-table__idx">0{idx + 1}</span>
+                    <span>{row.area}</span>
+                  </span>
+                </th>
+                <td>{row.focus}</td>
+                <td>{row.forWho}</td>
+                <td class="dest-table__confirm">{row.confirm}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="dest-note">
+        Distances between market areas can be significant. Confirm where each supplier is before you
+        travel, and allow transport time when moving between areas.
+      </p>
+    </div>
+  </Section>
+
+  <!-- 4 · Fabric Brief (#brief) + Market to Mill (#route) -->
+  <Section alternate id="brief">
+    <div class="container">
+      <SectionHead
+        eyebrow="Comparable specifications"
+        title="Bring a specification you can compare."
+        lead="Use a physical reference sample where possible. Record each quote against the same requirements, and label swatches before moving to the next supplier."
+      />
+      <div class="dest-table-wrap">
+        <table class="dest-table dest-table--2col">
+          <thead>
+            <tr>
+              <th scope="col">Fabric sourcing brief</th>
+              <th scope="col">Clarify with the supplier</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fabricBrief.map((row, idx) => (
+              <tr>
+                <th scope="row">
+                  <span class="dest-table__cell">
+                    <span class="dest-table__idx">0{idx + 1}</span>
+                    <span>{row.k}</span>
+                  </span>
+                </th>
+                <td>{row.v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="route" style="margin-top: var(--space-12); scroll-margin-top: 120px;">
+        <SectionHead
+          eyebrow="Market to mill"
+          title="Move from a market shortlist to a confirmed visit."
+          lead="Shortlisting swatches at a booth is step one; verifying who weaves, dyes and finishes your cloth is a separate appointment."
+        />
+        <ol class="svc-steps">
+          {routeSteps.map((s) => (
+            <li class="svc-step">
+              <div class="svc-step__head">
+                <span class="svc-step__num">{s.n}</span>
+                <h3 class="svc-step__title">{s.title}</h3>
+              </div>
+              <p class="svc-step__body">
+                {s.body}
+                {s.href && (
+                  <>
+                    {' '}
+                    <a href={s.href}>{s.linkLabel}</a>.
+                  </>
+                )}
+              </p>
+              <ul class="svc-step__tags">
+                {s.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5 · Keqiao vs Zhongda + Getting There (#getting-there) + Confirm Before Travel (#confirm) -->
+  <Section id="getting-there">
+    <div class="container">
+      <SectionHead
+        eyebrow="Regional context & access"
+        title="Keqiao vs. Guangzhou Zhongda—and getting there by rail."
+      />
+
+      <div class="about-split" style="margin-bottom: var(--space-12);">
+        <div class="about-split__prose">
+          <h3 style="margin: 0 0 var(--space-3); font-size: var(--fs-h3);">Keqiao or Guangzhou Zhongda?</h3>
+          <p>
+            Many buyers compare Keqiao with the Zhongda fabric area in Guangzhou. Keqiao is
+            generally treated as an upstream textile hub, where fabric development, weaving, dyeing
+            and finishing sit within one regional industry. Zhongda is often used for fashion
+            fabrics and garment accessories.
+          </p>
+          <p>
+            Neither market guarantees a lower price. Quotations depend on composition, construction,
+            weight, usable width, finishing and quantity.
+          </p>
+          <div class="dest-compare">
+            <div class="dest-compare__item">
+              <span class="dest-compare__k">Start in Keqiao</span>
+              <span class="dest-compare__v">When your project starts with upstream fabric development, weaving, dyeing or finishing.</span>
+            </div>
+            <div class="dest-compare__item dest-compare__item--alt">
+              <span class="dest-compare__k">Add Guangzhou</span>
+              <span class="dest-compare__v">When you are assembling fashion samples alongside garment trims and accessories.</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 var(--space-3); font-size: var(--fs-h3);">Getting to Keqiao from Hangzhou or Shanghai</h3>
+          <p style="font-size: var(--fs-body-sm); color: var(--text-secondary); line-height: 1.6; margin: 0 0 var(--space-4);">
+            Most visitors take a high-speed train to Shaoxing North station, then continue by taxi
+            or ride-hailing to the market area.
+          </p>
+          <div class="dest-rail">
+            <div class="dest-rail__stats">
+              <div class="dest-rail__stat">
+                <span class="dest-rail__route">Hangzhou East → Shaoxing N.</span>
+                <span class="dest-rail__time">~20 min</span>
+                <span class="dest-rail__sub">High-speed train, with frequent departures.</span>
+              </div>
+              <div class="dest-rail__stat">
+                <span class="dest-rail__route">Shanghai Hongqiao → Shaoxing N.</span>
+                <span class="dest-rail__time">1h15 – 1h40</span>
+                <span class="dest-rail__sub">Direct high-speed trains, depending on the service.</span>
+              </div>
+            </div>
+            <div class="dest-rail__lastmile">
+              <strong>Station to market:</strong> A short taxi or ride-hailing ride is the simplest
+              option. Public buses run, but they are slower and harder to use without
+              Chinese-language navigation.
+            </div>
+          </div>
+          <p class="dest-note">
+            Train times and journey durations vary by date and traffic. Check the railway timetable
+            and a map app on the day you travel, and ask your host which market gate or building to
+            use as the drop-off point.
+          </p>
+        </div>
+      </div>
+
+      <div id="confirm" style="scroll-margin-top: 120px;">
+        <SectionHead
+          eyebrow="Pre-travel checklist"
+          title="Confirm these details before travelling."
+        />
+        <div class="svc-boundaries">
+          <div class="svc-panel svc-panel--do">
+            <p class="svc-panel__kicker">01 · Market appointment</p>
+            <h3 class="svc-panel__title">Lock in the exact hall and stall</h3>
+            <ul class="svc-panel__list">
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>Ask for the specific market building, floor, stall or showroom and opening hours for your date. “China Textile City” is not a sufficiently precise meeting point.</span>
+              </li>
+              <li>
+                <span class="cost-us-badge" aria-hidden="true"><Icon name="check" size={13} /></span>
+                <span>Allow time for comparing materials rather than booking every hour with a different seller.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="svc-panel svc-panel--dont">
+            <p class="svc-panel__kicker">02 · Production appointment</p>
+            <h3 class="svc-panel__title">Verify access to the working mill</h3>
+            <ul class="svc-panel__list">
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>Confirm travel from your hotel or market, visitor requirements and the production schedule. Ask about seasonal or holiday changes directly.</span>
+              </li>
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>Get permission before filming or photographing. Access to a sales area does not include access to production.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6 · Studio-Dark Mill Verification & Visit Planning + Regional Sources + Explore Strip -->
+  <Section alternate tight>
+    <div class="container">
+      <div class="svc-fees" aria-label="Checking the mill and planning your visit">
+        <div class="svc-fees__intro">
+          <p class="svc-fees__eyebrow">Checking the mill before you order</p>
+          <h3 class="svc-fees__title">Plan the visit around the fabric—not the showroom.</h3>
+          <p class="svc-fees__lead">
+            Send your fabric specification, quantities, dates and any existing supplier contacts. We
+            can review what needs checking and which appointments would support your decision.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);">
+            <a class="btn btn--secondary" href="/contact/">Discuss a Keqiao sourcing visit</a>
+            <a href={wa} target="_blank" rel="noopener noreferrer" style="color: var(--on-inverse-text-secondary); font-size: var(--fs-caption); text-decoration: underline; text-underline-offset: 4px;">
+              Ask on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+        <ol class="svc-fees__rows">
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">01</span>
+            <div>
+              <span class="svc-fees__k">Same five documented supplier checks</span>
+              <span class="svc-fees__v">
+                Business licence and legal status, registered scope against address, capacity and
+                equipment, floor walk, and a decision-maker present—see our{' '}
+                <a href="/about/how-we-vet-factories/" style="color: #6ee7b7; text-decoration: underline; text-underline-offset: 3px;">5-step vetting method</a>.
+              </span>
+            </div>
+          </li>
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">02</span>
+            <div>
+              <span class="svc-fees__k">Trace weaving, dyeing &amp; finishing</span>
+              <span class="svc-fees__v">
+                For a <a href="/industries/textiles-fabrics/" style="color: #6ee7b7; text-decoration: underline; text-underline-offset: 3px;">textile sourcing project</a>,
+                we confirm whether the seller weaves, dyes or finishes the fabric, and which site
+                produces your specification.
+              </span>
+            </div>
+          </li>
+          <li class="svc-fees__row">
+            <span class="svc-fees__num">03</span>
+            <div>
+              <span class="svc-fees__k">Zero supplier commission</span>
+              <span class="svc-fees__v">
+                We take no commission from suppliers—our fee comes solely from you so we can give a
+                straight read on every shortlisted stall and mill.
+              </span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="dest-sources">
+        <div>
+          <h2 class="dest-sources__title">Regional sources &amp; notes</h2>
+          <p class="dest-sources__meta">
+            Regional background checked 15 October 2026. These sources describe the market and textile
+            industry; they do not verify individual suppliers or appointment availability. Market-area
+            descriptions are buyer-reported and not verified by an official directory. Rail journey
+            times were reviewed against published timetables on 7 December 2026; confirm before you
+            travel.
+          </p>
+        </div>
+        <ul class="dest-sources__list">
+          <li>
+            <a href="https://www.ezhejiang.gov.cn/shaoxing/2025-04/03/c_1084790.htm" target="_blank" rel="noopener noreferrer">
+              Zhejiang government portal: China Textile City in Keqiao ↗
+            </a> (3 April 2025)
+          </li>
+          <li>
+            <a href="https://www.ezhejiang.gov.cn/shaoxing/2025-02/05/c_1069447.htm" target="_blank" rel="noopener noreferrer">
+              Zhejiang government portal: Keqiao textile production and trade ↗
+            </a> (5 February 2025)
+          </li>
+        </ul>
+      </div>
+
+      <nav class="svc-explore" aria-label="Related resources">
+        <span class="svc-explore__label">Related guides &amp; tools</span>
+        <ul class="svc-explore__links">
+          <li><a href="/guides/best-time-to-visit-china-sourcing/#best-time-by-manufacturing-region">Best months for Keqiao <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/china-trade-fairs/#filters=city%3DShaoxing%2B%2528Keqiao%2529">Keqiao textile fair <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/destinations/zhejiang/">Other Zhejiang destinations <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/tools/china-manufacturing-hub-finder/">Find regions by product <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/guides/questions-to-ask-china-factory-visit/">Questions for your supplier <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/guides/hangzhou-silk-market/">Hangzhou Silk Market guide <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </Section>
+</BaseLayout>

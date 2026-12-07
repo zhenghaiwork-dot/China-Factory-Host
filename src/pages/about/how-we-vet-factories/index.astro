@@ -2,23 +2,129 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Section from '../../../components/Section.astro';
 import SectionHead from '../../../components/SectionHead.astro';
-import TrustBar from '../../../components/TrustBar.astro';
-import ProcessSteps from '../../../components/ProcessSteps.astro';
 import ComparisonTable from '../../../components/ComparisonTable.astro';
-import RedFlags from '../../../components/RedFlags.astro';
-import Caveat from '../../../components/Caveat.astro';
 import PhotoSlot from '../../../components/PhotoSlot.astro';
 import OnsitePhoto from '../../../components/OnsitePhoto.astro';
 import DownloadGate from '../../../components/DownloadGate.astro';
+import Icon from '../../../components/Icon.astro';
 import FAQ from '../../../components/FAQ.astro';
-import RelatedNav from '../../../components/RelatedNav.astro';
+import '../../../styles/services.css';
 import { waLink } from '../../../data/site.ts';
 
-const title = "How We Check Chinese Suppliers and Production Sites";
+const title = 'How We Check Chinese Suppliers and Production Sites';
 const description =
-  'The single most expensive mistake in China sourcing is paying a company that does not make anything. Here are the five checks we run, in order, and what each is allowed to conclude.';
+  'The five documented checks we run before any Chinese factory goes on your itinerary: licence status, registered scope, capacity arithmetic, floor walk and decision-maker access.';
 
 const wa = waLink('Hi, I would like to check whether a Chinese supplier is a real factory.');
+
+const vetChecks = [
+  {
+    n: '01',
+    code: 'VET-01',
+    title: 'Business licence and legal status',
+    body: 'Before anything else we pull the company’s official registration record and verify the fields that matter—not just a screenshot they send you.',
+    evidence: [
+      'Unified Social Credit Code checked against the national enterprise credit register',
+      'Registered capital, establishment date and active operating status confirmed',
+      'Legal representative name matched against the people you are negotiating with',
+      'Legal entity name checked against the future bank-transfer beneficiary',
+    ],
+  },
+  {
+    n: '02',
+    code: 'VET-02',
+    title: 'Registered scope vs. registered address',
+    body: 'A company can be legally registered and still manufacture nothing. The gap between what it claims to make and where it operates reveals most trading layers.',
+    evidence: [
+      'Registered business scope checked for manufacturing vs. wholesale/trading only',
+      'Registered address compared directly against the site they invite you to visit',
+      'Address verified as an industrial plot rather than a commercial office floor',
+      'Cross-checked to see if multiple "factories" share one registered address',
+    ],
+  },
+  {
+    n: '03',
+    code: 'VET-03',
+    title: 'Capacity and equipment, arithmetically',
+    body: 'Claimed output is easy to state and straightforward to test. We check whether floor area, headcount and machine counts can physically produce your quote.',
+    evidence: [
+      'Machine list and counts matched to the exact process your product requires',
+      'Shift pattern and monthly working days checked against per-unit cycle time',
+      'Workshop floor area benchmarked against stated production capacity',
+      'Recent production evidence—live lines, work orders or active staging',
+    ],
+  },
+  {
+    n: '04',
+    code: 'VET-04',
+    title: 'Walking the production floor',
+    body: 'This step separates an operating plant from a rehearsed showroom. We inspect the physical signals that cannot be staged on short notice.',
+    evidence: [
+      'Tooling and mould store—real makers keep traceable, labelled tooling',
+      'Raw material and work-in-progress inventory, not only finished display samples',
+      'Worker count and live line activity at our arrival hour, not a staged window',
+      'Incoming goods labelling that reveals which components are made in-house',
+    ],
+  },
+  {
+    n: '05',
+    code: 'VET-05',
+    title: 'Somebody who can say yes',
+    body: 'A visit without a decision-maker produces photos and no real commercial terms. We treat "the boss is travelling" as an unresolved risk and log it plainly.',
+    evidence: [
+      'Production manager or owner physically present—not only a junior sales rep',
+      'Ability to quote tooling lead time and MOQ without calling someone else',
+      'Direct knowledge of tolerances, defect rates and scrap handling',
+      'Written clarity on who signs the contract and who receives payment',
+    ],
+  },
+];
+
+const redFlags = [
+  'Refuses any live or unedited video walk-through of the floor before you commit to a visit.',
+  'Registered address does not match the visit location, and the explanation keeps shifting.',
+  'No production equipment in any photo—only showroom and catalogue close-ups.',
+  'Quoted far below comparable suppliers for a specification described as identical.',
+  'Payment details do not match the legal licence entity, or a personal account is requested.',
+  'Registered business scope lists trading only while they claim to be the manufacturer.',
+  'Pressure to wire a deposit immediately to "lock the line" before any visit occurs.',
+];
+
+const methodLimits = [
+  'A vetting pass is a documented snapshot on the day—not a guarantee that a factory is problem-free forever.',
+  'We do not audit financial health, full labour compliance or environmental certification.',
+  'We are not a testing lab or certification body; none of our reports substitute for an ISO or lab certificate.',
+  'We cannot observe what a factory changes after we leave—repeat visits or inspections cover production runs.',
+  'Steps 03 to 05 require physical presence; anyone promising full verification purely remotely is guessing.',
+  'If a supplier refuses two of the five checks, we report it plainly instead of glossing over it.',
+];
+
+const faqs = [
+  {
+    q: 'How long does a 5-step vetting pass take?',
+    a: ['Steps 01 and 02 (registration, scope and address checks) typically take one to two working days once company names are clear. Completing steps 03 to 05 on site adds two to three days depending on your cluster route.'],
+  },
+  {
+    q: 'Can you vet a Chinese supplier remotely before I fly?',
+    a: ['Partly. Registration, business scope and address cross-checks can be completed remotely and eliminate a large share of trading companies before you book flights. Equipment, live floor activity and decision-maker access require an on-site visit.'],
+  },
+  {
+    q: 'Do you take any commission from factories that pass?',
+    a: ['Never. Our fee comes solely from you. If we earned a commission for steering you into a supplier, nothing on this page would be trustworthy.'],
+  },
+  {
+    q: 'What happens when a supplier fails one of the checks?',
+    a: ['We document the exact failed step and evidence observed—and where helpful, identify alternative manufacturers in the same cluster so your trip still produces a viable shortlist.'],
+  },
+  {
+    q: 'Can you verify ISO or BSCI certificates?',
+    a: ['We can check a certificate number against the issuing registry and confirm the legal entity matches. That is not a substitute for a formal compliance audit, and we state that boundary clearly.'],
+  },
+  {
+    q: 'Will you vet a supplier I already found on Alibaba or at a trade fair?',
+    a: ['Yes—send the company name, profile link or quote. Screening an existing shortlist before you fly is one of the highest-return ways buyers use this method.'],
+  },
+];
 ---
 
 <BaseLayout
@@ -29,146 +135,121 @@ const wa = waLink('Hi, I would like to check whether a Chinese supplier is a rea
   crumbs={[{ href: '/about/', label: 'About' }]}
   current="How we vet factories"
   cta={{
-    /* Long-form / vetting areas must not use dark bands — design system §4.1.8 */
     variant: 'plain',
-    eyebrow: 'Next step',
     title: 'Send us the company name. We will tell you which checks it survives.',
-    lead: 'One registered name is enough to start the first two steps.',
+    lead: 'One registered Chinese company name or Alibaba link is enough to start Steps 01 and 02 before you book flights.',
     primary: { label: 'Book a vetting call', href: '/contact/' },
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <!-- 1 · Hero -->
-  <section class="hero">
+  <!-- 1 · Editorial Hero -->
+  <section class="svc-hero">
     <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Vetting method</p>
-          <h1>How We Check Chinese Suppliers and Production Sites</h1>
-          <p class="lead hero__lead">
+      <div class="svc-hero__grid">
+        <div class="svc-hero__copy">
+          <p class="eyebrow">Vetting method · 5 documented checks</p>
+          <h1>How We Vet Chinese Suppliers &amp; Factories</h1>
+          <p class="svc-hero__lead">
             The single most expensive mistake in China sourcing is paying a company that does not
-            make anything — a <a href="/guides/factory-vs-trading-company-china/">trading company</a> wearing a factory's name. Below is exactly what
-            we check, in order, and what each check is allowed to conclude.
+            make anything—a <a href="/guides/factory-vs-trading-company-china/">trading company</a>{' '}
+            wearing a factory’s name. Below is the exact sequence we run and what each check can prove.
           </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#checklist-download">Get the factory vetting checklist</a>
-            <a class="btn btn--secondary" href="/contact/">Book a vetting call</a>
+          <div class="svc-hero__actions">
+            <a class="btn btn--primary" href="#checklist-download">Get the vetting checklist PDF</a>
+            <a class="link-arrow" href="/contact/">
+              Book a vetting call
+              <Icon name="arrow" size={14} />
+            </a>
           </div>
-          {/* Intent routing. This page is buyer-facing by nature, but nothing on
-              the first screen said so — creators searching for factory filming
-              land here and read five steps that do not apply to them. */}
-          <p class="u-sm u-secondary">
-            Written for brand buyers vetting a supplier before money moves. Filming instead?{' '}
-            <a href="/services/creator-factory-tour/">Start with the creator factory tour</a>.
+          <p class="svc-hero__note">
+            Built for brand buyers vetting suppliers before deposits move. Filming inside factories instead?{' '}
+            <a href="/services/creator-factory-tour/">Start with creator factory tours</a>.
           </p>
         </div>
-        <div class="hero__media">
-          <PhotoSlot name="VETTING · ON THE FLOOR" variant="media">
-            <OnsitePhoto id="03" />
-          </PhotoSlot>
+        <div class="svc-hero__media">
+          <div class="svc-hero__frame">
+            <PhotoSlot name="VETTING · ON THE FLOOR" variant="media">
+              <OnsitePhoto id="03" eager />
+            </PhotoSlot>
+            <div class="svc-hero__caption">
+              <span class="svc-hero__caption-left">
+                <span class="svc-hero__caption-dot" aria-hidden="true"></span>
+                5 checks · 20+ evidence signals
+              </span>
+              <span>0% kickbacks</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2 · TrustBar — counts of steps, not marketing claims -->
-  <TrustBar
-    light
-    class="section--tight"
-    items={[
-      { figure: '05', label: 'Checks per factory' },
-      { figure: '20', unit: '+', label: 'Documents & signals reviewed' },
-      { figure: '00', label: 'Commission taken from suppliers' },
-    ]}
-    foot="These three are counts of steps, not marketing claims — you can read every one of them on this page. We deliberately do not publish “factories verified” totals we cannot audit."
-  />
+  <!-- 2 · Architectural Ledger Strip (Counts of steps, not marketing claims) -->
+  <section class="svc-ledger" aria-label="Vetting framework metrics">
+    <div class="container">
+      <ul class="svc-ledger__grid">
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">05 · Checks per factory</span>
+          <span class="svc-ledger__v">Run in the exact same order every time—each step decides whether the next is worth taking.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">20+ · Documents &amp; floor signals</span>
+          <span class="svc-ledger__v">Registration, scope, machine arithmetic, tooling store and decision-maker presence logged in writing.</span>
+        </li>
+        <li class="svc-ledger__item">
+          <span class="svc-ledger__k">00 · Commission from suppliers</span>
+          <span class="svc-ledger__v">Counts of steps, not unverified totals—we deliberately do not invent "factories verified" numbers.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <!-- 3 · The five checks -->
+  <!-- 3 · The Five Checks (Full-Width Architectural Protocol Rows) -->
   <Section>
-    <div class="container container--md">
+    <div class="container">
       <SectionHead
-        eyebrow="The method"
-        title="Five checks, in this order."
-        lead="We run them in the same sequence every time, because each one decides whether it is worth running the next."
+        eyebrow="The protocol"
+        title="Five checks, run in this exact order."
+        lead="Steps 01–02 run remotely before you book flights; Steps 03–05 happen on the production floor."
       />
-      <ProcessSteps
-        items={[
-          {
-            n: '01',
-            code: 'VET-01',
-            title: 'Business licence and legal status',
-            body: 'Before anything else we pull the company’s registration record and read the fields that matter, not just the licence photo they send you.',
-            evidence: [
-              'Unified Social Credit Code checked against the national enterprise credit register',
-              'Registered capital, establishment date and operating status — whether the entity is still active',
-              'Legal representative name, and whether the person you are talking to is that person',
-              'Whether the legal entity name would match the beneficiary name on a bank transfer later',
-            ],
-          },
-          {
-            n: '02',
-            code: 'VET-02',
-            title: 'Registered scope versus registered address',
-            body: 'A company can be legally real and still not manufacture anything. The gap between what it says it makes and where it says it makes it is where most trading companies show up.',
-            evidence: [
-              'Registered business scope — does it list production and manufacturing, or only wholesale and retail?',
-              'Registered address compared with the address they want to take you to',
-              'Whether the address resolves to an industrial plot or to an office floor in a commercial building',
-              'Whether multiple “factories” they offer share one registered address',
-            ],
-          },
-          {
-            n: '03',
-            code: 'VET-03',
-            title: 'Capacity and equipment, arithmetically',
-            body: 'Claimed output is easy to say and easy to test. We check whether the floor, the headcount and the machine list can physically produce what they quoted.',
-            evidence: [
-              'Machine list with counts, and whether those machines are the ones that make your product',
-              'Shift pattern and working days per month, multiplied against per-unit cycle time',
-              'Floor area against stated output — a surprisingly reliable smell test',
-              'Recent production evidence: order book, utility records, or a line actually running during the visit',
-            ],
-          },
-          {
-            n: '04',
-            code: 'VET-04',
-            title: 'Walking the floor',
-            body: 'This step only exists because it is easy to be polite and be fooled. We look for the specific things that separate a plant from a showroom with a good speaker.',
-            evidence: [
-              'The tooling and mould store — a real maker keeps its own tooling, marked and traceable',
-              'Raw material and work-in-progress inventory, not only finished samples',
-              'Worker count and line activity at the hour we arrive, not at the hour they prefer',
-              'Incoming goods labelling, which often reveals who actually made the parts',
-            ],
-          },
-          {
-            n: '05',
-            code: 'VET-05',
-            title: 'Somebody who can say yes',
-            body: 'A visit without a decision-maker produces photos and no quotes. We treat “the boss is travelling” as a failed visit and say so in the report.',
-            evidence: [
-              'Production manager or owner physically present for the meeting, not only a sales representative',
-              'Can they quote tooling lead time and MOQ without calling someone else?',
-              'Do they know their own tolerances, defects rates and scrap handling?',
-              'Written confirmation of who signs the contract and who receives payment',
-            ],
-          },
-        ]}
-      />
+      <ol class="vet-steps">
+        {vetChecks.map((step) => (
+          <li class="vet-step">
+            <div class="vet-step__meta">
+              <span class="vet-step__num">{step.n}</span>
+              <span class="vet-step__code">{step.code}</span>
+            </div>
+            <div>
+              <h3 class="vet-step__title">{step.title}</h3>
+              <p class="vet-step__body">{step.body}</p>
+            </div>
+            <ul class="vet-step__evidence">
+              {step.evidence.map((ev) => (
+                <li>
+                  <Icon name="check" size={14} />
+                  <span>{ev}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
       <p class="u-mt-6">
-        The signals behind these checks are in the <a href="/guides/factory-vs-trading-company-china/">factory versus trading company</a> guide,
-        and the same checks feed the <a href="/tools/factory-visit-scorecard/">factory visit scorecard</a>.
+        <a class="link-arrow" href="/tools/factory-visit-scorecard/">
+          Score up to three suppliers yourself with our free comparison scorecard
+          <Icon name="arrow" size={14} />
+        </a>
       </p>
     </div>
   </Section>
 
-  <!-- 4 · Factory vs trading company signals -->
+  <!-- 4 · Factory vs. Trading Company Pattern Recognition -->
   <Section alternate>
     <div class="container">
       <SectionHead
         eyebrow="Pattern recognition"
         title="What the difference actually looks like."
-        lead="None of these signals proves anything alone. Three or four together is usually enough to decide whether to spend a day visiting."
+        lead="No single signal proves everything on its own. Three or four together are usually enough to decide whether a factory deserves a travel day."
       />
       <ComparisonTable
         caption="Typical signals of a real factory versus a trading company"
@@ -193,14 +274,14 @@ const wa = waLink('Hi, I would like to check whether a Chinese supplier is a rea
             label: 'Registered address',
             values: [
               'Matches the production site',
-              'Office address, or several “factories” share one',
+              'Office address, or several "factories" share one',
             ],
           },
           {
             label: 'Tooling and mould store',
             values: [
               'Exists, labelled, traceable to customers',
-              'Cannot be shown, or “kept at a partner plant”',
+              'Cannot be shown, or "kept at a partner plant"',
             ],
           },
           {
@@ -228,146 +309,86 @@ const wa = waLink('Hi, I would like to check whether a Chinese supplier is a rea
             label: 'Technical answers',
             values: [
               'Answered by the production manager',
-              'Every question needs “checking with the factory”',
+              'Every question needs "checking with the factory"',
             ],
           },
         ]}
-        footnote="These are patterns observed on visits, not a certification. We publish them because teaching you to spot them costs us nothing and makes our actual on-site work easier to trust."
+        footnote="Observed patterns from on-site visits, not a formal certification. A vetting pass is a visit-level check, not a lab test or ISO audit."
       />
       <p class="u-mt-6">
-        A vetting pass is a visit-level check, not <a href="/guides/factory-visit-vs-audit-vs-inspection/">an audit or an inspection</a> — the three answer different questions.
+        <a class="link-arrow" href="/guides/factory-visit-vs-audit-vs-inspection/">
+          Read: Factory visit vs. compliance audit vs. pre-shipment inspection
+          <Icon name="arrow" size={14} />
+        </a>
       </p>
     </div>
   </Section>
 
-  <!-- 5 · Red flags -->
-  <Section>
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Walk-away list"
-        title="Red flags we treat as the end of the conversation."
-      />
-      <RedFlags
-        items={[
-          '<b>Refuses any live or unedited video of the floor</b> before you commit to a visit',
-          '<b>The registered address is not where they want to take you</b>, and the explanation keeps changing',
-          '<b>No production equipment in any photo, ever</b> — only showroom and catalogue images',
-          '<b>Quoted far below comparable suppliers</b> for a specification described as identical',
-          '<b>Payment details do not match the licence entity</b>, or a personal account is requested',
-          '<b>Scope of business lists trading only</b> while they describe themselves as the manufacturer',
-          '<b>Pressure to place the deposit now</b> to “lock the line”, before any visit has happened',
-        ]}
-        foot={{
-          href: '/services/brand-sourcing-visit/',
-          label: 'See how this fits into a sourcing visit',
-        }}
-      />
-      <p class="u-mt-6">
-        If the supplier is one you already hold on a list, this is what an <a href="/services/existing-supplier-visits/">existing-supplier visit</a> runs.
-      </p>
-    </div>
-  </Section>
-
-  <!-- 6 · Caveat -->
-  <Section alternate>
-    <div class="container container--md">
-      <Caveat
-        title="What this method cannot tell you"
-        body="A vetting pass is a snapshot taken on one day, by people who are trying hard but who are not auditors. Saying this plainly is cheaper than pretending otherwise."
-        items={[
-          'We cannot promise a factory is problem-free. We can report exactly which five checks it passed and failed.',
-          'We do not audit financial health, full labour compliance, or whether a certificate is honoured in practice.',
-          'We are not a certification body. We issue no certificates and none of our reports are a substitute for one.',
-          'We cannot know what a factory does after we leave. Repeat visits exist for that reason.',
-          'Steps 03 to 05 need somebody physically present. Anyone offering a full factory verification purely remotely is guessing.',
-          'If a supplier refuses two of the five steps, we report it — we do not quietly drop the issue to keep the trip moving.',
-        ]}
-      />
-      <p class="u-mt-6">
-        The method travels to whichever <a href="/destinations/">cluster</a> your supplier sits in.
-      </p>
-    </div>
-  </Section>
-
-  <!-- 7 · Download gate.
-       The section owns the #checklist-download anchor (the page's "Get the
-       checklist" button jumps here); DownloadGate defaults to the same id, so it
-       is given its own — two elements sharing an id is invalid HTML and makes
-       the anchor target ambiguous. -->
-  <Section id="checklist-download">
-    <div class="container container--md">
-      <SectionHead
-        eyebrow="Take it with you"
-        title="The checklist, in the order we run it."
-        lead="The five steps and their twenty evidence checks, the eight factory-versus-trading signals, and the walk-away list — written so you can use them even if you never book us."
-      />
-      <DownloadGate id="checklist-download-form" />
-    </div>
-  </Section>
-
-  <!-- 8 · FAQ -->
-  <Section alternate>
-    <div class="container container--md">
-      <SectionHead eyebrow="Practical questions" title="How people use this page." />
-      <FAQ
-        items={[
-          {
-            q: 'How long does a vetting pass take?',
-            a: [
-              'Steps 01 and 02 take one to two working days if the company details are clear. The full five-step check including the site visit usually adds two to three days. We tell you which parts are done before you decide anything.',
-            ],
-          },
-          {
-            q: 'Can you vet a supplier without going there?',
-            a: [
-              'Partly. Registration checks, scope and address comparison can be run remotely and catch a large share of trading companies. Equipment, floor activity and the decision-maker cannot be confirmed without being there, and we will not claim they were.',
-            ],
-          },
-          {
-            q: 'Do you take commission from factories?',
-            a: [
-              'Never. That is the point of the service. If we could earn more by steering you into a factory, nothing else on this page would be worth reading.',
-            ],
-          },
-          {
-            q: 'What happens when a supplier fails?',
-            a: [
-              'You get the failed step named, the evidence we saw, and — where we can — alternative suppliers in the same cluster that we have walked ourselves.',
-            ],
-          },
-          {
-            q: 'Can you verify ISO or BSCI certificates?',
-            a: [
-              'We can check a certificate number against the issuing registry and confirm the entity name matches. That is not the same as a compliant production line, and we will say so rather than let a certificate stand in for due diligence.',
-            ],
-          },
-          {
-            q: 'Will you vet a factory I found myself?',
-            a: [
-              'Yes, and it is one of the more useful things we do. Send the company name and anything they have sent you.',
-            ],
-          },
-        ]}
-      />
-    </div>
-  </Section>
-
-  <!-- 9 · Related -->
+  <!-- 5 · Walk-Away Red Flags vs. Honest Method Limits (Two-Column Split) -->
   <Section>
     <div class="container">
-      <SectionHead eyebrow="Where to next" title="Apply the method somewhere specific." />
-      <RelatedNav
-        items={[
-          { k: 'Destinations', t: 'Yiwu', href: '/destinations/yiwu/' },
-          { k: 'Destinations', t: 'Shenzhen', href: '/destinations/shenzhen/' },
-          {
-            k: 'Destinations',
-            t: 'Guangzhou / Dongguan',
-            href: '/destinations/guangzhou-dongguan/',
-          },
-          { k: 'Service', t: 'Brand sourcing visit', href: '/services/brand-sourcing-visit/' },
-        ]}
+      <SectionHead
+        eyebrow="Risk & honesty"
+        title="Walk-away red flags—and what this method cannot tell you."
+        lead="Knowing when to drop a supplier is half the job; knowing where commercial verification stops is the other half."
       />
+      <div class="svc-boundaries">
+        <div class="svc-panel svc-panel--warn">
+          <p class="svc-panel__kicker">Walk-away list</p>
+          <h3 class="svc-panel__title">Red flags that end the conversation</h3>
+          <ul class="svc-panel__list">
+            {redFlags.map((flag) => (
+              <li>
+                <span class="svc-panel__flag" aria-hidden="true"></span>
+                <span>{flag}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="svc-panel svc-panel--dont">
+          <p class="svc-panel__kicker">Honest limits</p>
+          <h3 class="svc-panel__title">What a vetting pass cannot prove</h3>
+          <ul class="svc-panel__list">
+            {methodLimits.map((limit) => (
+              <li>
+                <span class="svc-panel__dash" aria-hidden="true"></span>
+                <span>{limit}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6 · Download Checklist + Flat Editorial FAQ + Explore Strip -->
+  <Section alternate id="checklist-download">
+    <div class="container">
+      <SectionHead
+        eyebrow="Take it with you"
+        title="Download the 5-step factory vetting checklist."
+        lead="All five steps, twenty evidence checks, eight factory-vs-trading signals and the walk-away list—written so you can use them even if you never book us."
+      />
+      <div class="svc-download">
+        <DownloadGate id="checklist-download-form" />
+      </div>
+
+      <div style="margin-top: var(--space-12);">
+        <SectionHead eyebrow="Practical questions" title="How buyers use this vetting method." />
+        <div class="svc-faq">
+          <FAQ items={faqs} />
+        </div>
+      </div>
+
+      <nav class="svc-explore" aria-label="Apply this method">
+        <span class="svc-explore__label">Apply the method</span>
+        <ul class="svc-explore__links">
+          <li><a href="/services/existing-supplier-visits/">Visit existing suppliers <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/services/brand-sourcing-visit/">Brand sourcing visit <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/destinations/yiwu/">Yiwu cluster <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/destinations/shenzhen/">Shenzhen cluster <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
     </div>
   </Section>
 </BaseLayout>

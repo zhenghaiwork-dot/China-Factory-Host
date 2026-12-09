@@ -1,0 +1,16 @@
+---
+import EditorialGuide from '../../../components/EditorialGuide.astro';
+import * as document from '../../../data/editorial/shenzhen-tech-tour.md';
+---
+<EditorialGuide
+  document={document}
+  category="Hardware & factory visit guide"
+  quickLabel="Jump to"
+  quickLinks={[
+    { slug: 'three-layers-of-a-shenzhen-tech-visit', text: 'Three layers' },
+    { slug: 'sample-itineraries', text: '2–3 day itineraries' },
+    { slug: 'permissions-ndas-and-filming', text: 'NDAs & filming' },
+    { slug: 'getting-to-shenzhen', text: 'Getting there' },
+    { slug: 'shenzhen-vs-shanghai-vs-hangzhou', text: 'City comparison' },
+  ]}
+/>

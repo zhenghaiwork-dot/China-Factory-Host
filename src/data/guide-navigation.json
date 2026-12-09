@@ -197,6 +197,10 @@
     ],
     "shenzhen-electronics-market-huaqiangbei": [
       {
+        "label": "Shenzhen tech tour: 2–3 day hardware and factory visit guide",
+        "href": "/guides/shenzhen-tech-tour/"
+      },
+      {
         "label": "Guangzhou bag markets sourcing guide",
         "href": "/guides/guangzhou-bag-market/"
       },
@@ -207,6 +211,24 @@
       {
         "label": "Shenzhen electronics sourcing and factory visits",
         "href": "/destinations/shenzhen/"
+      }
+    ],
+    "shenzhen-tech-tour": [
+      {
+        "label": "Shenzhen electronics markets and Huaqiangbei guide",
+        "href": "/guides/shenzhen-electronics-market-huaqiangbei/"
+      },
+      {
+        "label": "Shenzhen electronics sourcing and factory visits",
+        "href": "/destinations/shenzhen/"
+      },
+      {
+        "label": "Electronics and smart hardware factory visits",
+        "href": "/industries/electronics-smart-hardware/"
+      },
+      {
+        "label": "Factory filming support for creators",
+        "href": "/services/creator-factory-tour/"
       }
     ],
     "best-time-to-visit-china-sourcing": [

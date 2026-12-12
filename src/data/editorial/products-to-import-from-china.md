@@ -63,6 +63,8 @@ This guide does not quote margins, freight prices, or inspection fees. These dep
 
 ### Build a specification before you request a quote
 
+For a custom molded part, use the [injection molding tooling guide](/industries/injection-molding-tooling/) to document steel, mold ownership and trial acceptance before requesting a tooling quote.
+
 Write down what you are buying in measurable terms: materials, dimensions, weight, capacity, colour references, performance targets, and the tests the product must pass. Attach this to your purchase order. A written specification is the basis for quality inspection, for resolving disputes, and for comparing suppliers fairly.
 
 ### Start small and test

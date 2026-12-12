@@ -90,8 +90,3 @@ We provide visit accompaniment and transport coordination, not sourcing or purch
 ## Plan an Eyewear Factory Visit
 
 [Send your dates, starting city and what you want to see](/contact/): a lens line, a frame workshop or finished sunglasses production. Include a reference sample, specification or factory address if you have one. For sunglasses, tell us the intended sales market and which sample or test documents you want to review.
-
-## Related reading
-
-- [Yiwu Market Map and District Guide](/guides/yiwu-market-map/) for comparing ready-stock optical goods.
-- [How to plan a China factory visit](/guides/how-to-plan-a-china-factory-visit/) for preparing appointments and sample checks.

@@ -67,6 +67,8 @@ The floor lists below follow the online market directory. Photographed signs can
 
 ### District 2 – Bags, Hardware & Electronics
 
+For custom bags or repeat production, compare [China’s bag and luggage manufacturing regions](/industries/bags-luggage/) before arranging factory visits.
+
 **Floor Breakdown**:
 - **1F**: Bags & luggage, umbrellas, raincoats
 - **2F**: Hardware tools & accessories, electrical products, locks, vehicle accessories
@@ -79,6 +81,8 @@ The floor lists below follow the online market directory. Photographed signs can
 <div class="guide-photo-pair"><figure class="guide-figure"><a href="/images/guides/yiwu-market-map/district-2-hardware.webp" target="_blank" rel="noopener" aria-label="View full-size image: Hand tools and hardware displayed on the walls and counter of a Yiwu Market booth"><img src="/images/guides/yiwu-market-map/district-2-hardware.webp" alt="Hand tools and hardware displayed on the walls and counter of a Yiwu Market booth" width="1076" height="865" loading="lazy" decoding="async" /></a><figcaption>Hand-tool samples and hardware displays. <a href="/images/guides/yiwu-market-map/district-2-hardware.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure><figure class="guide-figure"><a href="/images/guides/yiwu-market-map/hardware-tool-sets.webp" target="_blank" rel="noopener" aria-label="View full-size image: Socket sets and hand-tool kits in open carrying cases at a Yiwu market shop"><img src="/images/guides/yiwu-market-map/hardware-tool-sets.webp" alt="Socket sets and hand-tool kits in open carrying cases at a Yiwu market shop" width="690" height="555" loading="lazy" decoding="async" /></a><figcaption>Tool kits make it easier to compare the contents of competing sets. <a href="/images/guides/yiwu-market-map/hardware-tool-sets.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></div>
 
 ### District 3 – Stationery, Cosmetics & Apparel Accessories
+
+If you need lenses, frames or tested finished sunglasses for production orders, see the [China eyewear manufacturing guide](/industries/eyewear/).
 
 **Floor Breakdown**:
 - **B1 (Basement)**: New Year paintings, calendars, couplets (seasonal)
@@ -93,6 +97,8 @@ The floor lists below follow the online market directory. Photographed signs can
 <div class="guide-photo-pair"><figure class="guide-figure"><a href="/images/guides/yiwu-market-map/district-3-eyeglasses.webp" target="_blank" rel="noopener" aria-label="View full-size image: Wall-mounted eyeglass and sunglass displays at Cheng Xin Glasses in Yiwu market"><img src="/images/guides/yiwu-market-map/district-3-eyeglasses.webp" alt="Wall-mounted eyeglass and sunglass displays at Cheng Xin Glasses in Yiwu market" width="690" height="555" loading="lazy" decoding="async" /></a><figcaption>Eyewear samples arranged by style. <a href="/images/guides/yiwu-market-map/district-3-eyeglasses.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure><figure class="guide-figure"><a href="/images/guides/yiwu-market-map/eyewear-display-counter.webp" target="_blank" rel="noopener" aria-label="View full-size image: Sunglasses on illuminated shelves and eyeglass frames in a display counter"><img src="/images/guides/yiwu-market-map/eyewear-display-counter.webp" alt="Sunglasses on illuminated shelves and eyeglass frames in a display counter" width="1076" height="865" loading="lazy" decoding="async" /></a><figcaption>Record the model reference alongside each sample photograph. <a href="/images/guides/yiwu-market-map/eyewear-display-counter.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure></div>
 
 ### District 4 – Socks, Apparel & Daily Necessities
+
+For custom hosiery or to inspect production, use the [Zhuji and Datang sock factory visit guide](/destinations/zhuji-datang/).
 
 **Floor Breakdown**:
 - **1F**: Socks, leggings

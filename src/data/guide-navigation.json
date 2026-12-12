@@ -272,6 +272,48 @@
         "label": "Plan a China factory visit",
         "href": "/guides/how-to-plan-a-china-factory-visit/"
       }
+    ],
+    "bags-luggage": [
+      {
+        "label": "Guangzhou bag markets sourcing guide",
+        "href": "/guides/guangzhou-bag-market/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "Guangzhou and Dongguan supplier visits",
+        "href": "/destinations/guangzhou-dongguan/"
+      }
+    ],
+    "eyewear": [
+      {
+        "label": "Yiwu market map for ready-stock optical goods",
+        "href": "/guides/yiwu-market-map/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "How to plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
+    ],
+    "injection-molding-tooling": [
+      {
+        "label": "Electronics and smart hardware factory visits",
+        "href": "/industries/electronics-smart-hardware/"
+      },
+      {
+        "label": "Product selection and specifications for importers",
+        "href": "/guides/products-to-import-from-china/"
+      },
+      {
+        "label": "How to plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
     ]
   }
 }

@@ -71,6 +71,8 @@ We provide visit accompaniment and private car coordination, not sourcing or pur
 
 ## Related reading
 
+For a ready-stock comparison before commissioning production, see the [Yiwu Market Map and District Guide](/guides/yiwu-market-map/).
+
 - [Zhejiang manufacturing destinations](/destinations/zhejiang/)
 - [Textiles and fabrics supplier checks](/industries/textiles-fabrics/)
 - [How to plan a China factory visit](/guides/how-to-plan-a-china-factory-visit/)

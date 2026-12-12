@@ -325,6 +325,8 @@ Keqiao hosts China Textile City, the largest concentration of dedicated fabric m
 
 ### Foshan and Shunde: furniture
 
+For lighting on the same fit-out project, set aside a separate day and use the [Guzhen lighting market guide](/guides/guzhen-lighting-market/).
+
 For showroom comparisons, a two-day route and sample checks, use our [Foshan furniture market and tiles guide](/guides/foshan-furniture-market/).
 
 Two nearby towns play different roles.

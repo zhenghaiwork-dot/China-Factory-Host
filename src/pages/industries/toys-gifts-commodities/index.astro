@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import IndustryPage from '../../../components/IndustryPage.astro';
 import { waLink } from '../../../data/site.ts';
 
-const title = "China Toy and Gift Sourcing: Supplier Visits and Checks";
+const title = "China Toy Manufacturers: Visits and Checks";
 const description =
-  'EN71, ASTM F963 and CPSIA basics for Chinese toy suppliers, Christmas-order seasonality, and what to check on a toys factory visit.';
+  'Find and check China toy manufacturers in Chenghai (Shantou) and Dongguan. Compliance checks, MOQs and tooling, plus how to plan a supplier visit.';
 
 const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to check suppliers on site.');
 ---
@@ -29,32 +31,31 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
   }}
 >
   <IndustryPage
-    strip
-    slotName="TOYS INJECTION FLOOR"
-    h1="China Toy and Gift Sourcing: Supplier Visits and Checks"
+    centered
+    h1="China Toy Manufacturers and Gift Suppliers: Visits and Checks"
     lead="Identify the product, age group and destination market before comparing suppliers. Review materials, production arrangements and relevant testing records during the visit."
-    audience="For buyers: the highest-liability category most first-time importers touch — an emailed certificate satisfies none of the mandatory standards. For creators: the clusters are organised and film well."
+    audience="For buyers: compare production roles and verify that test records match the product. For creators: confirm filming access with each supplier."
     micro={[
       'EN71 / ASTM F963 / CPSIA basics',
       'Strong Christmas-order seasonality',
-      'Yiwu + Dongguan supply split',
+      'Chenghai (Shantou) and Dongguan factory clusters',
     ]}
     ctaLabel="Plan a toys & gifts factory visit"
     why={[
-      'Toys are the highest-liability consumer category most buyers touch. Your target market has mandatory requirements, and none of them are satisfied by a PDF a supplier emails you.',
+      'Toys are a regulated consumer category. Match the relevant testing and conformity documents to the exact product and destination market.',
       'Two things make this category hard from abroad. First, a <a href="/guides/factory-vs-trading-company-china/">trading company</a> can produce a certificate that belongs to someone else. Second, a certificate tells you about a sample that was submitted — not about the hundred thousand units currently being packed.',
       'Commodity gift categories carry the same <a href="/who-we-help/brand-founders/">licensing</a> trap: a plush toy in a recognisable shape, or packaging carrying artwork nobody has the rights to.',
-      'The upside is that Chinese toy clusters are excellent and well-organised. Shantou and <a href="/destinations/guangzhou-dongguan/">Dongguan</a> produce for most of the world. Problems come from picking suppliers remotely, not from the country.',
+      'Chenghai and Dongguan bring several production stages close together. Confirm which stages your supplier actually runs, including any work done at a different address.',
     ]}
     chainLead="Toys are usually more fragmented than buyers expect — know which supplier does which step."
     chain={[
       {
         k: 'Plastic toy factories',
-        v: 'Injection moulding, painting and assembly — Dongguan and Shantou dominate.',
+        v: 'Injection moulding, painting and assembly are key stages to compare in Chenghai and Dongguan.',
       },
       {
         k: 'Plush manufacturers',
-        v: 'Cutting, sewing, stuffing and needle detection. Testing requirements differ sharply for items aimed at younger children.',
+        v: 'Cutting, sewing, stuffing and needle detection. Chashan in Dongguan is a starting point for plush. Testing requirements differ sharply for items aimed at younger children.',
       },
       {
         k: 'Wooden toys',
@@ -70,13 +71,14 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
       },
     ]}
     checks={[
-      'Does the factory have recent third-party test reports for the specific product — not a catalogue certificate from a different item?',
+      'Check that the model, product photos, test date and named business match the quoted toy and its manufacturing arrangements.',
       'Is the report dated within the window your retailer or regulator expects?',
       'Age grading stated, with small-parts and sharp-point considerations addressed for that age band.',
-      'Needle-detection and metal-detection equipment present and running, for plush especially.',
+      'For plush, ask where needle detection happens, how the detector is checked and whether recent detection logs are available.',
       'Paint and coating processes checked for what is actually being applied, not what the specification says.',
-      'Whether any part is subcontracted — outsourced painting is common and is where coating compliance usually breaks.',
+      'Ask which stages are subcontracted. For outsourced painting, ask who applies the coating, which test records cover it and how incoming parts are checked.',
       'Licensing paperwork present if designs use third-party characters or artwork.',
+      'Confirm whether the supplier moulds, assembles or trades, and which stages it performs at the site you will visit.',
     ]}
     numbers={[
       {
@@ -85,7 +87,7 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
       },
       {
         k: 'New tooling',
-        v: 'A new injection tool is a separate, significant cost. Stock shapes avoid it entirely.',
+        v: 'A new injection tool is a separate, significant cost. Agree on tooling ownership in writing. Ask which stock shapes can use an existing mould.',
       },
       {
         k: 'Sampling',
@@ -97,15 +99,15 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
       },
       {
         k: 'Christmas production',
-        v: 'Peak build typically July–September for the Western season — the same calendar as the <a href="/destinations/yiwu/">Yiwu</a> Christmas rush. Visiting in that window means busy floors and poor access.',
+        v: 'Peak build typically July–September for the Western season — the same calendar as the <a href="/destinations/yiwu/">Yiwu</a> Christmas rush. Confirm access early and agree on sampling, testing, inspection and non-conformance terms before the production run.',
       },
     ]}
     numberNote="Treat every figure here as a starting question rather than an answer. Toy MOQs move with tooling, print setup and packaging complexity far more than with unit economics."
     complianceTitle="Mandatory standards by destination market"
     compliance={[
-      'European Union: EN71 series covering mechanical and physical properties, flammability and migration of certain elements, plus REACH obligations and CE marking.',
-      'United States: ASTM F963 covering mechanical hazards and heavy metals in substrates and coatings, plus CPSIA requirements including tracking labels and third-party testing by an accredited laboratory.',
-      'United Kingdom: UKCA marking with substantially retained EN71-based requirements.',
+      'European Union: The Toy Safety Directive 2009/48/EC remains the main regime during the transition. Check the relevant EN 71 standards, other applicable chemical restrictions and CE marking. Regulation (EU) 2025/2509 generally applies from 1 August 2030 and introduces a digital product passport.',
+      'United States: Check applicable ASTM F963 sections under 16 CFR Part 1250. For toys intended primarily for children aged 12 or younger, check CPSIA obligations, including a Children’s Product Certificate, tracking labels and required testing by a CPSC-accepted laboratory.',
+      'Great Britain: Check the Toys (Safety) Regulations 2011 and the conformity assessment route for CE or UKCA marking. Northern Ireland has separate guidance.',
       'Packaging and labelling: age warnings, material content and traceability markings differ by market and are part of what gets inspected.',
       'Electrical toys add their own requirements on top of the toy standard.',
     ]}
@@ -133,5 +135,52 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
       { k: 'Industry', t: 'Beauty & packaging', href: '/industries/beauty-packaging/' },
       { k: 'Trust', t: 'How we vet factories', href: '/about/how-we-vet-factories/' },
     ]}
-  />
+  >
+    <Section slot="regions">
+      <div class="container container--md">
+        <SectionHead center title="Where China's toy manufacturers are based" />
+        <div class="prose stack">
+          <h3>Chenghai, Shantou</h3>
+          <p>Start in Chenghai for plastic toys such as building blocks, early-learning toys and remote-control products. Compare mould development, injection and assembly, and confirm which stages are carried out at the address you plan to visit.</p>
+          <h3>Dongguan</h3>
+          <p>Consider Shipai for designer and collectible toys. For other plastic toys, confirm the exact town and production address before setting a <a href="/destinations/guangzhou-dongguan/">Guangzhou and Dongguan factory itinerary</a>. Check how closely the sample follows the design and who owns the character or artwork rights.</p>
+          <h3>Plush toy manufacturers in Chashan, Dongguan</h3>
+          <p>For soft toys, compare fabric, filling, seam construction, needle detection and test records for the intended age group. Ask to see the stages that will be used for your order.</p>
+          <h3>How the areas compare</h3>
+          <ul class="spec-list clean">
+            <li><span class="spec-list__k">Chenghai</span><span class="spec-list__v">Plastic toys. Confirm mould ownership and which steps the supplier runs in-house.</span></li>
+            <li><span class="spec-list__k">Dongguan, including Shipai</span><span class="spec-list__v">Designer and collectible toys. Confirm the site, design fidelity and licensing.</span></li>
+            <li><span class="spec-list__k">Chashan</span><span class="spec-list__v">Plush toys. Confirm needle detection, fabric and filling specifications, and age-specific testing.</span></li>
+          </ul>
+          <h3>Choosing where to start</h3>
+          <p>Use the factory clusters for custom orders and production checks. If you need stock toys, small gifts or mixed quantities, start with the <a href="/destinations/yiwu/">Yiwu wholesale market</a>. Ask the seller who makes each item you shortlist before scheduling a factory visit.</p>
+        </div>
+      </div>
+    </Section>
+    <div slot="additional-content">
+      <Section>
+        <div class="container container--md">
+          <SectionHead center title="Questions buyers ask about China toy manufacturers" />
+          <div class="prose stack">
+            <h3>Where should I look for toy manufacturers in China?</h3>
+            <p>Chenghai is a starting point for plastic toys. Look to Dongguan for designer toys and to Chashan, a town in Dongguan, for plush.</p>
+            <h3>Is a wholesale-market toy supplier a manufacturer?</h3>
+            <p>Ask who moulds, sews, paints and assembles the product, and which of those steps happen at the supplier’s own premises.</p>
+            <h3>Does every Chenghai supplier have its own injection factory?</h3>
+            <p>Suppliers can outsource mould development or injection moulding. Confirm who performs and checks each stage before locking in a visit.</p>
+            <h3>Can a supplier’s certificate prove my toy is compliant?</h3>
+            <p>Check the report against the exact model, materials and production arrangements. Confirm which tests and conformity documents your destination requires before placing an order.</p>
+            <h3>Regional and regulatory sources</h3>
+            <ul>
+              <li><a href="https://www.shantou.gov.cn/tcj/tpxw/content/post_2540586.html">Shantou municipal government: Chenghai toy manufacturing</a></li>
+              <li><a href="https://www.dg.gov.cn/zwgk/zfxxgkml/csz/qt/gzdt/content/post_4586862.html">Dongguan municipal government: Chashan plush toy cluster</a></li>
+              <li><a href="https://eur-lex.europa.eu/eli/reg/2025/2509/oj/eng">EUR-Lex: Regulation (EU) 2025/2509</a></li>
+              <li><a href="https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety">CPSC: Toy safety business guidance</a></li>
+              <li><a href="https://www.gov.uk/government/publications/toys-safety-regulations-2011/toys-safety-regulations-2011-great-britain">GOV.UK: Toys (Safety) Regulations 2011 for Great Britain</a></li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+    </div>
+  </IndustryPage>
 </BaseLayout>

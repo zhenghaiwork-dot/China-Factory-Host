@@ -17,7 +17,7 @@ export interface Spec { k: string; v: string; }
 export interface Rel { k: string; t: string; href: string; }
 
 interface Props {
-  slotName: string;
+  slotName?: string;
   strip?: boolean;
   /* wps.com grammar (docs/visual-grammar-wps.md): centered hero with a
      full-width 21:9 banner, centered section headings, generous air.
@@ -47,7 +47,7 @@ interface Props {
 }
 const c = Astro.props;
 const ctr = c.centered === true;
-const heroPhoto = pickPhoto(c.slotName);
+const heroPhoto = c.slotName ? pickPhoto(c.slotName) : undefined;
 ---
 {/* The wrapper carries .ind-ctr ONLY in centered mode. Every centered-mode
     rule in the <style> below is gated on it, so the other industry pages are
@@ -74,11 +74,11 @@ const heroPhoto = pickPhoto(c.slotName);
           {c.micro.map((m) => <li>{m}</li>)}
         </ul>
       </div>
-      <div class="hero__media hero__banner">
+      {c.slotName && <div class="hero__media hero__banner">
         <PhotoSlot name={`IND · ${c.slotName}`} variant="strip">
           <OnsitePhoto id={heroPhoto} eager sizes="(max-width: 720px) 100vw, 100vw" />
         </PhotoSlot>
-      </div>
+      </div>}
     </div>
   </section>
 ) : (
@@ -109,6 +109,8 @@ const heroPhoto = pickPhoto(c.slotName);
     </div>
   </section>
 )}
+
+<slot name="regions" />
 
 <Section>
   <div class="container container--md">
@@ -204,6 +206,8 @@ const heroPhoto = pickPhoto(c.slotName);
     />
   </div>
 </Section>
+
+<slot name="additional-content" />
 
 <Section>
   <div class="container">

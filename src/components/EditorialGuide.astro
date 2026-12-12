@@ -8,8 +8,9 @@ const isTravelHub = slug === 'travel-essentials';
 const categoryCrumb = travel
   ? { href: '/guides/travel-essentials/', label: 'Travel essentials' }
   : { href: '/guides/#markets-and-products', label: 'Markets and product selection' };
-const crumbs = [{ href: '/guides/', label: 'Guides' }];
-if (!isTravelHub) crumbs.push(categoryCrumb);
+const industry = Astro.props.industry === true;
+const crumbs = industry ? [{ href: '/industries/', label: 'Industries' }] : [{ href: '/guides/', label: 'Guides' }];
+if (!industry && !isTravelHub) crumbs.push(categoryCrumb);
 const related = navigation.related[slug as keyof typeof navigation.related] ?? [];
 const { document, quickLinks = [], quickLabel = 'Explore topics', category = 'Sourcing guide' } = Astro.props;
 const { compiledContent, frontmatter, getHeadings } = document;
@@ -36,7 +37,7 @@ const chapters = headings.filter(h => h.depth === 2);
 const cities = quickLinks;
 const updated = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(frontmatter.updated));
 ---
-<BaseLayout title={frontmatter.title} description={frontmatter.description} current={frontmatter.title} crumbs={crumbs} cta={false}>
+<BaseLayout title={frontmatter.title} description={frontmatter.description} current={frontmatter.title} crumbs={crumbs} active={industry ? "industries" : undefined} article={industry ? { title: frontmatter.title, description: frontmatter.description, datePublished: frontmatter.updated } : undefined} cta={false}>
   <div class="market-guide">
     <header class="market-hero" id="article-top">
       <div class="market-meta"><span>{category}</span><span>Updated {updated}</span></div>

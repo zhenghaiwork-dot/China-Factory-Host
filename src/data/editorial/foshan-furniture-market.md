@@ -92,7 +92,7 @@ If you source building materials, consider aligning your trip with **CeramBath (
 
 ### Extended Multi-Day Options
 - **3-Day Foshan Deep Dive**: Day 1 Lecong furniture comparison → Day 2 Longjiang factory visits → Day 3 Nanzhuang tiles & sanitary ware.
-- **5-Day Canton Fair + Foshan Route**: 2 days at the Canton Fair → 2 days in Foshan (furniture + tiles) → 1 optional day at the Guzhen Lighting Market.
+**Buying lighting for the same hotel or fit-out project?** Set aside a separate day for the [Guzhen Lighting Market](/guides/guzhen-lighting-market/) in Zhongshan. Bring the same room plans and finish samples, plus your fixture schedule. If you only have two days, choose furniture or tiles and sanitary ware for your Foshan day, then leave a full day for lighting showrooms or confirmed factory visits in Guzhen.
 
 ## 5. Quality Checks, MOQs & Shipping Consolidation
 

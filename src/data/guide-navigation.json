@@ -258,6 +258,20 @@
         "label": "Foshan and Shunde supplier visits",
         "href": "/destinations/foshan-shunde/"
       }
+    ],
+    "guzhen-lighting-market": [
+      {
+        "label": "Foshan furniture market and tiles guide",
+        "href": "/guides/foshan-furniture-market/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "Plan a China factory visit",
+        "href": "/guides/how-to-plan-a-china-factory-visit/"
+      }
     ]
   }
 }

@@ -30,14 +30,24 @@ If you’re going straight to a factory, route from the station to that workshop
 ## Three checks to make on a sock sample
 
 Bring a reference pair and compare each factory’s sample against it. Three simple checks can make the visit more useful than browsing racks of finished socks.
+
+### Check the boarding process
+
 Boarding is the finishing step in which a sock is placed on a shaped form. Ask to see the equipment, the forms used for different sizes, and the settings the factory uses for your type of sock. Also ask how finished dimensions are checked. The number of boarding passes alone does not tell you how the sock will hold its shape; if size stability matters, ask for a sample you can measure before and after washing.
+
+### Inspect the toe seam
+
 Look at the toe seam from the inside, where you can feel what will sit against the foot. Compare seam bulk, alignment, loose threads, and skipped stitches. Ask the factory to name the toe-closing method and confirm whether the quoted order uses the same construction as the sample. Two socks that look similar on display may feel quite different when worn.
+
+### Compare cuff recovery
+
 Stretch the cuff sideways, release it, and compare how well it returns to shape against your reference pair. This is a quick comparison, not a way to verify elastane content or long-term durability. Ask for the declared fiber percentages separately, and agree on a performance check with the supplier if cuff recovery matters to your product.
 
 
 ## Check where each production step happens
 
 Some Datang manufacturers handle several stages at one site; others knit and close the toes in-house and send work such as dyeing, boarding, or printing to specialist workshops. Ask about the production route for your order, not just what the company says it can offer.
+
 Outsourcing is not automatically a problem. The key is knowing where the work happens, who checks it, and which specification the supplier has agreed to meet.
 
 
@@ -56,6 +66,7 @@ ChinaFactoryHost helps you locate sock factories and accompanies you during mark
 A day can include the market and two or three factory stops, depending on confirmed appointments, workshop locations, and how much time you want at each site. A dedicated driver lets you move between stops without booking a separate ride at each address.
 
 We provide visit accompaniment and private car coordination, not sourcing or purchasing services. You deal directly with suppliers on quotes, samples, orders, quality checks, and shipping.
+
 [Send your visit date](/contact/), arrival station or airport, and the type of sock you want to see. Include a reference photo, specification, or factory address if you already have one.
 
 ## Related reading

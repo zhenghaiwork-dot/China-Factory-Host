@@ -244,6 +244,20 @@
         "label": "China sourcing agent or visit suppliers yourself?",
         "href": "/guides/china-sourcing-agent-vs-factory-visit/"
       }
+    ],
+    "foshan-furniture-market": [
+      {
+        "label": "Guangzhou bag markets sourcing guide",
+        "href": "/guides/guangzhou-bag-market/"
+      },
+      {
+        "label": "China wholesale markets by product",
+        "href": "/guides/china-wholesale-markets/"
+      },
+      {
+        "label": "Foshan and Shunde supplier visits",
+        "href": "/destinations/foshan-shunde/"
+      }
     ]
   }
 }

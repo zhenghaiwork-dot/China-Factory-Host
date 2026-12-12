@@ -325,6 +325,8 @@ Keqiao hosts China Textile City, the largest concentration of dedicated fabric m
 
 ### Foshan and Shunde: furniture
 
+For showroom comparisons, a two-day route and sample checks, use our [Foshan furniture market and tiles guide](/guides/foshan-furniture-market/).
+
 Two nearby towns play different roles.
 
 | | Lecong | Longjiang |

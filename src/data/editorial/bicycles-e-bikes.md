@@ -43,6 +43,8 @@ Xishan’s electric two-wheeler cluster includes e-bicycles, scooters and electr
 A test ride is useful for checking how that sample behaves. It does not establish range, verify battery capacity or demonstrate that the model meets the requirements of your sales market.
 
 
+Planning an in-person visit to Xishan? See our [Suzhou & Wuxi Manufacturing Guide](/destinations/suzhou-wuxi/#wuxi-manufacturing-electric-two-wheelers-in-xishan) for help choosing between a showroom and a production visit, and planning local transport around your appointments.
+
 ## Pingxiang: Check the Fit Across Sizes, Then Open the Carton
 
 Pingxiang County (平乡县), Hebei, is a starting point for visiting children’s bicycle and parts manufacturers. Ask the factory to prepare at least two sizes from the proposed range. A single showroom bike won’t tell you what changes in fit, equipment or packaging across the order.

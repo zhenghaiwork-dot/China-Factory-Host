@@ -1,6 +1,6 @@
 import { SOURCING_MODES } from '../data/sourcing-products.ts';
 import { HUB_DATA_VERSION } from '../data/hub-sources.ts';
-import { HUB_FINDER_PATH, finderUrl, matchManufacturingHubs, readFinderUrl, searchProducts, type FinderResult } from '../lib/match-manufacturing-hubs.ts';
+import { HUB_FINDER_PATH, finderUrl, matchManufacturingHubs, readFinderUrl, searchProducts, searchSourcingGuides, type FinderResult } from '../lib/match-manufacturing-hubs.ts';
 
 /** Progressive enhancement of the static directory. No fetch, storage or AI dependency. */
 function initialiseFinder(root: HTMLElement) {
@@ -16,6 +16,8 @@ function initialiseFinder(root: HTMLElement) {
   const count = required<HTMLElement>('[data-hf-count]');
   const list = required<HTMLElement>('[data-hf-product-list]');
   const empty = required<HTMLElement>('[data-hf-empty]');
+  const guideResults = required<HTMLUListElement>('[data-hf-guide-results]');
+  const noGuide = required<HTMLElement>('[data-hf-no-guide]');
   const notice = required<HTMLElement>('[data-hf-notice]');
   const selection = required<HTMLElement>('[data-hf-selection]');
   const heading = required<HTMLElement>('[data-hf-result-heading]');
@@ -77,7 +79,15 @@ function initialiseFinder(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>('[data-hf-product-item]').forEach((node) => { node.hidden = !ids.has(node.dataset.hfProductItem || ''); });
     list.hidden = false;
     empty.hidden = found.length > 0;
-    count.textContent = found.length ? `${found.length} ${found.length === 1 ? 'product' : 'products'} found. Choose the exact product to see its sourcing direction.` : 'No matching products in this directory.';
+    const guides = empty.hidden ? [] : searchSourcingGuides(search.value);
+    guideResults.replaceChildren(...guides.map(({ label, href }) => {
+      const item = el('li');
+      item.append(link(label, href));
+      return item;
+    }));
+    guideResults.hidden = guides.length === 0;
+    noGuide.hidden = guides.length > 0;
+    count.textContent = guides.length ? 'Related sourcing guides found.' : found.length ? `${found.length} ${found.length === 1 ? 'product' : 'products'} found. Choose the exact product to see its sourcing direction.` : 'No matching products in this directory.';
     if (announce) live.textContent = count.textContent;
   }
   function refreshInquiry(force = false) {

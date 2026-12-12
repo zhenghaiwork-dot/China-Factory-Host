@@ -1,3 +1,4 @@
+import { searchSourcingGuides } from '../src/lib/match-manufacturing-hubs.ts';
 /** Independent product expectations + exhaustive option coverage. Node 22.12+: use --experimental-strip-types. */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -82,8 +83,18 @@ for (const quantity of ['0', '-2', '1e6', 'Infinity', '1000000001', '0.0001', '1
 }
 
 for (const href of [...Object.values(MANUFACTURING_HUBS).map((h) => h.href), ...SOURCING_PRODUCTS.map((p) => p.industryHref), '/about/how-we-vet-factories/', '/contact/']) {
-  assert.ok(existsSync(resolve('src/pages', '.' + href, 'index.astro')), 'Existing internal link: ' + href);
+  assert.ok(existsSync(resolve('src/pages', '.' + href.split('#')[0], 'index.astro')), 'Existing internal link: ' + href);
 }
+for (const [query, href] of [
+  ['socks', '/destinations/zhuji-datang/'],
+  ['lotion pump', '/industries/beauty-packaging/#yuyao-cosmetic-packaging'],
+  ['e-bike', '/industries/bicycles-e-bikes/'],
+  ['bedding', '/industries/textiles-fabrics/#nantong-home-textiles'],
+]) {
+  assert.ok(searchSourcingGuides(query).some((guide) => guide.href === href), 'Guide for ' + query);
+}
+assert.deepEqual(searchSourcingGuides(''), []);
+assert.deepEqual(searchSourcingGuides('unlisted product 123'), []);
 const script = readFileSync('src/scripts/manufacturing-hub-finder.ts', 'utf8');
 assert.ok(!/\b(fetch|localStorage|sessionStorage)\s*[.(]/.test(script), 'Core tool is independent of network and storage');
 assert.ok(!script.includes('innerHTML'), 'Result text is not interpolated as HTML');

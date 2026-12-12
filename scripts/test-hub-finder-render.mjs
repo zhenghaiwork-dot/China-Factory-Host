@@ -1,3 +1,5 @@
+import { SOURCING_GUIDE_LINKS } from '../src/data/sourcing-guide-links.ts';
+import { MANUFACTURING_HUBS } from '../src/data/manufacturing-hubs.ts';
 /** Validate the built document and generate a no-script QA fixture in build output only.
  * Run after the isolated build: node scripts/test-hub-finder-render.mjs */
 import assert from 'node:assert/strict';
@@ -56,6 +58,19 @@ for (const src of scripts) assert.ok(existsSync(join(client, src)), 'Emitted cli
 const clientCode = scripts.map((src) => readFileSync(join(client, src), 'utf8')).join('\n');
 assert.ok(clientCode.includes('data-hf-interactive'), 'Tool enhancement is in the emitted bundle');
 assert.ok(clientCode.includes('plastic-household-goods'), 'Product rules are bundled locally');
+for (const href of new Set([
+  ...SOURCING_GUIDE_LINKS.map((guide) => guide.href),
+  ...Object.values(MANUFACTURING_HUBS).map((hub) => hub.href),
+  ...SOURCING_PRODUCTS.map((product) => product.industryHref),
+])) {
+  const [path, fragment] = href.split('#');
+  const target = join(client, path, 'index.html');
+  assert.ok(existsSync(target), 'Built link target: ' + href);
+  if (fragment) assert.ok(readFileSync(target, 'utf8').includes(`id="${fragment}"`), 'Built section target: ' + href);
+}
+for (const guide of SOURCING_GUIDE_LINKS) {
+  assert.ok(html.includes(`href="${guide.href}"`), 'Guide is also accessible without JavaScript: ' + guide.href);
+}
 // Remove comments first: BaseLayout’s explanatory comment contains the literal
 // text “<script>”, which is not an HTML element and must not eat the closing comment.
 const noScript = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');

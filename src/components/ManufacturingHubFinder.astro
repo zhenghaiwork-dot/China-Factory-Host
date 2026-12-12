@@ -1,4 +1,5 @@
 ---
+import { SOURCING_GUIDE_LINKS } from '../data/sourcing-guide-links.ts';
 import InquiryForm from './InquiryForm.astro';
 import HubFinderResult from './HubFinderResult.astro';
 import { SOURCING_PRODUCTS, PRODUCT_CATEGORIES, SOURCING_MODES, type SourcingMode } from '../data/sourcing-products.ts';
@@ -26,7 +27,7 @@ const structuredData = JSON.stringify(hubFinderStructuredData()).replace(/</g, '
     </form>
     <p data-hf-count tabindex="-1" class="hf-count">Choose one of the products below.</p>
     <ul class="hf-product-list" id="hf-product-list" data-hf-product-list>{SOURCING_PRODUCTS.map((p) => <li data-hf-product-item={p.id}><a href={'#product-' + p.id} data-hf-select={p.id}>{p.name}</a></li>)}</ul>
-    <div data-hf-empty hidden class="hf-notice"><p>That product is not in our reviewed directory yet. Try a more specific name or choose another category.</p><p><button type="button" class="hf-text-button" data-hf-clear-search>Show all products</button> · <a href="/contact/">Ask about an unlisted product</a></p></div>
+    <div data-hf-empty hidden class="hf-notice"><ul data-hf-guide-results hidden></ul><p data-hf-no-guide>That product is not in our reviewed directory yet. Try a more specific name or choose another category.</p><p><button type="button" class="hf-text-button" data-hf-clear-search>Show all products</button> · <a href="/contact/">Ask about an unlisted product</a></p></div>
     <p data-hf-notice hidden class="hf-notice"></p>
     <section data-hf-selection hidden aria-labelledby="hf-result-heading" class="hf-selection">
       <div class="hf-selection-head"><div><h2 id="hf-result-heading" data-hf-result-heading tabindex="-1">Your research starting points</h2><p data-hf-selected-label class="hf-muted"></p></div><button type="button" data-hf-change-product class="hf-text-button">Choose another product</button></div>
@@ -59,6 +60,10 @@ const structuredData = JSON.stringify(hubFinderStructuredData()).replace(/</g, '
     <h2>Choose a region, then verify the supplier</h2>
     <p>This product-to-region directory helps you compare manufacturing hubs and wholesale markets. A region is a research starting point, not a recommendation of every supplier there. Start with your product above, then check the production address and processes relevant to your order.</p>
     <p>For fabrics, see the <a href="/destinations/shaoxing-keqiao/">Keqiao sourcing guide</a>. Once you have a shortlist, use the <a href="/guides/questions-to-ask-china-factory-visit/">supplier questions</a> and <a href="/tools/factory-visit-scorecard/">comparison template</a>.</p>
+    <h3>More product and factory-visit guides</h3>
+    <ul>
+      {SOURCING_GUIDE_LINKS.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
     <h2 id="hf-answer-heading">Where in China can you start sourcing these products?</h2>
     <p>Sourcing directions depend on the product and approach. Open an entry for its sources and checks.</p>
     <table class="hf-answer-table" data-hf-answer-table>

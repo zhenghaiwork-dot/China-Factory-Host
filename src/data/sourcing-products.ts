@@ -132,7 +132,7 @@ export const SOURCING_PRODUCTS: SourcingProduct[] = [
     modeNotes: { custom: standardNotes.custom, components: 'Separate the tool quotation from part production, assembly and packing. Identify the responsible company at each stage.' },
     prepare: ['CAD files or dimensioned drawings, tolerances and reference sample.', 'Resin grade, finish, application and expected production volume.', 'Tool ownership, maintenance and production-transfer requirements.'],
     questions: ['Which operations are in-house and which are subcontracted?', 'What are the tool acceptance and part inspection criteria?', 'Can the tool run at another agreed production site?'],
-    boundary: 'The right mould shop depends on part size, precision and material. A moulding partner is not automatically a finished-product assembler.', industryHref: GOODS, reviewed: HUB_REVIEWED,
+    boundary: 'The right mould shop depends on part size, precision and material. A moulding partner is not automatically a finished-product assembler.', industryHref: '/industries/injection-molding-tooling/', reviewed: HUB_REVIEWED,
   },
   {
     id: 'vacuum-flasks', name: 'Stainless vacuum flasks & tumblers', category: 'gifts-home',
@@ -155,7 +155,7 @@ export const SOURCING_PRODUCTS: SourcingProduct[] = [
       'Investigate an existing fan platform or a defined fan development brief.', 'Confirm the motor, power supply and testing arrangements for the exact model.')], modeNotes: standardNotes,
     prepare: ['Fan type, dimensions, airflow and noise targets.', 'Voltage, plug, controls and intended destination market.', 'Branding, packaging and quantity per model.'],
     questions: ['Which motor and controller are used in the sample?', 'Who assembles and tests the final product?', 'Do product reports cover the exact voltage and model offered?'],
-    boundary: 'Industrial ventilation, air conditioners and air purifiers are different products. Confirm the exact appliance before arranging a visit.', industryHref: APPLIANCES, reviewed: HUB_REVIEWED,
+    boundary: 'Industrial ventilation, air conditioners and air purifiers are different products. Confirm the exact appliance before arranging a visit.', industryHref: APPLIANCES + '#cixi-small-appliances', reviewed: HUB_REVIEWED,
   },
   {
     id: 'electric-heaters', name: 'Portable electric heaters', category: 'appliances',
@@ -166,7 +166,7 @@ export const SOURCING_PRODUCTS: SourcingProduct[] = [
       'Investigate the heating format and safety design required by your brief.', 'A heater catalogue does not establish that every listed model is made in-house.')], modeNotes: standardNotes,
     prepare: ['Heater format, power, dimensions and controls.', 'Voltage, plug and required safety features.', 'Destination market, quantities and packaging.'],
     questions: ['Who makes the heating element and assembles the appliance?', 'How are overheat and other specified safety functions tested?', 'Which exact model is identified on the product test documents?'],
-    boundary: 'Heating appliances require product-specific safety evaluation. The finder supplies a research starting point, not a safety approval.', industryHref: APPLIANCES, reviewed: HUB_REVIEWED,
+    boundary: 'Heating appliances require product-specific safety evaluation. The finder supplies a research starting point, not a safety approval.', industryHref: APPLIANCES + '#cixi-small-appliances', reviewed: HUB_REVIEWED,
   },
   {
     id: 'blenders', name: 'Blenders & food processors', category: 'appliances',
@@ -204,7 +204,7 @@ export const SOURCING_PRODUCTS: SourcingProduct[] = [
   },
   {
     id: 'cosmetic-packaging', name: 'Cosmetic bottles, jars & closures', category: 'beauty',
-    aliases: ['cosmetic bottle', 'cosmetic packaging', 'plastic bottle', 'glass bottle', 'jar', 'pump', 'cap', 'empty bottles'],
+    aliases: ['cosmetic bottle', 'cosmetic packaging', 'plastic bottle', 'glass bottle', 'jar', 'cap', 'empty bottles'],
     description: 'Empty beauty containers and closures; distinguish sourcing from component manufacture.', unit: 'pieces', modes: standardModes,
     materials: [
       { id: 'plastic', label: 'Plastic container', note: 'Specify the resin, decoration and closure. Ask who moulds each component and whether tooling is existing or new.' },

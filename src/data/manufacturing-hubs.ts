@@ -9,8 +9,8 @@ export interface ManufacturingHub {
 export const MANUFACTURING_HUBS: Record<string, ManufacturingHub> = {
   yiwu: { id: 'yiwu', name: 'Yiwu', chinese: '义乌', province: 'Zhejiang', href: '/destinations/yiwu/' },
   huangyan: { id: 'huangyan', name: 'Huangyan, Taizhou', chinese: '台州黄岩', province: 'Zhejiang', href: '/destinations/zhejiang/canton-fair-to-zhejiang-factory-visits/' },
-  yongkang: { id: 'yongkang', name: 'Yongkang', chinese: '永康', province: 'Zhejiang', href: '/destinations/zhejiang/canton-fair-to-zhejiang-factory-visits/' },
-  cixi: { id: 'cixi', name: 'Cixi, Ningbo', chinese: '宁波慈溪', province: 'Zhejiang', href: '/destinations/ningbo-hangzhou/' },
+  yongkang: { id: 'yongkang', name: 'Yongkang', chinese: '永康', province: 'Zhejiang', href: '/destinations/ningbo-hangzhou/#yongkang-hardware' },
+  cixi: { id: 'cixi', name: 'Cixi, Ningbo', chinese: '宁波慈溪', province: 'Zhejiang', href: '/destinations/ningbo-hangzhou/#ningbo-manufacturing' },
   baoan: { id: 'baoan', name: 'Bao’an, Shenzhen', chinese: '深圳宝安', province: 'Guangdong', href: '/destinations/shenzhen/' },
   shenzhen: { id: 'shenzhen', name: 'Shenzhen', chinese: '深圳', province: 'Guangdong', href: '/destinations/shenzhen/' },
   baiyun: { id: 'baiyun', name: 'Baiyun, Guangzhou', chinese: '广州白云', province: 'Guangdong', href: '/destinations/guangzhou-dongguan/' },

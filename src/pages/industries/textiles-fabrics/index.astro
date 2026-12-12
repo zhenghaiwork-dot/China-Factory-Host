@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import IndustryPage from '../../../components/IndustryPage.astro';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { waLink } from '../../../data/site.ts';
 
 const title = "China Textile Sourcing Visits: Fabrics, Mills and Finishing";
@@ -91,5 +93,19 @@ const wa = waLink('Hi, I am sourcing fabric in China and would like to visit mil
       { k: 'Destination', t: 'Zhejiang', href: '/destinations/zhejiang/' },
       { k: 'Trust', t: 'How we vet factories', href: '/about/how-we-vet-factories/' },
     ]}
-  />
+  >
+    <Section slot="before-checklist">
+      <div class="container container--md" id="nantong-home-textiles">
+        <SectionHead title="Nantong Home Textiles: Fabrics, Bedding &amp; Factory Visits" />
+        <div class="prose stack">
+          <p>Nantong’s home textile industry in Jiangsu is a starting point for comparing bedding fabrics and finished products. Start at <strong>Zhihao Home Textile Market (志浩家纺市场)</strong> in Tongzhou if your first decision is the fabric. Start at <strong>Dieshiqiao International Home Textile City (叠石桥国际家纺城)</strong> in Haimen if you want to compare finished bedding sets, quilts or pillows. Their ranges overlap, so choose your first stop by what you need to decide.</p>
+          <ul>
+            <li><strong>Buying fabric:</strong> Bring a reference swatch and confirm fiber composition, usable width, fabric weight and finish. Ask how the supplier checks shade between batches and measures dimensional change after washing.</li>
+            <li><strong>Buying finished bedding:</strong> Bring a reference set or a size sheet for your target market. Confirm the finished dimensions, pieces included, closure, labels and packaging. For quilts or pillows, ask for the shell fabric and fill specifications separately.</li>
+          </ul>
+          <p>If you already have an approved swatch or detailed bedding specification, book an appointment at the actual production site. Confirm which steps happen there: weaving, printing and finishing, or cutting, sewing and packing. Ask who will make the bulk order and have the supplier tie the written quote to the approved swatch or finished sample before you compare offers.</p>
+        </div>
+      </div>
+    </Section>
+  </IndustryPage>
 </BaseLayout>

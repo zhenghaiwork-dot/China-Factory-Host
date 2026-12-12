@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import IndustryPage from '../../../components/IndustryPage.astro';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { waLink } from '../../../data/site.ts';
 
 const title = "China Electronics Factory Visits: Assembly and Testing";
@@ -92,5 +94,26 @@ const wa = waLink('Hi, I am sourcing electronics in China and would like to chec
       { k: 'Industry', t: 'Small home appliances', href: '/industries/small-home-appliances/' },
       { k: 'Trust', t: 'How we vet factories', href: '/about/how-we-vet-factories/' },
     ]}
-  />
+  >
+    <Section slot="before-checklist">
+      <div class="container container--md">
+        <SectionHead title="Factory stops in South China" />
+        <nav aria-label="Factory stops" class="prose">
+          <ul>
+            <li><a href="#huizhou-battery-manufacturing">Huizhou Battery Manufacturing</a></li>
+            <li><a href="#dongguan-electronics-manufacturing">Dongguan Electronics Manufacturing</a></li>
+          </ul>
+        </nav>
+        <div class="prose stack u-mt-8">
+          <h3 id="huizhou-battery-manufacturing">Huizhou Battery Manufacturing: Cells or Assembled Packs?</h3>
+          <p>If you’re evaluating a battery manufacturer in Huizhou, first specify what you need delivered: individual cells or an assembled battery pack ready to fit into your device. Huizhou has lithium battery operations, including in the Zhongkai Hi-Tech Zone. Confirm whether the site you’ll visit makes cells, assembles packs from sourced cells, or handles engineering and testing.</p>
+          <p>For a finished pack, bring the device’s battery compartment drawing or a reference pack. Ask the supplier to list the cell model, pack dimensions, connector and protection circuitry in the quote, then compare them with the sample. Voltage and capacity alone don’t establish fit. For test documentation, check whether it covers the individual cell or the completed pack in the configuration you intend to order.</p>
+
+          <h3 id="dongguan-electronics-manufacturing">Dongguan Electronics Manufacturing: PCB Assembly or Complete Device?</h3>
+          <p>If you’re comparing electronics manufacturers in Dongguan, ask what leaves the factory: a printed circuit board assembly (PCBA) or a complete device with the board installed in its enclosure. Some manufacturers offer both board assembly and box build, which integrates the board, wiring and enclosure into a finished unit. Confirm which steps are included in the quote and which take place at the address you’ll visit.</p>
+          <p>For a connected sensor, ask whether the quoted service includes installing the board in the enclosure, loading the agreed firmware and testing the finished sensor. Confirm the board and firmware revisions, what the final test checks, and what records the supplier can provide. See the <a href="/destinations/guangzhou-dongguan/#dongguan-manufacturing">Guangzhou &amp; Dongguan Factory Visit Guide</a> for choosing the factory stop and planning the appointment.</p>
+        </div>
+      </div>
+    </Section>
+  </IndustryPage>
 </BaseLayout>

@@ -14,6 +14,7 @@ const manufacturingStops = [
     check: 'Does this site build the mold, run molding trials or produce finished parts? If you need to review both the tool and a molded sample, confirm both are available at the same address.',
   },
   {
+    guide: { href: '/industries/electronics-smart-hardware/#dongguan-electronics-manufacturing', label: 'Compare PCB assembly and complete device manufacturing' },
     process: 'Electronic components, PCB assembly or finished devices',
     towns: 'Tangxia (塘厦) or Chang’an (长安)',
     check: 'Is this a component workshop, an assembly line or an engineering office? Name the process you want to see and confirm it will be running during your visit.',
@@ -196,11 +197,11 @@ const description =
                 </tr>
               </thead>
               <tbody>
-                {manufacturingStops.map(({ process, towns, check }) => (
+                {manufacturingStops.map(({ process, towns, check, guide }) => (
                   <tr>
                     <th scope="row">{process}</th>
                     <td>{towns}</td>
-                    <td>{check}</td>
+                    <td>{check}{guide && <> <a href={guide.href}>{guide.label}</a>.</>}</td>
                   </tr>
                 ))}
               </tbody>

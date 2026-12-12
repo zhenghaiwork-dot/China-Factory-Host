@@ -1,4 +1,5 @@
 ---
+import '../../../styles/services.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DestinationPage from '../../../components/DestinationPage.astro';
 
@@ -76,14 +77,60 @@ const description =
     ]}
     vetDesc="Home base means the vetting here is the deepest on the site — but it also means we know exactly where the intermediaries hide."
     related={[
-      { k: "Hosiery", t: "Zhuji / Datang sock markets and factories", href: "/destinations/zhuji-datang/" },
       { k: 'Travel', t: 'Shanghai to Yiwu: arrival and train planning', href: '/guides/shanghai-to-yiwu/' },
       { k: 'Guide', t: 'Plan a Yiwu market day', href: '/guides/yiwu-market-map/' },
       { k: 'Trade fairs', t: 'Zhejiang sourcing fairs — browse by product and city', href: '/china-trade-fairs/#filters=province%3DZhejiang' },
       { k: 'Destination', t: 'Yiwu', href: '/destinations/yiwu/' },
-      { k: 'Destination', t: 'Ningbo / Hangzhou', href: '/destinations/ningbo-hangzhou/' },
       { k: 'Destination', t: 'Guangzhou / Dongguan', href: '/destinations/guangzhou-dongguan/' },
       { k: 'Industry', t: 'Toys, gifts & commodities', href: '/industries/toys-gifts-commodities/' },
     ]}
-  />
+  >
+    <div slot="product-navigation" class="stack u-mt-8" id="where-to-go-by-product">
+      <h3>Where to Go in Zhejiang by Product</h3>
+      <p>Use this list to choose your first stop. The guides cover what to see, which type of factory to book, and what to confirm before you travel.</p>
+      <div class="dest-table-wrap" role="region" aria-label="Zhejiang destinations by product" tabindex="0">
+        <table class="dest-table">
+          <thead>
+            <tr>
+              <th scope="col">What you want to see</th>
+              <th scope="col">Where to go</th>
+              <th scope="col">Read the guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Socks and hosiery production</th>
+              <td>Datang, Zhuji</td>
+              <td><a href="/destinations/zhuji-datang/">Zhuji Datang sock factory visits</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Mold shops, plastics or power-tool factories</th>
+              <td>Ningbo for mold shops and plastics. Yongkang is a separate stop for power tools.</td>
+              <td><a href="/destinations/ningbo-hangzhou/#ningbo-manufacturing">Ningbo &amp; Hangzhou Factory Visit Guide</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Rolling luggage or leather goods</th>
+              <td>Pinghu for luggage. Haining for leather samples and finished goods.</td>
+              <td><a href="/industries/bags-luggage/">Bags &amp; Luggage Manufacturing Guide</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Eyewear frames or footwear</th>
+              <td>Wenzhou. Choose the factory based on the product you need to see.</td>
+              <td><a href="/industries/eyewear/">Eyewear frame manufacturing</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Fans, heaters or garment-care appliances</th>
+              <td>Cixi, Ningbo</td>
+              <td><a href="/industries/small-home-appliances/#cixi-small-appliances">Cixi small appliance factory visits</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Lotion pumps, sprayers or airless packaging</th>
+              <td>Yuyao, Ningbo</td>
+              <td><a href="/industries/beauty-packaging/#yuyao-cosmetic-packaging">Beauty Packaging Guide</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </DestinationPage>
 </BaseLayout>

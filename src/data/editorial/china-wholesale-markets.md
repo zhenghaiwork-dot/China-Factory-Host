@@ -108,7 +108,7 @@ The two other Yiwu markets matter for specific products:
 | Budget volume womenswear | Guangzhou, Shahe area | Compare basic styles at lower price points | Fabric consistency or originality | Wash and stitch quality on a sample |
 | Mid-to-high-end apparel | Guangzhou, Baima and nearby malls near the railway station | Look at styles in a mall-style setting | That prices are first-tier wholesale prices; this area is a second-tier market | Whether you need first-tier or second-tier pricing |
 | Children's wear | Guangzhou, Zhongshan 8th Road | Compare styles, ask about mixed orders | Compliance with children's-product rules in your market | Test reports and the producing company |
-| Finished shoes | Guangzhou, Zhanxi Road footwear district | Compare styles and fit, ask about size runs | Production source | Exact mall and address before you travel |
+| Finished shoes | Guangzhou, Zhanxi Road footwear district | Compare styles and fit, ask about size runs | [Choose a footwear factory region](/industries/footwear/) | Exact mall and address before you travel |
 | Leather bags | Guangzhou, Sanyuanli and Ziyuangang area; factory-scale volumes in Shiling, Huadu | Compare styles, ask about mixed orders | That a "factory" sign means a factory; imitation logos infringe trademarks | Business licence and production address |
 | Trims, zippers, buttons, lace | Guangzhou, Zhongda textile area (trims are concentrated on the basement level); Yiwu District 3 | Cut small lengths, collect small samples | Bulk price or custom minimums | Written specification and minimum order |
 | Fabric by the metre | Keqiao, China Textile City | Cut swatches, compare feel, ask about lead time | Whether the shop is a mill or a trader | Fabric specification sheet (see below) |

@@ -33,7 +33,7 @@ Use these categories as a starting point, then confirm the exact shop listing. A
 | [Fashion Jewelry & Hair Accessories](/guides/yiwu-jewelry-market/) | District 1 | 2F | Necklaces, earrings, bracelets, hair clips |
 | Small Home Appliances & Electronics | District 2 | 3F | Small appliances, telecom accessories, batteries |
 | Eyeglasses & Optical Products | District 3 | 1F | Confirm frame specifications and lens requirements with the supplier |
-| Footwear of All Types | District 4 | 3F | Men's, women's, children's shoes and slippers |
+| Footwear of All Types | District 4 | 3F | Men’s, women’s and children’s shoes, plus slippers. For custom production, compare [footwear manufacturing regions](/industries/footwear/). |
 | Hardware Tools & Electrical Products | District 2 | 2F | Hand tools, locks, electrical fittings |
 | Hosiery & Socks | District 4 | 1F | Compare fibre composition, sizes and packaging |
 | Imported Goods | District 5 | 1F | Food, cosmetics, wine and home goods; quantities vary by shop |

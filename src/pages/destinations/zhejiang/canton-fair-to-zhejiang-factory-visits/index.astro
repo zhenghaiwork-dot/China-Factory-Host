@@ -29,7 +29,7 @@ const clusters = [
   { k: 'Wenzhou, Yongjia (Qiaotou) · Garment accessories', v: 'Metal and resin buttons, zippers, webbing. Relevant to apparel and bag brands.' },
   { k: 'Wenzhou, Rui’an · Auto parts and bathroom hardware', v: 'Motorcycle and EV parts, filters, brake parts, stainless bathroom accessories, floor drains. Relevant to auto parts wholesalers and building material brands.' },
   { k: 'Wenzhou, Yueqing · Low voltage electrical', v: 'Mini switches, sockets, wire terminals. Relevant to electrical and building importers.' },
-  { k: 'Wenzhou, Ouhai · Footwear', v: 'Fashion and casual shoes. Relevant to niche shoe brands.' },
+  { k: 'Wenzhou, Ouhai · Footwear', v: 'Fashion and casual shoes. Relevant to niche shoe brands.', guide: { href: '/industries/footwear/', label: 'What to check at a Wenzhou shoe factory' } },
   { k: 'Wenzhou, Pingyang · Pet fabric goods', v: 'Pet leashes, collars, fabric toys. Relevant to pet product brands.' },
   { k: 'Jinhua, Yiwu · Daily goods and gifts', v: 'Party supplies, seasonal decorations, daily gadgets, umbrellas, acrylic gifts. Relevant to gift retailers and cross-border sellers.' },
   { k: 'Jinhua, Yongkang · Metalware and tools', v: 'Stainless vacuum flasks, metal cookware, hand garden tools, mini fitness equipment, power tools. Relevant to hardware wholesalers and outdoor brands.' },
@@ -213,7 +213,7 @@ const faqs = [
       <ul class="spec-list">
         {clusters.map((c) => (
           <li>
-            <span class="spec-list__k">{c.k}</span><span class="spec-list__v">{c.v}</span>
+            <span class="spec-list__k">{c.k}</span><span class="spec-list__v">{c.v}{c.guide && <> <a href={c.guide.href}>{c.guide.label}</a>.</>}</span>
           </li>
         ))}
       </ul>

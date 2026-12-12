@@ -287,6 +287,13 @@
         "href": "/destinations/guangzhou-dongguan/"
       }
     ],
+    "footwear": [
+      { "label": "Choose other manufacturing stops in Zhejiang", "href": "/destinations/zhejiang/#where-to-go-by-product" },
+      { "label": "Canton Fair to Zhejiang factory visits", "href": "/destinations/zhejiang/canton-fair-to-zhejiang-factory-visits/" },
+      { "label": "Compare eyewear frame manufacturing in Wenzhou", "href": "/industries/eyewear/" },
+      { "label": "Plan a China factory visit", "href": "/guides/how-to-plan-a-china-factory-visit/" },
+      { "label": "Questions to ask on a China factory visit", "href": "/guides/questions-to-ask-china-factory-visit/" }
+    ],
     "eyewear": [
       {
         "label": "Yiwu market map for ready-stock optical goods",

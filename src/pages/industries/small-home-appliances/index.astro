@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import IndustryPage from '../../../components/IndustryPage.astro';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { waLink } from '../../../data/site.ts';
 
 const title = "China Small Appliance Factory Visits: Production and Testing";
@@ -37,7 +39,7 @@ const wa = waLink('Hi, I am sourcing small home appliances in China and would li
     ]}
     ctaLabel="Plan an appliance factory visit"
     why={[
-      'Small home appliances concentrate in Cixi in Zhejiang and Shunde and Zhongshan in Guangdong. Cixi is strong in heating and kitchen categories; Shunde is the motor and appliance heart of the Pearl River Delta.',
+      'Small home appliances concentrate in Cixi in Zhejiang and Shunde and Zhongshan in Guangdong. Shunde is the motor and appliance heart of the Pearl River Delta.',
       'The risk in appliances is the safety file. A product sold into Europe or North America needs real certification for the exact model, and a certificate that names a different model or a different factory does not cover yours.',
       'Tooling drives the economics: a new housing mould is a separate, significant cost, and stock shapes avoid it. MOQ is usually set by the tooling and the printed parts, not by the motor.',
       'Use the visit to understand component sourcing and on-line testing. Review the documents as well; a visit does not establish that the product meets every requirement in your market.',
@@ -86,9 +88,21 @@ const wa = waLink('Hi, I am sourcing small home appliances in China and would li
         href: '/tools/china-manufacturing-hub-finder/?category=appliances',
       },
       { k: 'Destination', t: 'Foshan / Shunde', href: '/destinations/foshan-shunde/' },
-      { k: 'Destination', t: 'Ningbo / Hangzhou', href: '/destinations/ningbo-hangzhou/' },
       { k: 'Industry', t: 'Electronics & smart hardware', href: '/industries/electronics-smart-hardware/' },
       { k: 'Trust', t: 'How we vet factories', href: '/about/how-we-vet-factories/' },
     ]}
-  />
+  >
+    <Section slot="production-region">
+      <div class="container container--md">
+        <div id="cixi-small-appliances">
+          <SectionHead title="Cixi Small Appliances: Fans, Heaters &amp; Garment Care" />
+          <div class="prose stack">
+            <p>Cixi (慈溪), a county-level city administered by Ningbo in Zhejiang, is a starting point for comparing electric fans, portable heaters and steam irons. Confirm whether your appointment is at a final assembly plant, a component workshop or a showroom.</p>
+            <p>Bring a reference model and tell the supplier where you plan to sell it. Match the demo unit to the written quote by model number, rated voltage and frequency, plug type and included accessories. Two tower fans can share a housing while offering different controls. Ask the supplier to list whether the quoted version includes the remote, timer and oscillation shown in the demo. For a portable heater, confirm the rated power and safety features specified for the exact model. Check that any test documentation covers the configuration you intend to order.</p>
+            <p>If you need to see final assembly or end-of-line testing, confirm that the relevant line will be running. Use the showroom to compare models and controls, and the production visit to see how the quoted unit is built and checked. For regional itinerary planning, see the <a href="/destinations/ningbo-hangzhou/#ningbo-manufacturing">Ningbo &amp; Hangzhou Factory Visit Guide</a>.</p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  </IndustryPage>
 </BaseLayout>

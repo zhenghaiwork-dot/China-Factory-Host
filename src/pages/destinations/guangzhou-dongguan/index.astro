@@ -1,7 +1,29 @@
 ---
+import '../../../styles/services.css';
 import '../../../styles/destination-refinement.css';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DestinationPage from '../../../components/DestinationPage.astro';
+
+const manufacturingTitle = 'Dongguan Manufacturing: Where to Visit by Production Process';
+const manufacturingStops = [
+  {
+    process: 'Moldmaking, injection molding or precision CNC machining',
+    towns: 'Chang’an (长安) or Hengli (横沥)',
+    check: 'Does this site build the mold, run molding trials or produce finished parts? If you need to review both the tool and a molded sample, confirm both are available at the same address.',
+  },
+  {
+    process: 'Electronic components, PCB assembly or finished devices',
+    towns: 'Tangxia (塘厦) or Chang’an (长安)',
+    check: 'Is this a component workshop, an assembly line or an engineering office? Name the process you want to see and confirm it will be running during your visit.',
+  },
+  {
+    process: 'Footwear samples, materials or production lines',
+    towns: 'Houjie (厚街)',
+    check: 'Are you visiting a sample room, a material supplier or the site that will make the finished shoes? If sample development and bulk production happen at different addresses, decide which visit matters more.',
+  },
+];
 
 const title = "Guangzhou and Dongguan Supplier Visits";
 const description =
@@ -155,5 +177,41 @@ const description =
       { k: 'Destination', t: 'Shenzhen', href: '/destinations/shenzhen/' },
       { k: 'Canton Fair', t: 'The fair in this city — phases and factory days', href: '/canton-fair/' },
     ]}
-  />
+  >
+    <Section slot="regional-stops">
+      <div class="container container--md">
+        <nav class="prose" aria-label="On this page">
+          <a href="#dongguan-manufacturing">{manufacturingTitle}</a>
+        </nav>
+        <section id="dongguan-manufacturing" class="stack u-mt-8">
+          <SectionHead title={manufacturingTitle} />
+          <p>Dongguan’s manufacturing sites are spread across several towns. Choose your first stop by the production process you need to verify, then confirm the specific factory address.</p>
+          <div class="dest-table-wrap" role="region" aria-label="Dongguan factory stops by production process" tabindex="0">
+            <table class="dest-table">
+              <thead>
+                <tr>
+                  <th scope="col">If you want to see…</th>
+                  <th scope="col">Where to start</th>
+                  <th scope="col">What to confirm before booking</th>
+                </tr>
+              </thead>
+              <tbody>
+                {manufacturingStops.map(({ process, towns, check }) => (
+                  <tr>
+                    <th scope="row">{process}</th>
+                    <td>{towns}</td>
+                    <td>{check}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="prose stack">
+            <p>If you’re coming from Guangzhou, confirm the factory address in Chinese, visitor gate and appointment time before arranging transport. For two appointments in different towns, map the route between the actual factory gates and leave time for both stops.</p>
+            <p>For mold steel grades, tooling ownership and first-trial checks, see the <a href="/industries/injection-molding-tooling/">Injection Molding Tooling Guide</a>.</p>
+          </div>
+        </section>
+      </div>
+    </Section>
+  </DestinationPage>
 </div></BaseLayout>

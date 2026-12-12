@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import IndustryPage from '../../../components/IndustryPage.astro';
+import Section from '../../../components/Section.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { waLink } from '../../../data/site.ts';
 
 const title = "China Beauty Sourcing Visits: Packaging, Formulation and Filling";
@@ -133,5 +135,22 @@ const wa = waLink('Hi, I am sourcing beauty packaging in China and would like to
       },
       { k: 'Service', t: 'Brand sourcing visit', href: '/services/brand-sourcing-visit/' },
     ]}
-  />
+  >
+    <Section slot="before-checklist">
+      <div class="container container--md" id="yuyao-cosmetic-packaging">
+        <SectionHead title="Yuyao Cosmetic Packaging: Lotion Pumps, Sprayers &amp; Airless Bottles" />
+        <div class="prose stack">
+          <p>If you’re looking for a cosmetic packaging manufacturer in China for a product that needs a pump or sprayer, Yuyao in Ningbo, Zhejiang, is a useful starting point. Local suppliers offer lotion pumps, fine-mist sprayers, airless bottles and related closures. Before booking, ask whether the quote covers the dispenser alone or a complete pack with the bottle, pump and cap.</p>
+          <p>Bring the intended bottle and, if available, a sample of the actual formula. A sprayer that produces a fine mist with water may sputter or produce a narrow stream with your formula. Test the dispenser on the assembled pack.</p>
+          <ul>
+            <li><strong>Lotion pump:</strong> Confirm the bottle neck specification and dip-tube length. Count the presses needed to prime the pump and check how much it dispenses per stroke.</li>
+            <li><strong>Fine-mist sprayer:</strong> Compare the spray pattern and coverage using your formula.</li>
+            <li><strong>Airless bottle:</strong> Check how consistently the complete assembly dispenses as the bottle empties.</li>
+          </ul>
+          <p>Before approving the sample, ask the supplier to list the exact bottle, pump and cap models in the quote. If the components come from separate factories, confirm who assembles the pack and who carries out compatibility and leak testing on the final configuration. Use the on-site demonstration to compare samples.</p>
+          <p>For regional itinerary planning, see the <a href="/destinations/ningbo-hangzhou/#ningbo-manufacturing">Ningbo &amp; Hangzhou Factory Visit Guide</a>. For custom components, see the <a href="/industries/injection-molding-tooling/">Injection Molding Tooling Guide</a> for mold steel, tooling ownership and first-trial checks.</p>
+        </div>
+      </div>
+    </Section>
+  </IndustryPage>
 </BaseLayout>

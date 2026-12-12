@@ -8,7 +8,7 @@ updated: "2026-12-12"
 
 Commissioning custom tooling is the highest-stakes phase of any **China plastic injection molding** project. Once steel is cut, design errors become expensive to reverse, and poorly documented tooling agreements can leave you unable to move your molds to another factory.
 
-This guide focuses strictly on the technical and contractual fundamentals of injection mold tooling: **mold steel selection, tooling ownership, and T1 trial verification**. If you are sourcing standard cosmetic bottles or jars, see our [Cosmetic Packaging](/industries/beauty-packaging/) guide; if you are exploring China's largest molding clusters and Tier-1 factories, see our [Ningbo Manufacturing Hub](/destinations/ningbo-hangzhou/) guide.
+This guide focuses strictly on the technical and contractual fundamentals of injection mold tooling: **mold steel selection, tooling ownership, and T1 trial verification**. If you are sourcing standard cosmetic bottles or jars, see our [Cosmetic Packaging](/industries/beauty-packaging/) guide; if you are exploring China's largest molding clusters and Tier-1 factories, see [Ningbo Manufacturing & Factory Visits](/destinations/ningbo-hangzhou/).
 
 ## 1. Mold Steel Grades & SPI Tooling Classes
 

@@ -170,6 +170,8 @@ For gifts and purchases to take home in your luggage, the [China shopping guide]
 
 ## Shuttles and meeting points
 
+If someone sends you a gate letter or number, ask them to include the district or building, the gate shown on the sign and a map pin. If you are meeting at a booth, also confirm the floor, aisle and booth number before leaving the entrance.
+
 Arriving from Shanghai? Use the [Shanghai-to-Yiwu transport guide](/guides/shanghai-to-yiwu/) to plan the train, airport connection and transfer from Yiwu Railway Station before choosing your first market stop.
 
 The supplied photographs show visitor shuttle buses and a bus interior. They do not verify current routes, departure intervals or free airport and railway connections. Ask the market information desk or driver about the destination, fare, last departure and return boarding point before relying on a shuttle.

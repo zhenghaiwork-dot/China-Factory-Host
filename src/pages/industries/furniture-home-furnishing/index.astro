@@ -28,13 +28,12 @@ const wa = waLink('Hi, I am sourcing furniture in China and would like to visit 
   }}
 >
   <IndustryPage
-    slotName="FURNITURE LINE"
     h1="China Furniture Sourcing and Factory Visit Checks"
     lead="Compare furniture designs, then confirm the manufacturer, materials and production location. Visit the relevant workshop to review construction, finishing and packaging."
-    micro={[
-      'Foshan, Dongguan, Anji clusters',
-      'Wood, metal, mixed materials',
-      'Showroom ≠ factory',
+    stops={[
+      { label: "Foshan · Furniture showrooms", href: "/guides/foshan-furniture-market/" },
+      { label: "Dongguan · Supplier visits", href: "/destinations/guangzhou-dongguan/" },
+      { label: "Materials and construction", href: "#visit-checks" },
     ]}
     ctaLabel="Plan a furniture factory visit"
     why={[

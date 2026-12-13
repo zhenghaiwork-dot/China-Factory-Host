@@ -1,0 +1,38 @@
+---
+interface Props { chapters: {slug:string; text:string}[] }
+const { chapters } = Astro.props;
+---
+<aside class="market-sidebar">
+        <details open>
+          <summary>In this guide</summary>
+          <nav aria-label="Article chapters">{chapters.map((chapter, i) => <a href={`#${chapter.slug}`}><span>{String(i+1).padStart(2,'0')}</span>{chapter.text}</a>)}</nav>
+        </details>
+        <a class="market-back" href="#article-top">Back to top ↑</a>
+      </aside>
+<script>
+  const guide = document.querySelector('.market-guide');
+  if (guide) {
+    const navLinks = [...guide.querySelectorAll<HTMLAnchorElement>('.market-sidebar nav a')];
+    const chapterHeads = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140;
+      const threshold = guide.classList.contains("industry-article") ? offset + 40 : offset;
+      let active = chapterHeads[0];
+      for (const heading of chapterHeads) if (heading.getBoundingClientRect().top <= threshold) active = heading;
+      for (const link of navLinks) {
+        if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive:true});
+    window.addEventListener('resize', update, {passive:true});
+    update();
+    const details = guide.querySelector('.market-sidebar details');
+    if (details && matchMedia('(max-width:600px)').matches) details.open = false;
+    navLinks.forEach(link => link.addEventListener('click', () => {
+      if (details && matchMedia('(max-width:600px)').matches) details.open = false;
+    }));
+  }
+</script>

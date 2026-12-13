@@ -31,14 +31,13 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
   }}
 >
   <IndustryPage
-    centered
     h1="China Toy Manufacturers and Gift Suppliers: Visits and Checks"
     lead="Identify the product, age group and destination market before comparing suppliers. Review materials, production arrangements and relevant testing records during the visit."
     audience="For buyers: compare production roles and verify that test records match the product. For creators: confirm filming access with each supplier."
-    micro={[
-      'EN71 / ASTM F963 / CPSIA basics',
-      'Strong Christmas-order seasonality',
-      'Chenghai (Shantou) and Dongguan factory clusters',
+    stops={[
+      { label: "Chenghai · Plastic toys", href: "#chenghai" },
+      { label: "Dongguan · Collectibles and plush toys", href: "#dongguan" },
+      { label: "Yiwu · Wholesale market visits", href: "/destinations/yiwu/" },
     ]}
     ctaLabel="Plan a toys & gifts factory visit"
     why={[
@@ -138,21 +137,15 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
   >
     <Section slot="regions">
       <div class="container container--md">
-        <SectionHead center title="Where China's toy manufacturers are based" />
-        <div class="prose stack">
-          <h3>Chenghai, Shantou</h3>
-          <p>Start in Chenghai for plastic toys such as building blocks, early-learning toys and remote-control products. Compare mould development, injection and assembly, and confirm which stages are carried out at the address you plan to visit.</p>
-          <h3>Dongguan</h3>
+        <SectionHead title="Where to source toys in China" />
+        <div class="toy-regions">
+          <h3 id="chenghai">Chenghai · Plastic toys</h3>
+          <p>Start in Chenghai, Shantou, for plastic toys such as building blocks, early-learning toys and remote-control products. Confirm mould ownership. Compare mould development, injection and assembly, and confirm which stages are carried out at the address you plan to visit.</p>
+          <h3 id="dongguan">Dongguan · Collectibles</h3>
           <p>Consider Shipai for designer and collectible toys. For other plastic toys, confirm the exact town and production address before setting a <a href="/destinations/guangzhou-dongguan/">Guangzhou and Dongguan factory itinerary</a>. Check how closely the sample follows the design and who owns the character or artwork rights.</p>
-          <h3>Plush toy manufacturers in Chashan, Dongguan</h3>
-          <p>For soft toys, compare fabric, filling, seam construction, needle detection and test records for the intended age group. Ask to see the stages that will be used for your order.</p>
-          <h3>How the areas compare</h3>
-          <ul class="spec-list clean">
-            <li><span class="spec-list__k">Chenghai</span><span class="spec-list__v">Plastic toys. Confirm mould ownership and which steps the supplier runs in-house.</span></li>
-            <li><span class="spec-list__k">Dongguan, including Shipai</span><span class="spec-list__v">Designer and collectible toys. Confirm the site, design fidelity and licensing.</span></li>
-            <li><span class="spec-list__k">Chashan</span><span class="spec-list__v">Plush toys. Confirm needle detection, fabric and filling specifications, and age-specific testing.</span></li>
-          </ul>
-          <h3>Choosing where to start</h3>
+          <h3>Chashan · Plush toys</h3>
+          <p>In Chashan, Dongguan, compare fabric, filling, seam construction, needle detection and test records for the intended age group. Ask to see the stages that will be used for your order.</p>
+          <h3>Yiwu · Stock orders</h3>
           <p>Use the factory clusters for custom orders and production checks. If you need stock toys, small gifts or mixed quantities, start with the <a href="/destinations/yiwu/">Yiwu wholesale market</a>. Ask the seller who makes each item you shortlist before scheduling a factory visit.</p>
         </div>
       </div>
@@ -160,16 +153,12 @@ const wa = waLink('Hi, I am sourcing toys or gifts in China and would like to ch
     <div slot="additional-content">
       <Section>
         <div class="container container--md">
-          <SectionHead center title="Questions buyers ask about China toy manufacturers" />
-          <div class="prose stack">
-            <h3>Where should I look for toy manufacturers in China?</h3>
-            <p>Chenghai is a starting point for plastic toys. Look to Dongguan for designer toys and to Chashan, a town in Dongguan, for plush.</p>
-            <h3>Is a wholesale-market toy supplier a manufacturer?</h3>
-            <p>Ask who moulds, sews, paints and assembles the product, and which of those steps happen at the supplier’s own premises.</p>
-            <h3>Does every Chenghai supplier have its own injection factory?</h3>
-            <p>Suppliers can outsource mould development or injection moulding. Confirm who performs and checks each stage before locking in a visit.</p>
-            <h3>Can a supplier’s certificate prove my toy is compliant?</h3>
-            <p>Check the report against the exact model, materials and production arrangements. Confirm which tests and conformity documents your destination requires before placing an order.</p>
+          <SectionHead title="Questions buyers ask about China toy manufacturers" />
+          <div class="toy-faq">
+            <details><summary>Where should I look for toy manufacturers in China?</summary><p>Chenghai is a starting point for plastic toys. Look to Dongguan for designer toys and to Chashan, a town in Dongguan, for plush.</p></details>
+            <details><summary>Is a wholesale-market toy supplier a manufacturer?</summary><p>Ask who moulds, sews, paints and assembles the product, and which of those steps happen at the supplier’s own premises.</p></details>
+            <details><summary>Does every Chenghai supplier have its own injection factory?</summary><p>Suppliers can outsource mould development or injection moulding. Confirm who performs and checks each stage before locking in a visit.</p></details>
+            <details><summary>Can a supplier’s certificate prove my toy is compliant?</summary><p>Check the report against the exact model, materials and production arrangements. Confirm which tests and conformity documents your destination requires before placing an order.</p></details>
             <h3>Regional and regulatory sources</h3>
             <ul>
               <li><a href="https://www.shantou.gov.cn/tcj/tpxw/content/post_2540586.html">Shantou municipal government: Chenghai toy manufacturing</a></li>

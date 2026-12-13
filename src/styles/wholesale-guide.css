@@ -86,3 +86,12 @@ html:has(.market-guide),.market-sidebar,.market-table__scroll{
 .guide-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .guide-photo-pair .guide-figure{margin-top:20px}
 @media(max-width:600px){.guide-photo-pair{grid-template-columns:minmax(0,1fr);gap:0}.market-prose .guide-figure{margin-top:24px;margin-bottom:28px}}
+
+.market-guide.industry-article{padding-bottom:18px}
+.industry-article .market-hero h1{max-width:1060px;font-size:clamp(29px,3.7vw,46px);line-height:1.15;margin-bottom:18px;text-wrap:balance}
+.industry-article .market-intro{max-width:1020px}
+.industry-article .market-cities{margin-top:18px;gap:0 28px}
+.industry-article .market-cities a{min-height:44px;font-size:15px}
+.industry-article .market-hero{padding-bottom:14px}
+@media(max-width:600px){.industry-article .market-hero h1{text-wrap:pretty}.industry-article .market-cities a{font-size:14px}}
+.industry-article .market-chapter h2{scroll-margin-top:16px}

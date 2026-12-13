@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
-interface Props {items: {k:string; t:string; href:string}[]; city?:string}
-const {items, city} = Astro.props;
-const groups = city ? [
+interface Props {items: {k:string; t:string; href:string}[]; city?:string; industry?:boolean}
+const {items, city, industry} = Astro.props;
+const groups = city || industry ? [
   {title:'Visit guides', links:items.filter(i=>i.href.startsWith('/guides/'))},
   {title:'Products & fairs', links:items.filter(i=>!/^\/(guides|destinations)\//.test(i.href))},
   {title:'Other destinations', links:items.filter(i=>i.href.startsWith('/destinations/'))}
@@ -12,7 +12,7 @@ const groups = city ? [
 ];
 ---
 <nav class="container reading" aria-labelledby="planning-links">
-  <h2 id="planning-links">{city ? `Resources for your ${city} visit` : 'Factory visit resources'}</h2>
+  <h2 id="planning-links">{industry ? 'Related guides and destinations' : city ? `Resources for your ${city} visit` : 'Factory visit resources'}</h2>
   <div class="groups">
     {groups.filter(g=>g.links.length).map(group=><section>
       <h3>{group.title}</h3>

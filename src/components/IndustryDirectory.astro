@@ -1,0 +1,69 @@
+---
+import { industries } from '../data/industry-directory';
+import Icon from './Icon.astro';
+---
+<section class="container catalog">
+  <header>
+    <p class="eyebrow">Industries</p>
+    <h1>China Sourcing Industries and Factory Visit Checks</h1>
+    <p>Find a production region for your product and see which samples, processes and documents to check on site.</p>
+  </header>
+  <div class="actions">
+    <h2 aria-live="polite">{industries.length} industries</h2>
+    <label hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input type="search" placeholder="Search products, cities or checks" aria-label="Search products, cities or checks"/>
+    </label>
+  </div>
+  <div class="head row" aria-hidden="true"><span>Industry</span><span>Where to start</span><span>What to check</span></div>
+  <nav aria-label="Industry guides">
+    {industries.map(item=><a class="row" href={item.href} data-key={[item.name,item.places,item.checks,item.slug].join(' ').toLowerCase()}>
+      <strong>{item.name}</strong><span>{item.places}</span><span>{item.checks}</span><Icon name="arrow" size={17}/>
+    </a>)}
+  </nav>
+  <p hidden class="empty">Try a broader product name or <a href="/contact/">ask about your product</a>.</p>
+</section>
+<script>
+  const catalog = document.querySelector('.catalog')!;
+  const input = catalog.querySelector('input')!;
+  catalog.querySelector('label')!.hidden = false;
+  function filter() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/).map(t=>t.length > 3 ? t.replace(/s$/, '') : t);
+    let count = 0;
+    for(const row of catalog.querySelectorAll<HTMLElement>('[data-key]')){
+      row.hidden = !terms.every(term=>row.dataset.key!.includes(term));
+      if(!row.hidden) count++;
+    }
+    catalog.querySelector('h2')!.textContent = count + (count===1?' industry':' industries');
+    catalog.querySelector<HTMLElement>('.empty')!.hidden = count>0;
+  }
+  input.addEventListener('input',filter);
+  filter();
+</script>
+<style>
+  [hidden]{display:none}
+  .catalog{padding-block:clamp(32px,4vw,56px) 64px}
+  h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.035em;line-height:1.12;text-wrap:balance;max-width:980px;margin:14px 0 18px}
+  header p:last-child{font-size:clamp(17px,1.5vw,19px);line-height:1.65;color:var(--text-secondary);max-width:1040px}
+  .actions,label{display:flex;align-items:center;gap:12px}
+  .actions{margin:40px 0 18px;justify-content:space-between}
+  h2{font-size:24px;letter-spacing:-.02em;margin:0}
+  label{width:min(100%,355px);border:1px solid #d4d8dd;border-radius:7px;padding:0 14px}
+  input{height:46px;font-size:16px;min-width:0;width:100%;border:0;outline:none;background:none}
+  label:focus-within{outline:2px solid var(--color-accent)}
+  .row{display:grid;align-items:center;grid-template-columns:1fr 1fr 1.45fr 20px;gap:24px;padding:22px 12px;border-bottom:1px solid #e2e5e8;font-size:15px;line-height:1.55;text-decoration:none;color:var(--text-secondary)}
+  .head{background:#f6f7f8;font-weight:600;padding-block:12px;font-size:14px;color:var(--text-primary)}
+  strong{font-size:17px;letter-spacing:-.01em;font-weight:600;color:var(--text-primary)}
+  a.row:is(:hover,:focus-visible){background:#fafafa}
+  a.row:is(:hover,:focus-visible) strong{color:var(--color-accent)}
+  .empty{padding:20px 0}
+  @media(max-width:840px){
+    .head{display:none}
+    .actions{border-bottom:1px solid #bbb;padding-bottom:16px;margin-bottom:0}
+    .row{grid-template-columns:1fr 20px;gap:5px 12px;padding:18px 0}
+    .row span{grid-column:1}
+    .row span:first-of-type{color:var(--color-accent);font-size:14px}
+    .row :global(svg){grid-area:1/2/4/3}
+  }
+  @media(max-width:600px){.actions{align-items:start;flex-direction:column;margin-top:24px}label{width:100%}}
+</style>

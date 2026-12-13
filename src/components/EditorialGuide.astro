@@ -1,4 +1,5 @@
 ---
+import GuideContents from './GuideContents.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import navigation from '../data/guide-navigation.json';
 
@@ -39,28 +40,31 @@ const sections = body.split(/(?=<h2\b)/).filter(part => part.trim()).map(section
     '<div class="market-faq-item"><h3>$1</h3><p>$2</p></div>');
 });
 const chapters = headings.filter(h => h.depth === 2);
-const cities = quickLinks;
+const industryShortcuts: Record<string,string[]> = {
+  'bags-luggage':['Baigou','Pinghu','Haining','Guangzhou'],
+  'bicycles-e-bikes':['Tianjin','Wuxi','Pingxiang'],
+  eyewear:['Danyang','Wenzhou','Xiamen'],
+  footwear:['Wenzhou','Jinjiang','Dongguan'],
+  'injection-molding-tooling':['Mold steel','Ownership','DFM review','T1 trials'],
+};
+const cities = industry && industryShortcuts[slug]
+  ? industryShortcuts[slug].map((text,i)=>({text,slug:chapters[i].slug}))
+  : quickLinks;
 const updated = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(frontmatter.updated));
 ---
 <BaseLayout title={frontmatter.title} description={frontmatter.description} current={frontmatter.title} crumbs={crumbs} active={destination ? "destinations" : industry ? "industries" : undefined} article={industry ? { title: frontmatter.title, description: frontmatter.description, datePublished: frontmatter.updated } : undefined} cta={false}>
-  <div class="market-guide">
+  <div class:list={["market-guide", {"industry-article": industry}]}>
     <header class="market-hero" id="article-top">
       <div class="market-meta"><span>{category}</span><span>Updated {updated}</span></div>
       <h1 set:html={title} />
       <div class="market-intro" set:html={intro} />
       {cities.length > 0 && <nav class="market-cities" aria-label="Jump to a topic">
-        <span>{quickLabel}</span>
+        <span>{industry ? 'Jump to' : quickLabel}</span>
         {cities.map(city => <a href={`#${city.slug}`}>{city.text}<span aria-hidden="true">↗</span></a>)}
       </nav>}
     </header>
     <div class="market-reading">
-      <aside class="market-sidebar">
-        <details open>
-          <summary>In this guide</summary>
-          <nav aria-label="Article chapters">{chapters.map((chapter, i) => <a href={`#${chapter.slug}`}><span>{String(i+1).padStart(2,'0')}</span>{chapter.text}</a>)}</nav>
-        </details>
-        <a class="market-back" href="#article-top">Back to top ↑</a>
-      </aside>
+      <GuideContents chapters={industry ? chapters.map(ch => ({...ch, text: ch.text.split(":")[0]})) : chapters} />
       <article class="market-prose">
         <div class="market-editor-note" set:html={note} />
         {sections.map(section => <section class="market-chapter" set:html={section} />)}
@@ -80,27 +84,6 @@ const updated = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',yea
 <script>
   const guide = document.querySelector('.market-guide');
   if (guide) {
-    const navLinks = [...guide.querySelectorAll<HTMLAnchorElement>('.market-sidebar nav a')];
-    const chapterHeads = [...guide.querySelectorAll<HTMLElement>('.market-chapter h2')];
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 140;
-      let active = chapterHeads[0];
-      for (const heading of chapterHeads) if (heading.getBoundingClientRect().top <= offset) active = heading;
-      for (const link of navLinks) {
-        if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
-    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive:true});
-    window.addEventListener('resize', update, {passive:true});
-    update();
-    const details = guide.querySelector('details');
-    if (details && matchMedia('(max-width:600px)').matches) details.open = false;
-    navLinks.forEach(link => link.addEventListener('click', () => {
-      if (details && matchMedia('(max-width:600px)').matches) details.open = false;
-    }));
     for (const region of guide.querySelectorAll<HTMLElement>('.market-table__scroll')) {
       const hint = region.parentElement?.querySelector<HTMLElement>('.market-table__hint span');
       const sync = () => {

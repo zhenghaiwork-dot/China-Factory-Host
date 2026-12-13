@@ -3,30 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/industries.css';
 import Section from '../../components/Section.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
-import OnsitePhoto from '../../components/OnsitePhoto.astro';
-import RelatedNav from '../../components/RelatedNav.astro';
+import IndustryDirectory from '../../components/IndustryDirectory.astro';
+import DestinationReading from '../../components/DestinationReading.astro';
 import { waLink } from '../../data/site.ts';
 
 const title = "China Sourcing Industries and Factory Visit Checks";
 const description =
-  'The categories we vet on the ground: beauty and personal-care packaging, toys, gifts and small commodities, electronics, small appliances, textiles and furniture. Each has its own checks.';
+  'Compare sourcing regions and factory visit checks for electronics, textiles, footwear, toys, packaging, tooling and other products in China.';
 
 const wa = waLink('Hi, I am not sure whether my product category fits what you do.');
-
-const industries = [
-  { k: "Bicycles & e-bikes", t: "Complete builds, electric systems and children’s bikes", href: "/industries/bicycles-e-bikes/" },
-  { k: "Footwear", t: "Women’s, casual and sports shoes", href: "/industries/footwear/" },
-  { k: "Eyewear", t: "Optical lenses, frames and sunglasses", href: "/industries/eyewear/" },
-  { k: "Bags & luggage", t: "Handbags, backpacks and rolling luggage", href: "/industries/bags-luggage/" },
-  { k: "Injection molding & tooling", t: "Mold steel, ownership and T1 trials", href: "/industries/injection-molding-tooling/" },
-  { k: 'Beauty & packaging', t: 'Formula plants vs packaging plants', href: '/industries/beauty-packaging/' },
-  { k: 'Toys, gifts & commodities', t: 'Safety standards, market + factory', href: '/industries/toys-gifts-commodities/' },
-  { k: 'Electronics & smart hardware', t: 'PCB, SMT, assembly, testing', href: '/industries/electronics-smart-hardware/' },
-  { k: 'Small home appliances', t: 'Motors, heating, safety testing', href: '/industries/small-home-appliances/' },
-  { k: 'Textiles & fabrics', t: 'Weaving, dyeing, finishing', href: '/industries/textiles-fabrics/' },
-  { k: 'Furniture & home furnishing', t: 'Materials, structure, packaging', href: '/industries/furniture-home-furnishing/' },
-];
 
 const whatItGives = [
   { k: 'Where it is actually made', v: 'The cluster that really produces it, not the city with the best airport. <a href="/industries/toys-gifts-commodities/">Toys</a> are Shantou and Dongguan; the market floor is <a href="/destinations/yiwu/">Yiwu</a>.' },
@@ -56,54 +41,12 @@ const stages = [
     secondary: { label: 'Ask on WhatsApp', href: wa, external: true },
   }}
 >
-  <section class="hero">
-    <div class="container">
-      <div class="split-7-5">
-        <div>
-          <p class="eyebrow">Industries</p>
-          <h1>China Sourcing Industries and Factory Visit Checks</h1>
-          <p class="lead hero__lead">
-            Every category has a different way of being faked. <a href="/industries/toys-gifts-commodities/">Toys</a> fail on a safety standard;{' '}
-            <a href="/industries/beauty-packaging/">beauty packaging</a> fails when the "factory" is really a trading office. We only publish the
-            categories we actually know how to check on the floor.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="/contact/">Tell us your product — we'll say if we can vet it</a>
-          </div>
-        </div>
-        <div class="hero__media">
-          <PhotoSlot name="INDUSTRIES · THE CHECKS" variant="media">
-            <OnsitePhoto id="03" />
-          </PhotoSlot>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Section tight>
-    <div class="container">
-      <SectionHead
-        title="Six categories, each with its own checks"
-        lead="Each page is written from the ground: what the category actually is, where it is made, and what to verify before you commit."
-      />
-      <div class="related-nav" role="navigation" aria-label="Industries">
-        {
-          industries.map((d) => (
-            <a href={d.href}>
-              <span class="related-nav__k">{d.k}</span>
-              <span class="related-nav__t">{d.t}</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </Section>
-
+  <IndustryDirectory />
   <Section alternate>
     <div class="container container--md">
       <SectionHead
-        title="What an industry page gives you"
-        lead="An industry page is not an encyclopedia. It answers one question: what would go wrong if you bought this category from the wrong supplier."
+        title="How to compare suppliers"
+        lead="Use the same product specification at each stop so you can compare like for like."
       />
       <ul class="spec-list clean">
         {whatItGives.map((w) => (
@@ -122,7 +65,7 @@ const stages = [
     <div class="container container--md">
       <SectionHead
         eyebrow="By project stage"
-        title="What to check changes with where you are."
+        title="What to check at each stage"
         lead="The same category is a different trip at prototype, industrialization and volume. Read the industry page against the stage you are actually at."
       />
       <ul class="spec-list clean">
@@ -139,17 +82,12 @@ const stages = [
     </div>
   </Section>
 
-  <Section alternate>
-    <div class="container">
-      <SectionHead eyebrow="Where next" title="Related pages." />
-      <RelatedNav
+  <DestinationReading
         items={[
           { k: 'Tool', t: 'Manufacturing hub finder', href: '/tools/china-manufacturing-hub-finder/' },
-          { k: 'Page', t: 'All destinations', href: '/destinations/' },
+          { k: 'Page', t: 'Compare manufacturing regions', href: '/destinations/' },
           { k: 'Service', t: 'Factory matching', href: '/services/factory-matching/' },
           { k: 'Guide', t: 'Factory visit checklist', href: '/guides/china-factory-visit-checklist/' },
         ]}
       />
-    </div>
-  </Section>
 </BaseLayout>

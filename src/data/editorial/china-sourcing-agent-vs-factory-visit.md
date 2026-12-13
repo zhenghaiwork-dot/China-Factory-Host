@@ -72,6 +72,8 @@ Going direct removes the agent's fee, **but it does not remove the agent's work*
 
 You do not have to choose one model for everything. Many buyers use a **hybrid approach**: core, high-volume or branded products are sourced directly from vetted factories with on-site visits, while small, one-off or trial SKUs are handled through a sourcing agent. [JH Resourcing](https://www.jhresourcing.com/china-sourcing-agent-vs-direct-factory/) This balances long-term cost control with operational flexibility.
 
+If you already have a factory appointment and need someone on the ground, see what [factory visit accompaniment](/services/on-site-support/#factory-visit-accompaniment) covers.
+
 ## The Middle Path: Visiting Yourself with Independent Local Support
 
 Many buyers do not want to hand their supply chain to a commission-based agent, yet visiting China alone without Mandarin, local transport planning or factory-vetting experience is slow and risky.

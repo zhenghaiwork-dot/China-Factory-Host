@@ -17,7 +17,7 @@ import { waLink } from '../../../data/site.ts';
 
 const title = "Factory Visits Between Canton Fair Phases: Time and Planning";
 const description =
-  'The 140th Canton Fair has two three-day gaps with no exhibition, 20–22 and 28–30 October 2026. What you can fit into them, what to confirm first, and when to wait until after the fair.';
+  'Plan a one-day factory visit from Guangzhou between Canton Fair phases. Check the spring 2027 dates, confirm production access and allow time to return to Pazhou.';
 
 const wa = waLink('Hi, I am at Canton Fair and want to use the days between phases for factory visits.');
 
@@ -26,22 +26,22 @@ const wa = waLink('Hi, I am at Canton Fair and want to use the days between phas
    disagree, so any date change happens in both files in one commit. Phase
    themes stay verbatim below in `phaseThemes`. */
 const schedule = [
-  { id: 'p1', kind: 'phase', name: 'Phase 1', dates: '15–19 Oct', iso: '2026-10-15/2026-10-19', days: 5, note: 'Exhibition open' },
-  { id: 'g1', kind: 'gap', name: 'Gap 1', dates: '20–22 Oct', iso: '2026-10-20/2026-10-22', days: 3, note: 'Switch-over — halls closed' },
-  { id: 'p2', kind: 'phase', name: 'Phase 2', dates: '23–27 Oct', iso: '2026-10-23/2026-10-27', days: 5, note: 'Exhibition open' },
-  { id: 'g2', kind: 'gap', name: 'Gap 2', dates: '28–30 Oct', iso: '2026-10-28/2026-10-30', days: 3, note: 'Switch-over — halls closed' },
-  { id: 'p3', kind: 'phase', name: 'Phase 3', dates: '31 Oct–4 Nov', iso: '2026-10-31/2026-11-04', days: 5, note: 'Exhibition open' },
+  { id: 'p1', kind: 'phase', name: 'Phase 1', dates: '15–19 Apr', iso: '2027-04-15/2027-04-19', days: 5, note: 'Exhibition open' },
+  { id: 'g1', kind: 'gap', name: 'Gap 1', dates: '20–22 Apr', iso: '2027-04-20/2027-04-22', days: 3, note: 'Switch-over — halls closed' },
+  { id: 'p2', kind: 'phase', name: 'Phase 2', dates: '23–27 Apr', iso: '2027-04-23/2027-04-27', days: 5, note: 'Exhibition open' },
+  { id: 'g2', kind: 'gap', name: 'Gap 2', dates: '28–30 Apr', iso: '2027-04-28/2027-04-30', days: 3, note: 'Switch-over — halls closed' },
+  { id: 'p3', kind: 'phase', name: 'Phase 3', dates: '1–5 May', iso: '2027-05-01/2027-05-05', days: 5, note: 'Exhibition open' },
 ];
 
 const scheduleFootnotes = [
-  'Both windows are three days, with the halls closed for switch-over — the suppliers you met are off booth duty. Gap 2 is the quieter, last one: after Phase 3 the fair simply ends.',
-  'After 4 November there is no deadline pulling you back to Pazhou. A multi-province trip becomes possible then — not inside the gaps.',
+  'Allow for supplier travel during each three-day changeover. Confirm that the people you need will be back at the factory.',
+  'After 5 May there is no deadline pulling you back to Pazhou. A multi-province trip becomes possible then — not inside the gaps.',
 ];
 
 const phaseThemes = [
-  { k: 'Phase 1 · 15–19 October', v: 'Advanced manufacturing — appliances and consumer electronics, machinery, vehicles and parts, lighting, hardware and tools.' },
-  { k: 'Phase 2 · 23–27 October', v: 'Quality home life — ceramics, kitchenware, household goods, gifts and festival items, building materials, furniture.' },
-  { k: 'Phase 3 · 31 October – 4 November', v: 'Better living — toys, apparel, textiles and fabrics, shoes and bags, home textiles, stationery, food, sports and leisure.' },
+  { k: 'Phase 1 · 15–19 April', v: 'Advanced manufacturing — appliances and consumer electronics, machinery, vehicles and parts, lighting, hardware and tools.' },
+  { k: 'Phase 2 · 23–27 April', v: 'Quality home life — ceramics, kitchenware, household goods, gifts and festival items, building materials, furniture.' },
+  { k: 'Phase 3 · 1–5 May', v: 'Better living — toys, apparel, textiles and fabrics, shoes and bags, home textiles, stationery, food, sports and leisure.' },
 ];
 
 /* Four conditions, regrouped from the old `decide` rows: the question, the
@@ -50,7 +50,7 @@ const phaseThemes = [
 const readiness = [
   {
     q: 'Is the supplier still available?',
-    action: 'Ask directly: "Will your team be at the factory on 21 October?" Do not assume.',
+    action: 'Ask directly: "Will your team be at the factory on 21 April?" Do not assume.',
     note: 'Exhibitors differ by phase. A supplier you met in Phase 1 may have gone home, or may still be at the venue for a few days.',
   },
   {
@@ -189,7 +189,7 @@ const faqs = [
     title,
     description,
     datePublished: '2026-10-14',
-    dateModified: '2026-10-14',
+    dateModified: '2026-12-13',
     section: 'Factory Visits',
   }}
   cta={{
@@ -206,9 +206,7 @@ const faqs = [
         <p class="eyebrow">Guide</p>
         <h1>Factory Visits Between Canton Fair Phases: Time and Planning</h1>
         <p class="lead hero__lead">
-          The 140th session has two three-day gaps with no exhibition at all, 20–22 and 28–30
-          October 2026. That is enough for factories inside one region, provided the suppliers
-          confirm in writing and you group the visits. It is not enough for a multi-province tour.
+          Have one free day between Canton Fair phases? Plan one factory visit from Guangzhou. Confirm the production address, who will meet you and when the line will run before you book the drive back to Pazhou.
         </p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#checklist-download">Get the visit checklist</a>
@@ -233,19 +231,17 @@ const faqs = [
     <div class="container">
       <SectionHead
         center
-        eyebrow="The 140th session · 2026"
+        eyebrow="The 141st session · 2027"
         title="Three phases, and the two gaps between them."
       />
       <CalendarStrip
-        year="2026"
-        meta="Organiser's schedule — confirm current dates on cantonfair.org.cn"
+        year="2027"
+        meta="Planning dates — check the phase schedule before booking"
         segments={schedule}
         footnotes={scheduleFootnotes}
       />
       <p class="u-mt-6">
-        Because each phase covers different categories, the gaps mostly help buyers who attend more
-        than one phase, or who finish a phase and want to act on what they found before the next one
-        starts.
+        The <a href="https://cief.cantonfair.org.cn/cn/newcollection/detail.aspx?oid=62012">official spring announcement</a> confirms 15 April to 5 May 2027. Check your product phase before arranging travel. If you need a <a href="/services/factory-visit-interpreter/#canton-fair-interpreter">Canton Fair interpreter</a> for a follow-up visit, share the booth notes and sample number before the appointment.
       </p>
       <details class="phase-detail">
         <summary>What each phase covers</summary>

@@ -1,0 +1,87 @@
+---
+import { regions } from '../data/destination-directory';
+import DestinationMap from './DestinationMap.astro';
+import Icon from './Icon.astro';
+const count = regions.flatMap(group => group.places).length;
+---
+<section class="container atlas">
+  <header>
+    <div>
+    <p class="eyebrow">Destinations</p>
+    <h1>China sourcing regions and factory visit destinations</h1>
+    <p class="intro">Find markets and factories by product, from Yiwu’s small goods to Shenzhen’s electronics.</p>
+    <a class="link-arrow" href="/tools/china-manufacturing-hub-finder/">Find a manufacturing hub <Icon name="arrow" size={15}/></a>
+      </div>
+    <DestinationMap />
+  </header>
+  <div class="tools">
+    <h2 aria-live="polite"><span>{count}</span> <span>destinations</span></h2>
+    <label hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input aria-label="Search by city or product" type="search" placeholder="Search by city or product" />
+    </label>
+  </div>
+  {regions.map(group => <section class="region">
+    <h3>{group.name}</h3>
+    <div>{group.places.map(([slug,name,products,terms]) =>
+      <a href={`/destinations/${slug}/`} data-search={[group.name,name,products,terms].join(' ').toLowerCase()}>
+        <strong>{name}</strong><span>{products}</span><Icon name="arrow" size={17}/>
+      </a>)}</div>
+  </section>)}
+  <p hidden class="empty">No matches. Try a city or a broader product name, or <a href="/contact/">ask us where to start</a>.</p>
+  <p class="help">Have a supplier shortlist? <a href="/contact/">Plan a factory visit</a></p>
+</section>
+<script>
+  const atlas = document.querySelector('.atlas')!;
+  const input = atlas.querySelector('input')!;
+  atlas.querySelector('label')!.hidden = false;
+  function filterRegions() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/);
+    let matches = 0;
+    for (const region of atlas.querySelectorAll<HTMLElement>('.region')) {
+      const before = matches;
+      for (const row of region.querySelectorAll<HTMLElement>('[data-search]')) {
+        row.hidden = !terms.every(term => row.dataset.search!.includes(term));
+        if (!row.hidden) matches++;
+      }
+      region.hidden = before === matches;
+    }
+    atlas.querySelector('h2')!.textContent = matches + (matches === 1 ? ' destination' : ' destinations');
+    atlas.querySelector<HTMLElement>('.empty')!.hidden = !!matches;
+  }
+  input.addEventListener('input', filterRegions);
+  filterRegions();
+</script>
+<style>
+  .atlas [hidden]{display:none}
+  header{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:24px;padding:30px 0 44px}
+  @media(max-width:930px){header{grid-template-columns:1fr;gap:10px;padding-bottom:26px}}
+  h1{max-width:1000px;font-size:clamp(32px,3.8vw,54px);line-height:1.09;letter-spacing:-.04em;text-wrap:balance;margin:14px 0 20px}
+  .intro{font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:970px;margin-bottom:16px;color:var(--text-secondary)}
+  .tools,label,.region a{display:flex;align-items:center}
+  .tools{justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid #aeb3ba}
+  h2{font-size:24px;letter-spacing:-.025em;margin:0}
+  label{gap:10px;border:1px solid #d7dade;border-radius:7px;padding:0 14px;color:#636970;width:min(100%,340px)}
+  label:focus-within{outline:2px solid var(--color-accent)}
+  input{height:46px;font:inherit;font-size:16px;background:none;border:0;outline:none;width:100%;min-width:0}
+  .region{display:grid;grid-template-columns:24% 1fr;border-bottom:1px solid #cbd0d5;padding:10px 0}
+  h3{font-size:17px;margin:0;padding:20px 12px 0 0;line-height:1.55;color:var(--color-accent)}
+  .region a{display:grid;grid-template-columns:36% 1fr auto;gap:14px;padding:20px 5px;color:var(--text-primary);text-decoration:none;line-height:1.5}
+  .region a+a{border-top:1px solid #e6e8ea}
+  .region a span{color:var(--text-secondary);font-size:15px}
+  strong{font-size:18px;letter-spacing:-.015em;font-weight:600}
+  .region a:is(:hover,:focus-visible){color:var(--color-accent);background:#fafafa}
+  .help,.empty{margin:28px 0 48px}
+  @media(max-width:850px){
+    .region{grid-template-columns:1fr}
+    h3{padding-top:12px;font-size:15px}
+    .region a{padding:16px 0}
+  }
+  @media(max-width:620px){
+    .tools{align-items:start;flex-direction:column}
+    label{width:100%}
+    .region a{grid-template-columns:1fr auto;gap:4px 12px}
+    .region a span{grid-column:1}
+    .region a :global(svg){grid-area:1/2/3/3}
+  }
+</style>

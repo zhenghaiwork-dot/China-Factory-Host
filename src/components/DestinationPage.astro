@@ -1,4 +1,6 @@
 ---
+import '../styles/destination-refinement.css';
+import { regions } from '../data/destination-directory';
 import Section from './Section.astro';
 import SectionHead from './SectionHead.astro';
 import PhotoSlot from './PhotoSlot.astro';
@@ -10,7 +12,7 @@ import Timeline from './Timeline.astro';
 import Checklist from './Checklist.astro';
 import RedFlags from './RedFlags.astro';
 import VetLink from './VetLink.astro';
-import RelatedNav from './RelatedNav.astro';
+import DestinationReading from './DestinationReading.astro';
 import { VET_STEPS_INLINE } from './../data/site.ts';
 
 /* DestinationPage — the shared skeleton for /destinations/*.
@@ -49,53 +51,63 @@ interface Props {
 }
 const c = Astro.props;
 const creator = c.track === 'creator';
-const buyer = c.track === 'buyer';
+const province = c.cityShort === 'Zhejiang';
 /* The hero photograph is picked once here and handed to the itinerary timeline
    as `exclude`, so a destination page never shows the same frame twice. */
 const heroPick = pickPhoto(c.slotName);
 ---
+<div class="destination-refined place">
 <section class:list={['hero', { 'hero--inverse': creator }]}>
   <div class="container">
-    <div class="split-7-5">
+    <div class="place-head">
       <div>
         <p class="eyebrow">Destination · {c.region}</p>
         <h1 class={creator ? 'display-xl' : undefined}>{c.h1}</h1>
         <p class="lead hero__lead">{c.lead}</p>
         {c.audience && <p class="u-sm u-secondary">{c.audience}</p>}
-        {/* One button, not a pair going to the same page: two buttons both
-            landing on /contact/ is a false choice (director's round-2 ruling).
-            The closing CTA band repeats this action, so the hero keeps it once
-            and drops the duplicate "ask about filming" half. */}
-        <div class="btn-row btn-row--stack">
-          <a class="btn btn--primary" href="/contact/">Plan my trip to {c.cityShort}</a>
+        <div class="place-actions">
+          <a class="btn btn--primary" href="/contact/">Plan my visit</a>
+          <a href="#itinerary">View itinerary <span aria-hidden="true">↓</span></a>
         </div>
-        <ul class="hero__micro">
+        {!province && <ul class="hero__micro">
           {c.micro.map((m) => <li>{m}</li>)}
-        </ul>
+        </ul>}
       </div>
-      <div class="hero__media">
-        <PhotoSlot name={`DEST · ${c.slotName}`} variant={buyer ? 'strip' : 'media'}>
-          <OnsitePhoto id={heroPick} eager />
-        </PhotoSlot>
-      </div>
+      {province ? <nav class="province" aria-label="Zhejiang destinations">
+        <h2>Where to start</h2>
+        {regions[0].places.slice(1).map(([slug,name,products]) =>
+          <a href={`/destinations/${slug}/`}><strong>{name}</strong><span>{products}</span><Icon name="arrow" size={17}/></a>)}
+      </nav> : <div class="hero__media">
+        <PhotoSlot name={c.slotName} variant="media"><OnsitePhoto id={heroPick} eager /></PhotoSlot>
+      </div>}
     </div>
   </div>
 </section>
+<nav class="container place-links" aria-label="On this page">
+  <a href="#overview">Overview</a>
+  <a href={province ? '#where-to-go-by-product' : '#products'}>Products &amp; locations</a>
+  <a href="#itinerary">Itinerary</a>
+  <a href="#filming-access">Filming</a>
+  <a href="#timing">When to visit</a>
+  {Astro.slots.has("fair") && <a href="#yiwu-fair">Yiwu Fair</a>}
+</nav>
 
-<Section>
+<Section id="overview">
   <div class="container container--md">
     <SectionHead
       eyebrow="Why this cluster"
       title={`Sourcing in ${c.cityShort}`}
     />
+    <div class="place-intro">
     <div class="prose stack">
       {c.why.map((p) => <p set:html={p} />)}
     </div>
-    <div class="u-mt-8"><FactGrid items={c.facts} /></div>
+    <FactGrid items={c.facts} />
+    </div>
   </div>
 </Section>
 
-<Section alternate>
+<Section alternate id="products">
   <div class="container container--md">
     <SectionHead
       eyebrow="Categories & markets"
@@ -117,14 +129,14 @@ const heroPick = pickPhoto(c.slotName);
 
 <slot name="regional-stops" />
 
-<Section>
+<Section id="itinerary">
   <div class="container container--md">
     <SectionHead eyebrow="Sample structure" title={c.itinTitle} lead={c.itinLead} />
     <Timeline items={c.itinerary} media={creator} exclude={[heroPick]} />
   </div>
 </Section>
 
-<Section alternate>
+<Section alternate id="filming-access">
   <div class="container container--md">
     <SectionHead
       eyebrow="Filming feasibility"
@@ -145,13 +157,15 @@ const heroPick = pickPhoto(c.slotName);
   </div>
 </Section>
 
-<Section>
+<Section id="timing">
   <div class="container container--md">
-    <SectionHead eyebrow="Timing" title="Best time to come — and when to stay away." />
+    <SectionHead eyebrow="Timing" title="When to plan your visit" />
     <Checklist title="Seasonal windows" numbered items={c.seasons} />
     <RedFlags title="When a visit wastes your money" items={c.timingWarnings} />
   </div>
 </Section>
+
+<slot name="fair" />
 
 <Section alternate>
   <div class="container container--md">
@@ -164,9 +178,6 @@ const heroPick = pickPhoto(c.slotName);
   </div>
 </Section>
 
-<Section>
-  <div class="container">
-    <SectionHead eyebrow="Keep going" title="Other clusters and related categories." />
-    <RelatedNav items={c.related} />
-  </div>
-</Section>
+<DestinationReading city={c.cityShort} items={c.related} />
+
+</div>

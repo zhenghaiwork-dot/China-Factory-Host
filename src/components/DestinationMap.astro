@@ -1,0 +1,47 @@
+---
+import { readFileSync } from 'node:fs';
+import { regions } from '../data/destination-directory';
+
+// Reuse only the boundary paths of the site's decorative map, without its animation.
+const outline = readFileSync('public/images/china-outline.svg', 'utf8');
+const boundaries = Array.from(outline.matchAll(/<path class="draw" [^>]*d="([^"]+)"/g), m => m[1]);
+const routes = new Map(regions.flatMap(group => group.places.map(([slug,name]) => [slug,name] as const)));
+// Approximate locations in the original 1000 x 926.6 coordinate system.
+// Labels sit outside the dense coastal clusters, on separate touch targets.
+const points: [string,string,number,number,number,boolean][] = [
+  ['zhejiang','Zhejiang',750,430,185,false],
+  ['zhuji-datang','Zhuji',755,441,320,false],
+  ['yiwu','Yiwu',750,450,455,false],
+  ['guangzhou-dongguan','Guangzhou',645,562,590,false],
+  ['foshan-shunde','Foshan',639,565,725,false],
+  ['shandong-north','Qingdao',775,317,185,true],
+  ['suzhou-wuxi','Suzhou',764,408,320,true],
+  ['shaoxing-keqiao','Keqiao',765,433,455,true],
+  ['ningbo-hangzhou','Ningbo',780,438,590,true],
+  ['shenzhen','Shenzhen',658,573,725,true],
+];
+---
+<nav aria-label="Choose a destination on the map">
+  <svg viewBox="0 0 1310 930" role="group" aria-label="China sourcing destinations">
+    <g fill="#edf0f2" stroke="#c5cdd2" stroke-width="1.6" fill-rule="evenodd" aria-hidden="true">
+      {boundaries.map(d => <path d={d}/>)}
+    </g>
+    {points.map(([slug,label,x,y,row,right]) => (
+      <a href={`/destinations/${slug}/`} aria-label={routes.get(slug)}>
+        <path d={`M${x} ${y} L${right?964:490} ${row} H${right?1010:366}`} fill="none" stroke="#939da5" stroke-width="2.5"/>
+        <circle cx={x} cy={y} r="7" fill="var(--color-accent)" stroke="white" stroke-width="2" />
+        <rect x={right?1010:0} y={row-65} width={right?300:366} height="130" fill="transparent"/>
+        <text x={right?1030:345} y={row+14} text-anchor={right?'start':'end'}>{label}</text>
+      </a>
+    ))}
+  </svg>
+</nav>
+<style>
+  nav{width:100%;max-width:570px;justify-self:center}
+  svg{display:block;width:100%;height:auto}
+  text{font-size:39px;font-weight:600;stroke:white;stroke-width:13px;paint-order:stroke;fill:var(--text-primary)}
+  a:is(:hover,:focus-visible) text{fill:var(--color-accent);text-decoration:underline}
+  a:is(:hover,:focus-visible) path{stroke:var(--color-accent);stroke-width:5}
+  a:is(:hover,:focus-visible) circle{r:11px}
+  @media(max-width:520px){text{font-size:46px}}
+</style>

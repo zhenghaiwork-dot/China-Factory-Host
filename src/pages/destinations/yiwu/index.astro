@@ -1,9 +1,8 @@
 ---
-import '../../../styles/destination-refinement.css';
+
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import DestinationPage from '../../../components/DestinationPage.astro';
-import Section from '../../../components/Section.astro';
-import SectionHead from '../../../components/SectionHead.astro';
+
 
 const title = "Yiwu Market Sourcing and Supplier Visits";
 const description =
@@ -148,13 +147,13 @@ const description =
     ]}
     vetDesc="Yiwu has a higher share of trading companies than most clusters. The five checks are not optional here — they are the main reason to bring us."
     related={[
-      { k: "Industry guide", t: "Compare lens, frame and sunglasses manufacturers", href: "/industries/eyewear/" },
+      { k: "Industry guide", t: "Eyewear manufacturing regions", href: "/industries/eyewear/" },
       { k: "Timing guide", t: "Best time to visit China for sourcing", href: "/guides/best-time-to-visit-china-sourcing/#best-time-by-manufacturing-region" },
-      { k: 'Travel', t: 'Shanghai to Yiwu: arrival and train planning', href: '/guides/shanghai-to-yiwu/' },
+      { k: 'Travel', t: 'Shanghai to Yiwu by train', href: '/guides/shanghai-to-yiwu/' },
       { k: 'Guide', t: 'Yiwu jewelry buying and sample checks', href: '/guides/yiwu-jewelry-market/' },
       { k: 'Guide', t: 'Yiwu district maps and booth navigation', href: '/guides/yiwu-market-map/' },
       { k: 'Shopping', t: 'Gifts and personal purchases in China', href: '/guides/what-to-buy-in-china/' },
-      { k: 'Trade fairs', t: 'Yiwu fairs — products and upcoming dates', href: '/china-trade-fairs/#filters=city%3DYiwu' },
+      { k: 'Trade fairs', t: 'Yiwu fair dates and products', href: '/china-trade-fairs/#filters=city%3DYiwu' },
       { k: 'Destination', t: 'Shenzhen', href: '/destinations/shenzhen/' },
       { k: 'Destination', t: 'Guangzhou / Dongguan', href: '/destinations/guangzhou-dongguan/' },
       { k: 'Destination', t: 'Ningbo / Hangzhou', href: '/destinations/ningbo-hangzhou/' },
@@ -164,87 +163,56 @@ const description =
         href: '/industries/toys-gifts-commodities/',
       },
     ]}
-  />
-
-  <!-- Yiwu Fair.
-       Added as a sibling section rather than a new prop on DestinationPage.astro:
-       that component drives seven city pages, and the other agent is still writing
-       content into them mid-build — changing shared props would touch all seven at
-       once, with no git to fall back on. This is additive and reversible.
-       Every date and figure below is from the organiser's own site (yiwufair.com),
-       and the date is explicitly deferential to it: fair dates move, and a wrong
-       date on a booking page is worse than no date. -->
-  <Section alternate>
-    <div class="container">
-      <SectionHead
-        eyebrow="Once a year"
-        title="Yiwu Fair: the week the whole market fits under one roof."
-        lead="Every October the market's breadth is compressed into a floor you can walk in a day. It is the single best week of the year to come to Yiwu — provided you follow it with factory days rather than flying home with a bag of samples."
-      />
-      <ul class="spec-list">
-        <li>
-          <span class="spec-list__k">When</span>
-          <span class="spec-list__v"
-            >Every October. The 32nd edition runs 21–24 October 2026 at the Yiwu International
-            Expo Centre.</span
-          >
-        </li>
-        <li>
-          <span class="spec-list__k">Scale</span>
-          <span
-            >Around 3,000 exhibitors over 110,000 m². The preceding edition recorded 186,000
-            buyer visits, roughly 30,200 of them from outside China.</span
-          >
-        </li>
-        <li>
-          <span class="spec-list__k">Why pair it with factories</span>
-          <span
-            >A fair shows you samples and salespeople. A factory shows you the line, the tooling
-            and the real capacity. Doing both in one trip is the point — shortlist on the floor,
-            verify the next morning, 30–60 minutes away.</span
-          >
-        </li>
-        <li>
-          <span class="spec-list__k">What we handle</span>
-          <span
-            >A target list before you land, routing by category on the floor, and one or two
-            factory days immediately after. The market itself stays open throughout.</span
-          >
-        </li>
-        <li>
-          <span class="spec-list__k">Plan around</span>
-          <span
-            >Fair week is also peak Christmas order season, and Yiwu hotels and drivers are
-            booked solid. Fix dates early or the factory days will not fit.</span
-          >
-        </li>
-        <li>
-          <span class="spec-list__k">What we do not do</span>
-          <span
-            >We do not sell booth space, register you as an exhibitor, or act as a commission-taking
-            sourcing agent. You buy from the factory; we get you in front of the right one.</span
-          >
-        </li>
-      </ul>
-      {/* Fair dates are the organiser's to set, not ours. Saying so once, in a
-          sentence, is more useful than echoing a date that will expire — and it
-          keeps the link in prose, where an inline link belongs. */}
-      <p class="u-mt-6">
-        Fair dates are set by the organisers and do move. Confirm the current edition on <a
-          href="https://www.yiwufair.com"
-          target="_blank"
-          rel="noopener">yiwufair.com</a
-        > before booking flights.
-      </p>
-      <p>
-        <a class="link-arrow" href="/trade-shows/">How we combine a trade show with factory visits</a>
-      </p>
-      <p>
-        Yiwu and Canton Fair are often compared, and they are not alternatives to each other so much
-        as answers to different order sizes:{' '}
-        <a href="/guides/is-canton-fair-worth-it-for-small-buyers/">is Canton Fair worth it for small
-        buyers</a> puts both next to Alibaba and 1688 and says which buyer each one suits.
-      </p>
-    </div>
-  </Section>
+  >
+    <section class="container fair" slot="fair" id="yiwu-fair">
+      <div>
+        <p class="eyebrow">October in Yiwu</p>
+        <h2>Yiwu Fair and factory visits</h2>
+        <p class="lead">Use the fair to compare samples. Reserve the next day to see how your shortlisted suppliers make them.</p>
+        <p class="venue"><strong>Yiwu International Expo Centre</strong><br/>32nd edition · 21–24 October 2026</p>
+        <a href="https://www.yiwufair.com/" target="_blank" rel="noopener">Check the next dates on yiwufair.com ↗</a>
+        <details>
+          <summary>Past fair figures</summary>
+          <p>The 2026 edition was advertised with around 3,000 exhibitors across 110,000 m². The preceding edition recorded 186,000 buyer visits, including roughly 30,200 from outside China.</p>
+        </details>
+      </div>
+      <div class="steps">
+        <section>
+          <h3>Before you travel</h3>
+          <p>Choose the products you want to compare and prepare a list of exhibitors. October overlaps with Christmas orders, so confirm factory appointments, hotels and transport early.</p>
+        </section>
+        <section>
+          <h3>On the exhibition floor</h3>
+          <p>Follow a route by product category. Match each sample to a supplier, record the model and ask for the production address. The wholesale market stays open during the fair.</p>
+        </section>
+        <section>
+          <h3>At the factory</h3>
+          <p>Allow one or two days to check the production line, tooling and capacity. Confirm travel times from the actual addresses. We can coordinate visits and accompany you. You buy directly from suppliers.</p>
+        </section>
+        <p class="note">We don’t sell booth space, register exhibitors or act as a commission-based sourcing agent.</p>
+      </div>
+      <div class="links">
+        <a href="/trade-shows/">Combine trade shows with factory visits →</a>
+        <a href="/guides/is-canton-fair-worth-it-for-small-buyers/">Compare Yiwu and Canton Fair for small orders →</a>
+      </div>
+    </section>
+  </DestinationPage>
 </div></BaseLayout>
+<style>
+  .fair{display:grid;grid-template-columns:2fr 3fr;gap:36px 8%;border-top:1px solid #ddd;padding-block:clamp(36px,5vw,72px)}
+  h2{font-size:clamp(30px,3vw,42px);letter-spacing:-.035em;line-height:1.15;margin:16px 0}
+  .fair p:not(.eyebrow){line-height:1.65;color:var(--text-secondary);margin:0}
+  .fair .lead{font-size:18px}
+  .fair .venue:not(.eyebrow){margin:26px 0 6px}
+  strong{color:var(--text-primary)}
+  details{margin-top:16px;font-size:15px}
+  summary{cursor:pointer;padding:10px 0;font-weight:600}
+  .steps{counter-reset:day}
+  .steps section{position:relative;padding-left:42px;counter-increment:day;margin-bottom:22px}
+  .steps section::before{content:counter(day,decimal-leading-zero);position:absolute;left:0;top:3px;font-size:14px;font-weight:600;color:var(--color-accent)}
+  h3{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+  .note{font-size:14px;padding-left:42px}
+  .links{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #ddd;padding-top:22px}
+  .fair a{font-size:15px;font-weight:600}
+  @media(max-width:800px){.fair{grid-template-columns:1fr;gap:24px}}
+</style>

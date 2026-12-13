@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+interface Props {items: {k:string; t:string; href:string}[]; city?:string}
+const {items, city} = Astro.props;
+const groups = city ? [
+  {title:'Visit guides', links:items.filter(i=>i.href.startsWith('/guides/'))},
+  {title:'Products & fairs', links:items.filter(i=>!/^\/(guides|destinations)\//.test(i.href))},
+  {title:'Other destinations', links:items.filter(i=>i.href.startsWith('/destinations/'))}
+] : [
+  {title:'Choose a region',links:items.slice(0,2)},
+  {title:'Prepare a visit',links:items.slice(2)}
+];
+---
+<nav class="container reading" aria-labelledby="planning-links">
+  <h2 id="planning-links">{city ? `Resources for your ${city} visit` : 'Factory visit resources'}</h2>
+  <div class="groups">
+    {groups.filter(g=>g.links.length).map(group=><section>
+      <h3>{group.title}</h3>
+      {group.links.map(link=><a href={link.href}>{link.t}<Icon name="arrow" size={15}/></a>)}
+    </section>)}
+  </div>
+</nav>
+<style>
+  .reading{padding-block:clamp(36px,5vw,72px)}
+  h2{font-size:clamp(27px,2.7vw,36px);letter-spacing:-.03em;margin:0 0 32px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:30px clamp(24px,4vw,64px)}
+  h3{font-size:15px;font-weight:600;letter-spacing:0;color:var(--color-accent);margin:0 0 12px}
+  a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #e0e3e6;padding:14px 0;color:var(--text-primary);font-size:16px;font-weight:500;line-height:1.5;text-decoration:none}
+  a :global(svg){flex:none;color:#818a94}
+  a:is(:hover,:focus-visible),a:hover :global(svg){color:var(--color-accent)}
+  @media(min-width:650px) and (max-width:960px){.groups{grid-template-columns:1fr 1fr}}
+</style>

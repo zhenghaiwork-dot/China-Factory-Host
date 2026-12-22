@@ -1,9 +1,8 @@
 ---
-import { readFileSync } from 'node:fs';
+import outline from '../../public/images/china-outline.svg?raw';
 import { regions } from '../data/destination-directory';
 
 // Reuse only the boundary paths of the site's decorative map, without its animation.
-const outline = readFileSync('public/images/china-outline.svg', 'utf8');
 const boundaries = Array.from(outline.matchAll(/<path class="draw" [^>]*d="([^"]+)"/g), m => m[1]);
 const routes = new Map(regions.flatMap(group => group.places.map(([slug,name]) => [slug,name] as const)));
 // Approximate locations in the original 1000 x 926.6 coordinate system.

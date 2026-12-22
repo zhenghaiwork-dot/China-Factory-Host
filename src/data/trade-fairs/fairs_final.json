@@ -51,11 +51,11 @@
    "industry": "General Sourcing",
    "products_en": "Source factories: household & kitchen ceramics, toys & baby products, sports & outdoor, packaging & gifts, hardware, electronics, stationery",
    "next_edition": {
-    "start": "2026-11-25",
-    "end": "2026-11-27",
-    "display_text": "25-27 Nov 2026; spring edition 23-25 Jun 2027",
+    "start": "2027-06-23",
+    "end": "2027-06-25",
+    "display_text": "Spring 2027: 23-25 Jun 2027 (previous autumn edition: 25-27 Nov 2026)",
     "date_status": "confirmed_by_source",
-    "sort_month": "2026-11"
+    "sort_month": "2027-06"
    },
    "edition_cycle": "Two editions a year",
    "status": "Publish",
@@ -66,8 +66,8 @@
    "nearby_clusters_zh_internal": "慈溪小家电、余姚塑料模具、宁波户外用品与文具、慈溪/余姚家电配套件",
    "overseas_buyer_claims_internal": "官方称\"定向邀约海外采购代表团\"，未公布具体海外买家国别与人数",
    "buyer_services_internal": "纯工厂参展（剔除中间批发商）、供需精准对接会、外贸政策分享会",
-   "editor_notes": "Organizer is a commercial company (Ningbo Xingcheng Exhibition). UFI-certified per organizer site. Do not publish exhibitor/visitor counts without edition and 'organizer-reported'.",
-   "verified_on": "2026-10-15",
+   "editor_notes": "Organizer is a commercial company (Ningbo Xingcheng Exhibition). UFI-certified per organizer site. Spring 2027 edition (23-25 Jun 2027) promoted to primary date per organizer announcement (https://www.jufair.com/information/336360.html); 25-27 Nov 2026 autumn edition kept as historical reference. Do not publish exhibitor/visitor counts without edition and 'organizer-reported'.",
+   "verified_on": "2026-12-22",
    "needs_caveat": false
   },
   {

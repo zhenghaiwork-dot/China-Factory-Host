@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://chinafactoryhost.com/about/how-we-vet-factories/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://chinafactoryhost.com/</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/about/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
+    <loc>https://chinafactoryhost.com/about/how-we-vet-factories/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://chinafactoryhost.com/canton-fair/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/case-studies/</loc>
@@ -18,15 +22,19 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/china-sourcing-trips/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/china-trade-fairs/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/contact/</loc>
     <lastmod>2026-11-14</lastmod>
+  </url>
+  <url>
+    <loc>https://chinafactoryhost.com/destinations/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/foshan-shunde/</loc>
@@ -34,11 +42,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/guangzhou-dongguan/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/destinations/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/ningbo-hangzhou/</loc>
@@ -46,51 +50,55 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/shandong-north/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/shaoxing-keqiao/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/shenzhen/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/suzhou-wuxi/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/yiwu/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/destinations/zhejiang/canton-fair-to-zhejiang-factory-visits/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/zhejiang/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://chinafactoryhost.com/destinations/zhejiang/canton-fair-to-zhejiang-factory-visits/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/destinations/zhuji-datang/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/factory-visits/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/faq/</loc>
     <lastmod>2026-11-13</lastmod>
   </url>
   <url>
+    <loc>https://chinafactoryhost.com/guides/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://chinafactoryhost.com/guides/1688-vs-alibaba/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/alipay-for-foreigners/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/best-time-to-visit-china-sourcing/</loc>
@@ -126,15 +134,15 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/china-plug-type-travel-adapter/</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/guides/china-sourcing-agent-vs-factory-visit/</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
   <url>
+    <loc>https://chinafactoryhost.com/guides/china-sourcing-agent-vs-factory-visit/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://chinafactoryhost.com/guides/china-travel-apps/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/china-visa-for-buyers/</loc>
@@ -142,7 +150,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/china-wholesale-markets/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/chinese-calendar/</loc>
@@ -174,15 +182,11 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/hangzhou-silk-market/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/how-to-plan-a-china-factory-visit/</loc>
     <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/guides/</loc>
-    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/is-canton-fair-worth-it-for-small-buyers/</loc>
@@ -190,7 +194,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/products-to-import-from-china/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/questions-to-ask-china-factory-visit/</loc>
@@ -198,7 +202,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/shanghai-to-yiwu/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/shenzhen-electronics-market-huaqiangbei/</loc>
@@ -210,7 +214,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/travel-essentials/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/verify-canton-fair-suppliers/</loc>
@@ -218,15 +222,15 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/visit-factories-between-canton-fair-phases/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/what-to-buy-in-china/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/yiwu-jewelry-market/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/guides/yiwu-market-map/</loc>
@@ -237,8 +241,8 @@
     <lastmod>2026-10-14</lastmod>
   </url>
   <url>
-    <loc>https://chinafactoryhost.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://chinafactoryhost.com/industries/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/bags-luggage/</loc>
@@ -246,7 +250,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/beauty-packaging/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/bicycles-e-bikes/</loc>
@@ -254,7 +258,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/electronics-smart-hardware/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/eyewear/</loc>
@@ -266,11 +270,7 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/furniture-home-furnishing/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/industries/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/injection-molding-tooling/</loc>
@@ -278,15 +278,15 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/small-home-appliances/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/textiles-fabrics/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/industries/toys-gifts-commodities/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/plan-my-trip/</loc>
@@ -299,6 +299,10 @@
   <url>
     <loc>https://chinafactoryhost.com/privacy/</loc>
     <lastmod>2026-10-17</lastmod>
+  </url>
+  <url>
+    <loc>https://chinafactoryhost.com/services/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/services/brand-sourcing-visit/</loc>
@@ -318,39 +322,39 @@
   </url>
   <url>
     <loc>https://chinafactoryhost.com/services/factory-visit-interpreter/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/services/factory-visit-planning/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://chinafactoryhost.com/services/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://chinafactoryhost.com/services/on-site-support/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/services/on-site-support/filming-coordination/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
   <url>
-    <loc>https://chinafactoryhost.com/services/on-site-support/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://chinafactoryhost.com/tools/</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/tools/china-manufacturing-hub-finder/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/tools/factory-visit-scorecard/</loc>
     <lastmod>2026-10-15</lastmod>
   </url>
   <url>
-    <loc>https://chinafactoryhost.com/tools/</loc>
-    <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
     <loc>https://chinafactoryhost.com/trade-shows/</loc>
     <lastmod>2026-10-15</lastmod>
+  </url>
+  <url>
+    <loc>https://chinafactoryhost.com/who-we-help/</loc>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/who-we-help/brand-founders/</loc>
@@ -363,10 +367,6 @@
   <url>
     <loc>https://chinafactoryhost.com/who-we-help/first-time-buyers/</loc>
     <lastmod>2026-11-12</lastmod>
-  </url>
-  <url>
-    <loc>https://chinafactoryhost.com/who-we-help/</loc>
-    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://chinafactoryhost.com/who-we-help/procurement-teams/</loc>

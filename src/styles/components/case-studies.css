@@ -1,0 +1,108 @@
+/* ============================================================
+   17. FilterGrid + CaseCard（第 5.10 节 / §7.3）
+   ============================================================ */
+.filter {
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+@media (min-width: 1024px) { .filter { padding: var(--space-6); } }
+/* .filter__row / .filter__legend / .filter__chips removed 2026-10-01 (dead CSS
+   pass): the case-study filter renders .chip buttons inside .filter directly,
+   with no row/legend/chips wrappers. */
+/* Filter chip = a control: 4px radius, ≥3:1 boundary. It is NOT a pill — there
+   is no pill radius left in the scale (§4.1). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);   /* was a bare 6px, off the spacing ladder */
+  background: var(--color-surface);
+  border: var(--border-control);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+.chip:hover { border-color: var(--border-ink-color); background: var(--color-surface-subtle); }
+.chip[aria-pressed="true"] { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-text); }
+.chip svg { width: 14px; height: 14px; display: none; }
+.chip[aria-pressed="true"] svg { display: block; }
+.chip:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* .filter__meta removed 2026-10-01 (dead CSS pass): app.js renders the count
+   into [data-filter-count] inside .filter, with no .filter__meta wrapper. */
+.filter__count { font-family: var(--font-body); font-size: var(--fs-micro); letter-spacing: var(--ls-micro); color: var(--text-muted); text-transform: uppercase; }
+
+.case-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 768px) { .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-card);
+  /* 2026-09-20 audit P2-1: the card is an <a>, so the global a:hover recolours
+     it — but `color` was not in the transition list, so the text snapped while
+     the border/shadow/transform moved smoothly. */
+  transition: border-color var(--duration-fast) var(--ease-out),
+              color        var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+.case-card:hover {
+  border-color: var(--border-hover-color);
+  box-shadow: var(--shadow-card-hover);
+  /* -3px, was -4px. Every other card in the family (--split-card, --service-card,
+     .pillar, .related-nav a) lifts 3px, and /case-studies/ puts .case-card and
+     .related-nav a side by side, where a 1px difference in lift reads as one
+     card being stickier than the other. (audit-visual.md P2-8)
+     The -4px on :has(.link-arrow:hover) is a DIFFERENT step — that one is the
+     control-driven lift, and it is still 4px by design. */
+  transform: translateY(-3px);
+}
+.case-card:active { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+.case-card:hover .case-card__media { overflow: hidden; }
+/* V4 craft: the image zoom must be SLOWER than the card lift (600ms vs 220ms)
+   or the two motions read as one jittery move. */
+.case-card:hover .case-card__media .photo-slot { transform: scale(1.05); }
+/* §7.2 "uniform image height": every card in a grid resolves --card-media-h to
+   the same number at the same viewport, so a 3-up desktop row and a 1-up mobile
+   stack both keep a level baseline. A 16/9 ratio does not — it tracks width. */
+.case-card__media { display: block; position: relative; overflow: hidden; height: var(--card-media-h); }
+.case-card__media .photo-slot {
+  height: 100%;
+  aspect-ratio: auto;
+  box-shadow: none;
+  transition: transform var(--duration-media) var(--ease-out);
+}
+/* The media must inherit the card's top corners or it squares off the radius —
+   a classic cheap-looking seam. */
+.case-card__media { border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; }
+.case-card__type { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 2; display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: calc(100% - var(--space-6)); }
+.case-card__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); flex: 1 1 auto; }
+.case-card__title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: var(--lh-h4); }
+/* .case-card__field-k / -v / .case-card__fields removed 2026-10-01 (dead CSS
+   pass): CaseCard.astro renders its spec rows as .spec-list, not as a
+   case-card__fields grid. */
+.case-card__result { display: flex; align-items: flex-start; gap: var(--space-2); font-family: var(--font-body); font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--color-accent); line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
+.case-card__result svg { width: 16px; height: 16px; margin-top: var(--space-1); flex: none; }
+.case-card__info { font-size: var(--fs-caption); color: var(--color-text-muted); }
+.case-card[hidden] { display: none; }
+
+/* .filter-empty and its __icon/__title/__body/__actions children removed
+   2026-10-01 (dead CSS pass): app.js's filter contract is the ATTRIBUTE
+   [data-filter-empty] (see the markup contract comment in src/scripts/app.js §5)
+   — the class-based panel these rules styled was never emitted. */

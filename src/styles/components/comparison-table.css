@@ -1,0 +1,87 @@
+/* ============================================================
+   10. ComparisonTable（第 5.6 节）
+   ============================================================ */
+.cmp {
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+@media (min-width: 1024px) { .cmp { padding: var(--space-8); } }
+.cmp-table { width: 100%; border-collapse: collapse; }
+.cmp-table th, .cmp-table td { text-align: left; vertical-align: top; }
+.cmp-table thead th {
+  background: var(--color-surface);
+  border-bottom: var(--border-emphasis);
+  padding: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+}
+.cmp-table thead th.is-featured {
+  background: var(--color-surface);
+  border-left: var(--border-divider);
+  border-right: var(--border-divider);
+  border-top: 3px solid var(--green-700);
+}
+.cmp-table thead th:not(.is-featured) { background: var(--surface-tint); border-left: var(--border-divider); }
+.cmp-table__labelcol { width: 220px; }
+.cmp-table tbody th {
+  width: 220px;
+  padding: var(--space-4);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  border-bottom: var(--border-divider);
+  border-left: var(--border-divider);
+}
+.cmp-table tbody td {
+  padding: var(--space-4);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  background: var(--surface-tint);
+  border-bottom: var(--border-divider);
+  border-left: var(--border-divider);
+}
+.cmp-table tbody td:last-child { border-right: var(--border-divider); }
+.cmp-table tbody tr td.featured-cell { background: var(--color-surface); color: var(--text-primary); font-weight: var(--fw-medium); border-left: var(--border-divider); border-right: var(--border-divider); }
+.cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
+/* .row-featured removed 2026-10-01 (dead CSS pass): .cmp-table marks the
+   featured column with .featured-cell on the td, not a row class. */
+.cmp-head-sub { display: block; font-family: var(--font-body); font-size: var(--fs-micro); font-weight: 400; letter-spacing: var(--ls-micro); color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
+.cmp-price { font-family: var(--font-body); font-size: var(--fs-data-lg); font-weight: var(--fw-semibold); color: var(--color-text); line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+.cmp-cell { display: flex; align-items: flex-start; gap: var(--space-2); }
+.cmp-cell svg { width: 16px; height: 16px; margin-top: var(--space-1); flex: none; }
+.cmp-footnote { margin-top: var(--space-5); font-size: var(--fs-caption); color: var(--color-text-muted); max-width: 76ch; }
+.cmp-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* 桌面显示表格 / 移动显示卡片 —— 同一份数据两种渲染 */
+.cmp-desktop { display: none; }
+.cmp-mobile  { display: block; }
+@media (min-width: 1024px) {
+  .cmp-desktop { display: block; }
+  .cmp-mobile  { display: none; }
+}
+.cmp-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.cmp-card {
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.cmp-card--featured { border-color: var(--border-strong-color); border-top: 3px solid var(--green-700); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.cmp-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.cmp-card__name { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
+.cmp-card__rows { margin: 0; padding: 0; list-style: none; display: grid; }
+.cmp-card__rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-3); padding: var(--space-3) 0; border-top: var(--border-hairline); }
+.cmp-card__rows li > * { min-width: 0; overflow-wrap: anywhere; }
+.cmp-card__rows li:first-child { border-top: 0; }
+.cmp-card__k { font-size: var(--fs-caption); color: var(--text-muted); }
+.cmp-card__v { font-size: var(--fs-body-sm); color: var(--text-secondary); text-align: right; }
+.cmp-card__cta { margin-top: var(--space-5); }
+.cmp-card__cta .btn { width: 100%; }
+@media (max-width: 480px) {
+  .cmp-card__rows li { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .cmp-card__v { text-align: left; }
+}

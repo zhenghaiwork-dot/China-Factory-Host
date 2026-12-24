@@ -1,0 +1,165 @@
+/* ============================================================
+   3. PhotoSlot（V3 第 8.5 节）— 「底片 / Plate」
+   ------------------------------------------------------------
+   V2 drew a blueprint: 24px grid, two diagonal crop ticks, an isometric
+   factory line drawing, `[ PHOTO — XXX ]` in brackets, an amber Placeholder
+   badge and a looping shimmer. Its problem was not that it looked unprofessional
+   — it was that it announced "something is missing here", eight times a page.
+
+   V3 stopped pretending the slot is an image. It is a quiet sheet of tinted
+   paper with a nameplate in the corner, like a gallery wall waiting for its
+   painting. No grid, no ticks, no glyph, no shimmer, no badge.
+
+   V4 (2026-09-18) composes that empty state instead of just tinting it. Sixty
+   flat fields read as a wireframe; the plate now reads as deliberate negative
+   space: cool two-stop gradient · one hairline edge · a single 135° hatch that
+   fades out before it reaches the type · a short editorial rule (the same
+   grammar as .eyebrow::before) · two lines of quiet type. Still no grid, no
+   tick, no glyph, no badge, no shimmer, and nothing photographic.
+
+   Every colour is a --slot-* variable so §24b can re-point the whole plate
+   inside a dark band in ONE block instead of re-authoring it.
+   ============================================================ */
+.photo-slot {
+  --slot-bg-1: var(--ink-050);                  /* #F4F6FA — cool, not warm */
+  --slot-bg-2: var(--ink-100);                  /* #E6EBF5 */
+  --slot-edge: var(--border-strong-color);      /* #CDD2D8 — the "cut line" */
+  --slot-line: color-mix(in srgb, var(--ink-950) 5.5%, transparent);   /* hatch · ink at ~5% */
+  --slot-ink:  var(--text-muted);               /* #616670 · 5.76:1 on #FFF */
+
+  position: relative;
+  display: block;
+  max-width: 100%;                /* never push a flex/grid parent wider */
+  aspect-ratio: var(--slot-ratio, var(--ratio-plate));
+  background-image: linear-gradient(152deg, var(--slot-bg-1) 0%, var(--slot-bg-2) 100%);
+  box-shadow: inset 0 0 0 1px var(--slot-edge);
+  overflow: hidden;
+}
+
+/* The one graphic element. A 135° hairline hatch, strongest at the top-right
+   corner and dissolved before it reaches the label bottom-left — so the texture
+   gives the plate a direction without ever competing with the type. */
+.photo-slot__mark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(135deg,
+    var(--slot-line) 0 1px, transparent 1px 10px);
+  /* mask-image reads the ALPHA channel only, so the hue of these stops is
+     irrelevant — near-black --ink-1000 behaves exactly like the pure black
+     that used to be written here. Referencing a token keeps it off the
+     literal-colour list. */
+  -webkit-mask-image: linear-gradient(to bottom left,
+    var(--ink-1000) 0%, color-mix(in srgb, var(--ink-1000) 40%, transparent) 44%, transparent 76%);
+          mask-image: linear-gradient(to bottom left,
+    var(--ink-1000) 0%, color-mix(in srgb, var(--ink-1000) 40%, transparent) 44%, transparent 76%);
+}
+
+/* The nameplate. It is real text, not decoration — it says what belongs on this
+   plate, which is exactly the information a placeholder owes the reader.
+   Weakness comes from 11px × tracked uppercase in a corner, NOT from failing
+   contrast: #616670 on the darkest stop (#E6EBF5) is 4.82:1 ✅ AA. */
+.photo-slot__label {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+/* 28px rule — the site's own eyebrow grammar, not a crop tick. */
+.photo-slot__label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  margin-bottom: var(--space-2);
+  background: var(--slot-edge);
+}
+.photo-slot__name {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-micro);
+  text-transform: uppercase;
+  color: var(--slot-ink);
+  font-variant-numeric: tabular-nums lining-nums;
+  /* Long slot codes (VETTING-CHECKLIST-COVER) break instead of overflowing. */
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Honest, and deliberately second-tier: sentence case, regular weight. */
+.photo-slot__note {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  line-height: var(--lh-label);
+  letter-spacing: 0.01em;
+  color: var(--slot-ink);
+}
+
+/* A real photograph switches the plate decoration off — but NOT the ratio, so
+   dropping in the real file never reflows the page (§8.5). */
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-slot:has(img) { background-image: none; box-shadow: none; }
+.photo-slot:has(img) .photo-slot__mark,
+.photo-slot:has(img) .photo-slot__label { display: none; }
+
+.photo-slot--hero   { --slot-ratio: 16 / 9; }
+.photo-slot--media  { --slot-ratio: 4 / 3; }
+.photo-slot--card   { --slot-ratio: 16 / 9; }
+.photo-slot--thumb  { --slot-ratio: 3 / 2; }
+.photo-slot--avatar { --slot-ratio: 1 / 1; }
+.photo-slot--strip  { --slot-ratio: 21 / 9; }
+.photo-slot--doc    { --slot-ratio: 1 / 1.414; }
+
+/* Below ~64px on the short edge there is no room for a nameplate (§8.5):
+   the avatar degrades to a plain tinted field, the thumbnail keeps the name
+   only and drops the second line. */
+.photo-slot--avatar .photo-slot__label { display: none; }
+.photo-slot--thumb  .photo-slot__note  { display: none; }
+
+/* Narrow plates (the 120px .download__thumb doc, thumbs in a timeline column)
+   get the tighter inset so the type never sits on the edge. Mobile-first: the
+   tight inset is the DEFAULT and the tablet tier widens it.
+   (Was `@media (max-width: 600px)`; 600 is not a tier, so 601–767 now also uses
+   the tight inset. It is a 4px inset difference on a plate label.) */
+.photo-slot__label {
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  gap: 1px;
+}
+.photo-slot__label::before { margin-bottom: var(--space-1); }
+@media (min-width: 768px) {
+  .photo-slot__label {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    gap: 2px;
+  }
+  .photo-slot__label::before { margin-bottom: var(--space-2); }
+}
+
+/* §24b — the dark band re-points the plate, it does not re-author it. One block
+   switches every colour the plate paints with, exactly like the band's semantic
+   --color-text* remap. Contrast re-measured inside the band:
+     · text  --on-inverse-text-muted #8A8F99 on #232120 = 5.41:1 ✅ AA
+     · edge  goes LIGHT (rgba(245,242,238,.16)) on purpose — --on-inverse-border
+             #33302C on #232120 is ~1.2:1 and the frame would dissolve.
+     · hatch --on-inverse-grid, the band's own texture value.               */
+.section--inverse .photo-slot,
+.hero--inverse      .photo-slot,
+.cta--inverse       .photo-slot,
+.hero-full          .photo-slot {
+  --slot-bg-1: var(--surface-inverse-2);        /* #232120 */
+  --slot-bg-2: var(--ink-950);                  /* #1A1917 */
+  --slot-edge: var(--on-inverse-border-subtle);
+  --slot-line: var(--on-inverse-grid);
+  --slot-ink:  var(--on-inverse-text-muted);
+}

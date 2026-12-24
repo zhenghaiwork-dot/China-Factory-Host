@@ -1,0 +1,124 @@
+/* ============================================================
+   7. AudienceSplitter（第 5.3.2 节）
+   ============================================================ */
+.splitter__q {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+.splitter__grid { display: grid; gap: var(--space-4); }
+@media (min-width: 768px) { .splitter__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); } }
+.split-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  /* 不能写 color: inherit —— 那会继承深色 band 的文字色；
+     写 var(--color-text)，由上面的「有底组件」复位规则保证始终相对自身底色 */
+  color: var(--color-text);
+  overflow: hidden;
+  /* V4 craft: a card on white carries a soft two-layer shadow even at rest —
+     flat-on-flat is what read as "cheap" next to the Elementor reference. */
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+.split-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+}
+/* Card identity edges: coherent pairing between top accent bar and card icon.
+   Creator = near-black industrial editorial; Buyer = deep ink green. Red stays reserved for primary CTA. */
+.split-card--creator::before { background: var(--ink-950); }
+.split-card--buyer::before   { background: var(--green-700); }
+@media (min-width: 1024px) {
+  .split-card { padding: var(--space-8); }
+  .split-card--creator,
+  .split-card--buyer { padding-top: calc(var(--space-8) + 4px); }
+}
+/* The edge is absolutely positioned, so it does not push content down on its
+   own. Cards that actually paint it add the 4px back as top padding, which
+   keeps the optical gap between the edge and the first line at 24px — the
+   same as .service-card, which carries no edge at all.
+   Cards WITHOUT a modifier (e.g. the "what we do" trio on /) paint nothing
+   there, so they keep the plain symmetric 24px instead of an unexplained
+   28/24 split. (audit-visual.md P1-3) */
+.split-card--creator,
+.split-card--buyer { padding-top: calc(var(--space-6) + 4px); }
+/* ---------- M7: the card is an <article>, not a link ----------
+   It was rebuilt as <article> + a single .link-arrow, but the old hover lift
+   stayed on the card: mousing anywhere over it lifted the card 2px and nothing
+   happened on click (cursor is still default). The affordance has to come from
+   the thing that IS clickable, so the lift is driven by :has(.link-arrow:hover).
+   The card itself only deepens its border. */
+/* V4 craft: hover is now MULTI-DIMENSIONAL — the reference lifts the card 4px,
+   deepens the shadow, warms the border toward the brand AND slides the arrow.
+   One channel alone (border-color only) is what looked unfinished. */
+.split-card:hover {
+  border-color: var(--border-hover-color);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+/* 2026-09-20 audit P1-3: .split-card was the one card family still without a
+   pressed state (homepage audience cards + /services/). */
+.split-card:active { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+.split-card:has(.link-arrow:hover) { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
+.split-card .link-arrow svg { transition: transform var(--duration-base) var(--ease-out); }
+.split-card:hover .link-arrow svg { transform: translateX(4px); }
+/* Reference: card icons are LARGE (~40px) and COLOURED — red on one card, teal
+   on the next. Two-tone line glyphs are the single biggest source of the
+   reference site's polish, and a 24px ink glyph carries none of it. The
+   "accent ≤3 per screen" rule belonged to the oxblood direction and no longer
+   applies: the reference uses its red freely in icon work. */
+.split-card__icon { width: 40px; height: 40px; color: var(--ink-700); margin-bottom: var(--space-4); }
+.split-card__icon svg { width: 40px; height: 40px; stroke-width: 1.5; }
+.split-card--buyer .split-card__icon { color: var(--green-700); }
+.split-card__title { margin-bottom: var(--space-3); }
+/* Short rule under the card title — the reference separates title from body
+   with a hairline on every card. */
+.split-card__title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.18;
+  margin-top: var(--space-3);
+}
+.split-card__desc { font-size: var(--fs-body-sm); color: var(--color-text-secondary); max-width: 46ch; }
+.split-card__bullets { margin: var(--space-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.split-card__bullets li { display: flex; gap: var(--space-2); font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.split-card__bullets svg { width: 16px; height: 16px; margin-top: var(--space-1); }
+/* 2026-09-20 audit: these inline links inside a feature list measured 18px
+   tall. inline-block + padding gives them a 44px hit area without disturbing
+   the line rhythm (the list gap absorbs it). */
+.split-card__bullets a { display: inline-block; padding-block: 13px; }
+.split-card__evidence {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--border-divider);
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-mono-tag);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* Same caption-tier check as the rest (16px). No margin-top here: this row is
+   `display:flex; align-items:center`, so the glyph is centred on the text
+   already — adding the 4px optical offset the list rules use would push it low.
+   (audit-visual.md P1-2 missed this one; it is the only centred check row.) */
+.split-card__evidence svg { width: 16px; height: 16px; color: var(--color-verified); flex: none; }
+/* §6.6: a split card is itself the link — zero buttons inside it. */
+.split-card__cta { margin-top: auto; padding-top: var(--space-5); }

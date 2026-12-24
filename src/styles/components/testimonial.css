@@ -1,0 +1,41 @@
+/* ============================================================
+   19. TestimonialBlock（第 5.12 节）
+   ============================================================ */
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+}
+/* No decorative "::before quote glyph": Testimonial.astro already wraps the copy
+   in typographic quotation marks (&#8220;…&#8221;), so a second quote mark in
+   the corner would double up. This block is separated by its CONTENT instead —
+   large quoted text + avatar + verified chip are a combination no other block
+   carries — plus it is one of only two shadowed surfaces on a page (the other
+   being .vet-link, which is an action bar and looks nothing like it). */
+.testimonial__quote { font-size: var(--fs-lead); line-height: 1.5; color: var(--color-text); max-width: 58ch; margin: 0; }
+.testimonial__by { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+/* .testimonial__avatar removed 2026-10-01 (dead CSS pass): the byline renders
+   .testimonial__initial (an initials plate), never an avatar image. */
+.testimonial__initial {
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center;
+  background: var(--color-surface-subtle);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm); font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+}
+.testimonial__name { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--color-text); }
+.testimonial__role { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.testimonial__verified { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-body); font-size: var(--fs-micro); letter-spacing: var(--ls-micro); text-transform: uppercase; color: var(--color-accent); margin-top: 2px; }
+.testimonial__verified svg { width: 12px; height: 12px; }
+/* Consistent with .caveat above: dashed = provisional / awaiting real content. */
+.testimonial--empty { border: var(--border-dashed); background: var(--color-surface-subtle); box-shadow: none; }
+.testimonial--empty .testimonial__quote { font-size: var(--fs-body); color: var(--color-text-secondary); }
+/* .testimonial-grid removed 2026-10-01 (dead CSS pass): testimonials are
+   dropped into the page grid by the page, not into a .testimonial-grid. */

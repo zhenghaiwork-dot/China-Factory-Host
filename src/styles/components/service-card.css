@@ -1,0 +1,93 @@
+/* ============================================================
+   9. ServiceCard（第 5.5 节）
+   ============================================================ */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);   /* §4.1: cards are 8px, never more */
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+/* M7: same correction as .split-card — the card is a container, the .link-arrow
+   inside it is the control. Lift on the control's hover, not on the card's. */
+.service-card:hover {
+  border-color: var(--border-hover-color);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+.service-card:has(.link-arrow:hover) { box-shadow: var(--shadow-card-hover); transform: translateY(-4px); }
+/* 2026-09-20 audit P1-3: hover lifts the card to -3/-4px but pressing it did
+   nothing. Settling to -1px (not 0) reads as "pressed, still raised". */
+.service-card:active { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+.service-card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.service-card .link-arrow svg { transition: transform var(--duration-base) var(--ease-out); }
+.service-card:hover .link-arrow svg { transform: translateX(4px); }
+/* V3 §7.3: no tinted square behind the glyph. An icon on a coloured chip is
+   Elementor grammar; the glyph alone, straight onto the card, is editorial. */
+/* Same reference-driven correction as .split-card__icon: large, coloured, and
+   alternating red / teal down the row so a 3-up grid reads as designed rather
+   than as a list. The "no tinted square behind the glyph" rule still holds —
+   the glyph is bare on the card, just bigger and coloured. */
+.service-card__icon {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  margin-bottom: var(--space-4);
+  color: var(--ink-700);
+}
+.service-card__icon svg { width: 40px; height: 40px; color: currentColor; stroke-width: 1.5; }
+/* 3-col grid: middle column teal so every row reads red / teal / red */
+.service-card:nth-of-type(3n + 2) .service-card__icon { color: var(--green-700); }
+.service-card__title { margin-bottom: var(--space-2); }
+.service-card__title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.18;
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.service-card__desc { font-size: var(--fs-body-sm); color: var(--color-text-secondary); }
+.service-card__list { margin: var(--space-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.service-card__list li { display: flex; gap: var(--space-2); font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.service-card__list svg { width: 16px; height: 16px; margin-top: var(--space-1); color: var(--color-verified); }
+.service-card__cta { margin-top: auto; padding-top: var(--space-5); }
+.service-card__cta .link-arrow { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); }
+
+/* "Plan ahead" is signalled three ways — caution badge, dashed edge, sunken
+   surface — so the card no longer needs to be faded. Opacity 0.72 dropped the
+   body text to roughly 4.4:1; the state reads clearly without it. */
+.service-card--soon {
+  background: var(--color-surface-subtle);
+  border: var(--border-dashed);
+}
+.service-card--soon:hover { transform: none; box-shadow: none; border-color: var(--border-strong-color); }
+.service-card__soon-badge { position: absolute; top: var(--space-4); right: var(--space-4); }
+.service-card { position: relative; }
+
+/* 2026-09-20 audit fixes, all on the same component:
+   · P0-3  min-height 44px — these links measured 22–30px tall and are the
+           "next step" affordance on 10 routes.
+   · P1-1  transition on `color`: the SVG already animated its 3px slide while
+           the label snapped to the hover colour instantly. Two channels moving
+           at different speeds is exactly what reads as cheap.
+   · P1-3  :active — no pressed feedback at all before. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-link);
+  text-decoration: none;
+  min-height: 44px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.link-arrow svg { width: 14px; height: 14px; transition: transform var(--duration-fast) var(--ease-out); }
+.link-arrow:hover { color: var(--color-accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.link-arrow:hover svg { transform: translateX(3px); }
+.link-arrow:active { color: var(--color-accent); opacity: 0.7; }

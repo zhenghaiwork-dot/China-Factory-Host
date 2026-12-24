@@ -1,0 +1,83 @@
+/* ============================================================
+   11. CostComparisonTable（第 5.7 节）
+   ============================================================ */
+.cost-desktop { display: none; }
+.cost-mobile  { display: block; }
+@media (min-width: 1024px) {
+  .cost-desktop { display: block; }
+  .cost-mobile  { display: none; }
+}
+.cost-table { width: 100%; border-collapse: collapse; }
+.cost-table caption { text-align: left; }
+.cost-table th, .cost-table td { padding: var(--space-4); text-align: left; border-bottom: var(--border-divider); }
+.cost-table thead th {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  border-bottom: var(--border-emphasis);
+}
+.cost-table thead th:nth-child(2) { background: var(--surface-tint); color: var(--text-secondary); }
+.cost-table thead th:nth-child(3) { background: var(--color-surface); color: var(--text-primary); border-top: 3px solid var(--green-700); border-left: var(--border-divider); border-right: var(--border-divider); }
+.cost-table tbody tr { transition: background-color var(--duration-instant) var(--ease-out); }
+.cost-table tbody tr:hover th { background: var(--surface-tint); }
+.cost-table tbody th { font-size: var(--fs-body-sm); font-weight: var(--fw-semibold); color: var(--text-primary); width: 28%; }
+.cost-table td.diy { background: var(--surface-tint); color: var(--text-secondary); font-size: var(--fs-body-sm); }
+.cost-table td.us  { background: var(--color-surface); color: var(--text-primary); font-size: var(--fs-body-sm); font-weight: var(--fw-medium); border-left: var(--border-divider); border-right: var(--border-divider); }
+.cost-us-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+.cost-us-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-circle);
+  background: var(--green-050);
+  border: 1px solid var(--green-100);
+  color: var(--color-verified);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.cost-us-badge svg { width: 14px; height: 14px; color: currentColor; }
+.cost-table td .num { font-weight: 500; }
+/* §3.2 rule: a number never shares a frame with the accent. Money figures are
+   mono + --text-primary, full stop — the accent stays wayfinding. */
+.cost-table td.us .num { color: var(--text-primary); }
+.cost-table td.diy .num::before { content: ''; }
+.cost-hidden {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-micro);
+  color: var(--color-warning-text);
+  margin-left: var(--space-2);
+  white-space: nowrap;
+}
+.cost-total th, .cost-total td { border-top: var(--border-emphasis); border-bottom: 0; padding-top: var(--space-5); }
+.cost-total th { font-weight: var(--fw-semibold); color: var(--color-text); }
+.cost-total td .num { font-size: var(--fs-data-lg); font-weight: var(--fw-semibold); line-height: 1.1; }
+.cost-total td.diy .num { color: var(--text-secondary); }
+.cost-total td.us .num { color: var(--text-primary); }
+.cost-footnote { margin-top: var(--space-5); font-size: var(--fs-caption); color: var(--color-text-muted); max-width: 76ch; }
+
+.cost-card {
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.cost-card + .cost-card { margin-top: var(--space-4); }
+.cost-card--us { border-color: var(--border-strong-color); border-top: 3px solid var(--green-700); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.cost-card--diy { background: var(--surface-tint); }
+.cost-card__rows { margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.cost-card__rows li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-3) 0; border-top: var(--border-hairline); }
+.cost-card__rows li:first-child { border-top: 0; }
+.cost-card__k { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-primary); }
+.cost-card__v { font-size: var(--fs-body-sm); color: var(--text-secondary); text-align: left; line-height: 1.5; }
+.cost-card--us .cost-card__v { color: var(--text-primary); display: flex; align-items: flex-start; gap: var(--space-2); }
+.cost-card--us .cost-us-badge { width: 20px; height: 20px; margin-top: 2px; }
+.cost-card--us .cost-us-badge svg { width: 12px; height: 12px; }
+.cost-card--us .cost-card__total { color: var(--text-primary); }
+.cost-card__total-row { border-top: var(--border-emphasis); margin-top: var(--space-3); padding-top: var(--space-4); display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); font-weight: var(--fw-semibold); }

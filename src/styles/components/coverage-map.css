@@ -1,0 +1,97 @@
+/* ============================================================
+   22. CoverageMap（第 5.9 节）
+   ============================================================ */
+.coverage__canvas {
+  position: relative;
+  aspect-ratio: 720 / 420;
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(to right,  var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: var(--map-grid-size) var(--map-grid-size);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+/* The four corner crop ticks are gone: they were the same "engineering drawing"
+   grammar as the old PhotoSlot and read as unfinished artwork (§9.3 C). */
+.coverage__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-region-t1 { fill: var(--map-region-t1-bg); stroke: var(--map-region-t1-border); stroke-width: 1; }
+.map-region-t2 { fill: var(--map-region-t2-bg); stroke: var(--map-region-t2-border); stroke-width: 1; }
+.map-region-t3 { fill: var(--white); stroke: var(--map-tier3-stroke); stroke-width: 1; stroke-dasharray: 4 3; }
+.map-label {
+  font-family: var(--font-body);
+  font-size: var(--map-code-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--color-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.map-label--t1 { fill: var(--accent-700); }
+.map-label--t2 { fill: var(--ink-600); }
+.map-label--t3 { fill: var(--ink-600); }
+/* 城市全名：节点正下方居中（12px mono），三档统一 */
+.map-node-name {
+  font-family: var(--font-body);
+  font-size: var(--map-name-size);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  fill: var(--ink-700);
+  paint-order: stroke;
+  stroke: var(--color-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.map-node-name--t1 { fill: var(--ink-800); }
+
+/* 节点内 3 字母 IATA 码：11px mono 600，三档都放得进（r ≥ 11） */
+.map-node-inside {
+  font-family: var(--font-body);
+  font-size: var(--map-code-size);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+  fill: var(--map-tier1-text);
+}
+.map-node-inside--t2 { fill: var(--map-tier2-text); }
+.map-node-inside--t3 { fill: var(--map-tier3-text); }
+
+.map-node-t1 { fill: var(--map-tier1-fill); }
+.map-node-t2 { fill: var(--map-tier2-fill); stroke: var(--map-tier2-stroke); stroke-width: 1; }
+.map-node-t3 { fill: var(--map-tier3-fill); stroke: var(--map-tier3-stroke); stroke-width: 1; stroke-dasharray: 3 2.5; }
+.map-link { fill: none; stroke: var(--map-link-stroke); stroke-width: 1; stroke-dasharray: 2 4; }
+.map-hq-box { fill: none; stroke: var(--color-accent); stroke-width: 1.5; }
+.map-hq-label { font-family: var(--font-body); font-size: var(--map-code-size); letter-spacing: 0.08em; fill: var(--accent-700); paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; }
+
+.coverage__desktop { display: none; }
+.coverage__mobile  { display: block; }
+@media (min-width: 768px) {
+  .coverage__desktop { display: block; }
+  .coverage__mobile  { display: none; }
+}
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); }
+/* base.css's `ul.clean` reset (0,1,1) beats the bare `.legend` class (0,1,0)
+   and zeroes that margin-top — the legend sat flush against the map canvas.
+   Re-assert at higher specificity. Measured defect 2026-09-21. */
+ul.legend.clean { margin-top: var(--space-5); }
+.legend__item { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-body); font-size: var(--fs-label); letter-spacing: var(--ls-mono-tag); color: var(--text-secondary); }
+/* Graphic dots are circles (--radius-circle), not pills. */
+.legend__dot { width: 12px; height: 12px; border-radius: var(--radius-circle); flex: none; }
+.legend__dot--t1 { background: var(--map-tier1-fill); }
+.legend__dot--t2 { background: var(--map-tier2-fill); border: 1px solid var(--map-tier2-stroke); }
+.legend__dot--t3 { background: var(--map-tier3-fill); border: 1px dashed var(--map-tier3-stroke); }
+.tier-cards { display: grid; gap: var(--space-4); }
+.tier-card { background: var(--color-surface); border: var(--border-default); border-radius: var(--radius-md); padding: var(--space-4); }
+.tier-card__title { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-body); font-size: var(--fs-label); font-weight: 500; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-secondary); margin-bottom: var(--space-3); }
+.tier-card__cities { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.tier-card__cities li {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-mono-tag);
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  color: var(--text-secondary);
+}

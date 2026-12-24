@@ -1,0 +1,163 @@
+/* ============================================================
+   21. InquiryForm（第 5.14 节）
+   ============================================================ */
+.form-grid { display: grid; gap: var(--space-5); }
+@media (min-width: 768px) { .form-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field { display: flex; flex-direction: column; }
+/* V4 craft: form labels now speak the same "field grammar" as the card field
+   labels and footer contact facts — uppercase, semibold, letter-spaced. A form
+   whose labels are plain small grey reads like an unstyled default. */
+.field__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+.field__hint { font-size: var(--fs-caption); color: var(--color-text-muted); margin-top: var(--space-2); }
+/* The V2 compliance gap this closes: --color-border-strong (#B9BEC8, 1.86:1)
+   was doing duty as a control boundary, which WCAG 1.4.11 fails (needs ≥3:1).
+   --border-control-color is 3.60:1 on #FFF, 3.29:1 on the page tint. */
+.field input, .field select, .field textarea {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-control);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text);
+  width: 100%;
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+/* Placeholder text is text: at this size it needs 4.5:1, so --text-muted
+   (5.74:1). --ink-400 was ~2.2:1 and unreadable on a bright screen. */
+.field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+  border-color: var(--focus-ring);
+  box-shadow: var(--shadow-focus);
+}
+.field input[disabled], .field textarea[disabled] { background: var(--color-surface-muted); color: var(--text-disabled); cursor: not-allowed; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--color-danger); }
+/* .field__error removed 2026-10-01 (dead CSS pass): field errors render as
+   .form-status--err panels, not as per-field messages. */
+
+.radio-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.radio-chip { position: relative; }
+.radio-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.radio-chip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-control);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+.radio-chip span:hover { border-color: var(--border-ink-color); background: var(--color-surface-subtle); }
+.radio-chip input:checked + span { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-text); }
+.radio-chip input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.form-status { border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
+.form-status--ok { background: var(--success-bg); border: 1px solid var(--color-success); }
+.form-status--err { background: var(--stop-bg); border: var(--border-danger); }
+/* .form-status__icon removed 2026-10-01 (dead CSS pass): the status panels are
+   text-only; no icon element is emitted inside them. */
+.form-status__title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold); }
+.form-status__note { font-size: var(--fs-caption); color: var(--color-text-muted); }
+.form-footnote { margin-top: var(--space-5); font-family: var(--font-body); font-size: var(--fs-micro); letter-spacing: var(--ls-micro); text-transform: uppercase; color: var(--text-muted); }
+.form-shell { background: var(--color-surface); border: var(--border-default); border-radius: var(--radius-lg); padding: var(--space-6); }
+/* Same flush-heading defect as .download: the form's h2 (u-mt-0, margin 0 by
+   the heading reset) rendered 0px above its lead line. */
+.form-shell h2 { margin-bottom: var(--space-3); }
+@media (min-width: 1024px) { .form-shell { padding: var(--space-10); } }
+
+/* compact variant — used inside the closing band (§5.13), where the card sits
+   under a full-width H2 and must not out-shout it: tighter padding, one step
+   down in heading size. The footnote is dropped because the band's own
+   .cta__micro directly below already carries the same response-time promise. */
+.form-shell--compact { padding: var(--space-5); border-radius: var(--radius-md); }
+@media (min-width: 1024px) { .form-shell--compact { padding: var(--space-6); } }
+.form-shell--compact h2 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+.form-shell--compact .lead { font-size: var(--fs-caption); }
+.form-shell--compact .form-footnote { display: none; }
+.form-grid--compact { gap: var(--space-4); }
+
+/* ---------- Colour pin: white form card inside a dark band -------------------
+   「谁有底，谁负责自己的文字色」(§24b). The band remaps the semantic text tokens
+   to on-inverse values for everything inside it; the form card supplies a WHITE
+   background, so it must re-state the light-surface values or it renders
+   light-grey on white (--color-text-muted lands at ~2.4:1).
+   :where(.form-shell) in §24b covers the text/border tokens but is deliberately
+   specificity-0, and it does NOT carry --focus-ring or --color-accent — both of
+   which the band remaps, which would put a 2.3:1 pink focus ring on the card's
+   inputs. The band's `.cta--inverse h2 / .lead / .btn--primary` rules are
+   element/child selectors that reach past :where() entirely. Pin all of them.
+   Do NOT weaken the §24b remap itself — it still owns the band. */
+.cta--inverse .cta__form {
+  --color-text:           var(--text-primary);            /* 17.57:1 on #FFF */
+  --color-text-secondary: var(--text-secondary);          /*  9.35:1 on #FFF */
+  --color-text-muted:     var(--text-muted);              /*  5.76:1 on #FFF */
+  --color-link:           var(--green-700);               /*  7.13:1 on #FFF */
+  --color-accent-hover:   var(--accent-700);
+  --color-border:         var(--border-hairline-color);
+  --color-border-strong:  var(--border-strong-color);
+  --color-accent:         var(--accent-600);              /*  5.40:1 on #FFF */
+  --focus-ring:           var(--accent-600);              /*  5.40:1 on #FFF */
+}
+/* Element selectors are not reached by the variable pin above. */
+.cta--inverse .cta__form h2 { color: var(--text-primary); }
+.cta--inverse .cta__form .lead { color: var(--text-secondary); }
+/* The band paints its primary button WHITE (--on-inverse-action-bg) — that is
+   an invisible button on the white card, so the card restores the red action. */
+.cta--inverse .cta__form .btn--primary { background: var(--action-bg); color: var(--action-text); border-color: var(--action-bg); }
+.cta--inverse .cta__form .btn--primary:hover { background: var(--action-bg-hover); border-color: var(--action-bg-hover); color: var(--action-text); }
+
+/* 三通道卡片 */
+.channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 1024px) { .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.channel {
+  min-width: 0;
+  background: var(--color-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+/* V4 craft: bare 40px coloured glyph — same grammar as .split-card/.service-card.
+   The old tinted chip behind a 22px glyph was Elementor grammar the rest of the
+   site retired; consistency between card families IS the polish. */
+.channel__icon { width: 40px; height: 40px; margin-bottom: var(--space-4); color: var(--ink-700); }
+.channel__icon svg { width: 40px; height: 40px; color: currentColor; stroke-width: 1.5; }
+.channel:nth-of-type(2) .channel__icon { color: var(--green-700); }
+/* Same 21px step as .form-shell--compact h2 — that one is weight 700 on
+   --lh-h4, so the two read as two different type sizes. Aligned here.
+   (audit-visual.md P2-7) */
+.channel__title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold); line-height: var(--lh-h4); }
+.channel__desc { font-size: var(--fs-caption); color: var(--color-text-secondary); }
+.channel .btn { margin-top: auto; max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; height: auto; }
+.channel .btn[href^="mailto:"] { font-size: .875rem; padding-inline: 12px; }
+
+/* 时区表 */
+.tz-table { width: 100%; border-collapse: collapse; }
+.tz-table th, .tz-table td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: var(--border-divider); font-size: var(--fs-caption); }
+.tz-table thead th { font-family: var(--font-body); font-weight: var(--fw-semibold); border-bottom: var(--border-emphasis); }
+/* Body stack here too (critique S6, director's ruling: mono limit wins). The
+   old-style-figure misalignment this rule was guarding against is handled by
+   tabular-nums from base.css, so the cell keeps its numeric column alignment
+   without inheriting a monospace family. */
+.tz-table td { font-family: var(--font-body); color: var(--text-secondary); }
+.tz-table th[scope="row"] { font-family: var(--font-body); font-weight: var(--fw-medium); color: var(--text-secondary); }

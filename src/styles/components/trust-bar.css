@@ -1,0 +1,60 @@
+/* ============================================================
+   8. TrustBar（第 5.4 节）
+   ============================================================ */
+.trust-bar { background: var(--color-surface-inverse); padding-block: var(--section-py-tight); }
+.trust-bar--light { background: var(--color-surface-subtle); border-bottom: var(--border-divider); }
+.trust-bar__grid { display: grid; gap: var(--space-6); }
+/* Mobile-first: a stacked bar separates its items with a TOP rule; from the
+   tablet tier the bar is a row and the rule becomes a LEFT one. Same two
+   renderings as the old (max-width:767px) / (min-width:768px) pair. */
+.trust-bar__item + .trust-bar__item { border-top: 1px solid var(--on-inverse-border-subtle); padding-top: var(--space-6); }
+.trust-bar--light .trust-bar__item + .trust-bar__item { border-top: var(--border-divider); }
+@media (min-width: 768px) {
+  .trust-bar__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+  .trust-bar__item + .trust-bar__item {
+    border-top: 0; padding-top: 0;
+    border-left: 1px solid var(--on-inverse-border-subtle); padding-left: var(--space-8);
+  }
+  .trust-bar--light .trust-bar__item + .trust-bar__item { border-top: 0; border-left: var(--border-divider); }
+}
+.trust-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-data-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--on-inverse-text-strong);
+}
+.trust-bar--light .trust-figure { color: var(--color-text); }
+.trust-figure__unit { font-size: var(--fs-caption); font-weight: 400; color: var(--on-inverse-text-muted); letter-spacing: 0; }
+.trust-bar--light .trust-figure__unit { color: var(--text-muted); }
+/* Field-label spec (§2.6): the label under a figure is a card field, not a caption. */
+.trust-bar__label {
+  margin-top: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--on-inverse-text-muted);
+}
+.trust-bar--light .trust-bar__label { color: var(--text-muted); }
+/* The foot is a provenance note capped at 60ch. Left-aligned it sat in the
+   bottom-left corner under a full-width figure grid and read as a rendering
+   accident (2026-10-14) — so the block is centered, text stays left-aligned,
+   the same symmetry pass the section headers got on 2026-09-19. */
+.trust-bar__foot {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--border-divider);
+  font-size: var(--fs-caption);
+  color: var(--color-text-inverse-3);
+  max-width: 78ch;
+  margin-inline: 0;
+}
+.trust-bar:not(.trust-bar--light) .trust-bar__foot { border-top-color: var(--on-inverse-border-subtle); }
+.trust-bar--light .trust-bar__foot { color: var(--color-text-muted); }

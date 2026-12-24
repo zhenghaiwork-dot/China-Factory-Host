@@ -1,6 +1,30 @@
 ---
 import dates from '../data/china-calendar.json';
 const initialDates = dates.filter(d => d.year === 2026 && d.month === 11);
+
+// Compact lossless wire format: drops 730x repeated object keys and derives
+// date/day/month/year from start date + index (~113 KB -> ~15 KB in HTML).
+const statusMap = ['working', 'weekend', 'holiday', 'adjusted', 'unverified'];
+const holidays = [...new Set(dates.map(d => d.holiday).filter(Boolean))];
+const festivals = [...new Set(dates.map(d => d.festival).filter(Boolean))];
+const animals = [...new Set(dates.map(d => d.animal))];
+const packedCalendar = {
+  s: dates[0].date,
+  h: holidays,
+  f: festivals,
+  a: animals,
+  d: dates.map(x => {
+    const row: (string | number)[] = [
+      x.lunar.replace('month ', '').replace(' · day ', ','),
+      x.cn,
+      animals.indexOf(x.animal),
+      statusMap.indexOf(x.status),
+    ];
+    if (x.holiday || x.festival) row.push(x.holiday ? holidays.indexOf(x.holiday) : -1);
+    if (x.festival) row.push(festivals.indexOf(x.festival));
+    return row;
+  }),
+};
 ---
 <div class="calendar-experience" id="calendar-tool">
 <div class="cal-intro"><div><span class="cal-kicker">CALENDAR &amp; TRAVEL PLANNING</span><h1>Chinese calendar<br/>2026–2027<span class="cal-period">.</span></h1><p>Find your lunar date. Understand the holidays.<br/>Choose a better time to visit China.</p></div><aside class="cal-countdown"><span class="cal-kicker">CHINESE NEW YEAR · 6 FEBRUARY 2027</span><strong id="cny-countdown">92</strong><p id="countdown-caption">days to the Year of the Goat</p><small>Counted in China Standard Time · UTC+8</small></aside></div><nav class="calendar-nav" aria-label="Calendar sections"><a href="#calendar-tool">Calendar</a><a href="#dates">Festival dates</a><a href="#holidays">Public holidays</a><a href="#factory">Factory closures</a><a href="#visit">Plan a visit</a><a href="#faq">Questions</a></nav><div class="cal-layout"><div class="cal-board"><div class="cal-toolbar"><div><span class="cal-kicker">EXPLORE THE CALENDAR</span><h2 id="month-label">November 2026</h2></div><div class="cal-controls"><button id="cal-prev" aria-label="Previous month">←</button><button id="cal-today">Today</button><button id="cal-next" aria-label="Next month">→</button></div></div>
@@ -8,11 +32,15 @@ const initialDates = dates.filter(d => d.year === 2026 && d.month === 11);
 <p id="date-input-feedback" class="cal-input-feedback" aria-live="polite">Dates shown in China Standard Time · UTC+8</p><div class="cal-week" aria-hidden="true">{['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=><span>{d}</span>)}</div><div id="cal-grid" class="cal-grid" aria-label="Choose a date">{Array.from({length:6},()=> <span class="cal-empty" />)}{initialDates.map(d => <button class="cal-day" type="button" aria-label={`${d.date}, lunar ${d.lunar}`}><strong>{d.day}</strong><small>{d.cn.split("月")[1]}</small><span class="cal-festival">{d.festival}</span></button>)}</div><div class="cal-legend"><span><i class="dot holiday"></i>{' '}Public holiday</span><span><i class="dot festival"></i>{' '}Festival</span><span><i class="dot adjusted"></i>{' '}Adjusted workday</span></div><noscript><p>Enable JavaScript to explore individual days. Festival and holiday tables remain available below.</p></noscript></div>
 <aside class="cal-detail" aria-live="polite" aria-atomic="true"><span class="cal-kicker" id="selected-heading">YOUR SELECTED DAY</span><div class="cal-big-date"><strong id="selected-day">06</strong><span id="selected-month">NOVEMBER<br/>2026</span></div><p id="selected-weekday">Friday · China Standard Time</p><div class="cal-lunar"><span id="selected-cn">九月廿八</span><p id="selected-lunar">Lunar month 9 · day 28</p><small id="selected-animal">Year of the Horse</small></div><div id="selected-status" class="cal-status">Regular working day</div><p id="selected-note" class="cal-note">Confirm your supplier’s appointment and production schedule separately.</p><button type="button" id="copy-date" class="cal-copy">Copy date &amp; lunar details</button><span id="copy-feedback" class="cal-input-feedback" aria-live="polite"></span><a href="#visit" class="cal-detail-link">What this means for a factory visit <span>↗</span></a></aside></div>
 <div class="cal-quick"><button data-jump="2027-02-06"><span>01 / NEXT LUNAR NEW YEAR</span><strong>06 February 2027 <b>↗</b></strong><small>Welcome the Year of the Goat</small></button><button data-jump="2027-10-01"><span>02 / GOLDEN WEEK</span><strong>01–07 October 2027 <b>↗</b></strong><small>Explore the National Day holiday</small></button><a href="#holidays"><span>03 / PLAN AHEAD</span><strong>Holidays &amp; working days <b>↓</b></strong><small>See the mainland holiday calendar</small></a></div>
-<script type="application/json" id="calendar-data" set:html={JSON.stringify(dates)} />
+<script type="application/json" id="calendar-data" set:html={JSON.stringify(packedCalendar)} />
 </div>
 <script>
 type Day={date:string;day:number;month:number;year:number;lunar:string;cn:string;animal:string;holiday:string;festival:string;status:string};
-const days:Day[]=JSON.parse(document.querySelector('#calendar-data')!.textContent!);
+type Packed={s:string;h:string[];f:string[];a:string[];d:(string|number)[][]};
+const statusMap=['working','weekend','holiday','adjusted','unverified'];
+const packed:Packed=JSON.parse(document.querySelector('#calendar-data')!.textContent!);
+const startMs=Date.parse(packed.s+'T12:00:00Z');
+const days:Day[]=packed.d.map((r,i)=>{const dt=new Date(startMs+i*86400000);const [lm,ld]=(r[0] as string).split(',');return{date:dt.toISOString().slice(0,10),day:dt.getUTCDate(),month:dt.getUTCMonth()+1,year:dt.getUTCFullYear(),lunar:'month '+lm+' · day '+ld,cn:r[1] as string,animal:packed.a[r[2] as number],holiday:(r[4] as number)>=0?packed.h[r[4] as number]:'',festival:(r[5] as number)>=0?packed.f[r[5] as number]:'',status:statusMap[r[3] as number]};});
 const el=(id:string)=>document.getElementById(id)!;
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 let selected=days.find(d=>d.date===today)||days[0],year=selected.year,month=selected.month;
